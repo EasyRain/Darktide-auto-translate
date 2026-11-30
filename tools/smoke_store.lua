@@ -432,19 +432,34 @@ local function is_ascii(s)
     return s:find("[\128-\255]") == nil
 end
 
-check_true("the English block names every field", mentions_all_fields(store.header_body_for_tests.en))
-check_true("and the Chinese one does too", mentions_all_fields(store.header_body_for_tests["zh-cn"]))
-check_true("and the traditional Chinese one", mentions_all_fields(store.header_body_for_tests["zh-tw"]))
 check_true("the English block is pure ASCII", is_ascii(table.concat(store.header_body_for_tests.en, "\n")))
+local missing = nil
+for lang, body in pairs(store.header_body_for_tests) do
+    local ok_fields, which = mentions_all_fields(body)
+    if not ok_fields then missing = lang .. " is missing " .. tostring(which) end
+end
+check("every language names every field", missing, nil)
+check("all thirteen languages are written", (function()
+    local n = 0
+    for _ in pairs(store.header_body_for_tests) do n = n + 1 end
+    return n
+end)(), 13)
 
+-- The failure mode these two catch: a line the translator forgot, so it is still the English one.
+-- (An "is it ASCII" test would fire on half the Latin-script lines - "en, hash i ts nie zmieniaj" is a
+-- perfectly good Polish line - so the comparison is against the English lines themselves.)
+local en_lines = {}
+for _, line in ipairs(store.header_body_for_tests.en) do
+    if line ~= "" then en_lines[line] = true end
+end
 for lang, body in pairs(store.header_body_for_tests) do
     if lang ~= "en" then
-        -- A line left in English is the failure mode this catches: a copy-paste that forgot one line.
-        local english = nil
-        for i, line in ipairs(body) do
-            if line:find("%-%-") and is_ascii(line) then english = english or i end
+        local left = nil
+        for _, line in ipairs(body) do
+            -- Short lines are the code ones ("--   enabled = false"), which are meant to be identical.
+            if line ~= "" and #line > 40 and en_lines[line] then left = line end
         end
-        check(lang .. ": no line was left in English", english, nil)
+        check(lang .. ": no line is still the English one", left, nil)
     end
 end
 
@@ -453,10 +468,12 @@ check("the English header names the language", en_header[1], "-- Auto Translate 
 check_true("and starts with the mark a load looks for", en_header[1]:find(store.header_mark, 1, true) == 1)
 local cn_header = store.header_for_tests("some_mod", "zh-cn")
 check("the simplified Chinese header names its language", cn_header[1], "-- Auto Translate · some_mod · 简体中文")
-check("a language with no body yet falls back to English",
-    #store.header_for_tests("some_mod", "ru"), #en_header)
-check("but still names itself", store.header_for_tests("some_mod", "ru")[1],
-    "-- Auto Translate · some_mod · Русский")
+-- A target language this mod does not translate yet (a file in that folder is possible: the store
+-- is just a file on disk) still gets a readable first line - never a bare code, never no block.
+check("a language with no body falls back to English",
+    #store.header_for_tests("some_mod", "nl"), #en_header)
+check("but still names itself", store.header_for_tests("some_mod", "nl")[1],
+    "-- Auto Translate · some_mod · nl")
 check("an unknown code is passed through", store.header_for_tests("some_mod", "xx")[1],
     "-- Auto Translate · some_mod · xx")
 
