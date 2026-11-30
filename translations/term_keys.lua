@@ -121,7 +121,7 @@ return {
         "loc_mission_type_06_name",
         "loc_mission_type_07_name",
         "loc_social_menu_roster_players_from_previous_missions",
-        -- classes and abilities (453)
+        -- classes and abilities (454)
         "loc_ability_frag_grenade",
         "loc_ability_ogryn_charge",
         "loc_ability_ogryn_charge_description_new",
@@ -558,6 +558,7 @@ return {
         "loc_talent_zealot_toughness_regen_in_melee",
         "loc_talent_zealot_zealot_channel_grants_defensive_buff",
         "loc_talent_zealot_zealot_channel_grants_offensive_buff",
+        "loc_talents_category_tactical",
         -- crafting and vendors (30)
         "loc_contract_view_intro_title",
         "loc_contract_view_option_contracts",

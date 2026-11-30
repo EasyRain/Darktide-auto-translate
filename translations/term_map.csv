@@ -138,6 +138,7 @@ Bleed for the Emperor,loc_talent_zealot_3_tier_3_ability_2,8391B055,keys
 Blessed Armament,loc_talent_adamant_stance_ranged_kills_transfer_ammo,90BEEAF5,keys
 Blinder,loc_talent_broker_blitz_flash_grenade,6FA18120,keys
 Blitz,loc_tactical_overlay_build_blitz,4BED9EEA,keys
+Blitz,loc_talents_category_tactical,9E6AD2C4,keys
 "Blitz explosions infect Enemies with stacks of {toxin:%s} differently, depending on your chosen Blitz.
 
 {blinder:%s}: {blinder_stacks:%s} stacks.
