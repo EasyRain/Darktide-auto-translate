@@ -267,8 +267,14 @@ writes = {}
 local refreshed = store.load("some_mod", "zh-cn")
 check("an out of date header is refreshed", refreshed.header_refreshed, true)
 check("which is one write", #writes, 1)
+-- The block is prose in the file's own language now, so this asks for the two fields a player has to
+-- know about rather than for an English sentence (the wording lives in HEADER_BODY).
 check_true("the file now carries the current explanation",
-    contains(files[file], "src is not a setting"))
+    contains(files[file], "manual  = true") and contains(files[file], "src"))
+check_true("written in the file's language", contains(files[file], "翻译记忆"))
+check_true("and not in English", not contains(files[file], "Translation memory"))
+check_true("with the mod and the language named on the first line",
+    files[file]:find("-- Auto Translate · some_mod · 简体中文", 1, true) == 1)
 check_true("and not the old one", not contains(files[file], "an older version wrote"))
 check_true("while the body is byte for byte what it was, note and all",
     files[file]:sub(-#old_body) == old_body)
@@ -277,7 +283,7 @@ check("and the entries still load", refreshed.entries.k.text, "手写的")
 writes = {}
 store.load("some_mod", "zh-cn")
 check("reading it again writes nothing", #writes, 0)
-check_true("because the header is current now", contains(files[file], "src is not a setting"))
+check_true("because the header is current now", contains(files[file], "manual  = true"))
 -- The other way the comments go missing: an editor or an AI strips them, and the file starts straight
 -- at `return {`. Ours is put in front of whatever is there, so a note of the player's own survives.
 files[file] = '-- my own note\nreturn { entries = { ["k"] = { text = "我写的" } } }\n'
@@ -286,7 +292,7 @@ local stripped = store.load("some_mod", "zh-cn")
 check("a file with no header at all gets one", stripped.header_refreshed, true)
 check("which is one write", #writes, 1)
 check_true("it is the first thing in the file",
-    files[file]:find("-- Auto Translate translations for mod:", 1, true) == 1)
+    files[file]:find(store.header_mark, 1, true) == 1)
 check_true("and the player's own note is still there", contains(files[file], "-- my own note"))
 check("the entries still load", stripped.entries.k.text, "我写的")
 writes = {}
@@ -375,6 +381,58 @@ check("the machine entry only loses its marker", checked.entries.t.text, "二")
 check("and both were carried out", checked.manual_stripped, 2)
 check_true("the written file no longer carries the refusal",
     not contains(entries_of(files[file]), "refused_by"))
+
+-- ---- 10) the comment block is prose in the file's own language --------------------------------
+-- A player who opens translations/ru/<mod>.lua is translating *into* Russian; the block that tells
+-- them what the fields mean has no business being English. What must survive every translation is the
+-- field names (they are code) and the language's own name on the first line (a code means nothing to
+-- the reader). The bodies that are not written yet fall back to English on purpose.
+local FIELD_NAMES = { "text", "en", "hash", "src", "manual", "enabled" }
+local function mentions_all_fields(body)
+    for _, name in ipairs(FIELD_NAMES) do
+        local found = false
+        for _, line in ipairs(body) do
+            if line:find(name, 1, true) then found = true break end
+        end
+        if not found then return false, name end
+    end
+    return true
+end
+local function is_ascii(s)
+    return s:find("[\128-\255]") == nil
+end
+
+check_true("the English block names every field", mentions_all_fields(store.header_body_for_tests.en))
+check_true("and the Chinese one does too", mentions_all_fields(store.header_body_for_tests["zh-cn"]))
+check_true("and the traditional Chinese one", mentions_all_fields(store.header_body_for_tests["zh-tw"]))
+check_true("the English block is pure ASCII", is_ascii(table.concat(store.header_body_for_tests.en, "\n")))
+
+for lang, body in pairs(store.header_body_for_tests) do
+    if lang ~= "en" then
+        -- A line left in English is the failure mode this catches: a copy-paste that forgot one line.
+        local english = nil
+        for i, line in ipairs(body) do
+            if line:find("%-%-") and is_ascii(line) then english = english or i end
+        end
+        check(lang .. ": no line was left in English", english, nil)
+    end
+end
+
+local en_header = store.header_for_tests("some_mod", "en")
+check("the English header names the language", en_header[1], "-- Auto Translate · some_mod · English")
+check_true("and starts with the mark a load looks for", en_header[1]:find(store.header_mark, 1, true) == 1)
+local cn_header = store.header_for_tests("some_mod", "zh-cn")
+check("the simplified Chinese header names its language", cn_header[1], "-- Auto Translate · some_mod · 简体中文")
+check("a language with no body yet falls back to English",
+    #store.header_for_tests("some_mod", "ru"), #en_header)
+check("but still names itself", store.header_for_tests("some_mod", "ru")[1],
+    "-- Auto Translate · some_mod · Русский")
+check("an unknown code is passed through", store.header_for_tests("some_mod", "xx")[1],
+    "-- Auto Translate · some_mod · xx")
+
+-- The block got shorter: 35 lines and 2.4 kB per file was 8.8% of the store folder, spent on prose.
+check_true("the block is at most 20 lines", #en_header <= 20)
+check_true("and the written header is at most 1.6 kB", #store.serialize("some_mod", "zh-cn", data):match("^(.-)\nreturn {") <= 1600)
 
 print("")
 if failures > 0 then

@@ -162,56 +162,121 @@ function M.set_notifier(fn)
     notifier = fn
 end
 
--- The comment block every file starts with. It is built here rather than inline in serialize() so
--- that a file written by an older version can be compared against it and brought up to date (see
--- refresh_header): the explanation is the part a player reads - and hands to an AI - and a stale one
--- is worse than none. Changing the prose is therefore enough; there is no version number to forget.
-local HEADER_MARK = "-- Auto Translate translations for mod:"
+-- The comment block every file starts with.
+--
+-- Built here rather than inline in serialize() so that a file written by an older version can be
+-- compared against it and brought up to date (see refresh_header): the explanation is the part a
+-- player reads - and hands to an AI - and a stale one is worse than none. Changing the prose is
+-- therefore enough; there is no version number to forget.
+--
+-- The prose is PER TARGET LANGUAGE, because the player who opens this file is the one translating
+-- *into* that language. The field names (`text`, `en`, `hash`, `src`, `manual`, `ts`) are code and
+-- stay as they are in every language - a check enforces that they all survive the translation, since
+-- a header that stops naming the fields stops being useful.
+--
+-- The block is deliberately short: it used to be 35 lines / ~2.4 kB in every single file, which is
+-- 8.8% of the whole store folder and far more than a player needs. Everything that is not needed to
+-- edit the file, or to hand it to an AI, is gone.
+local HEADER_MARK = "-- Auto Translate"
+
+-- The language as it calls itself. Shown on the first line, so a file says which language it is
+-- without the reader knowing the code: `zh-cn` would mean nothing to the player who opens it.
+local LANG_NAMES = {
+    en = "English",
+    ["zh-cn"] = "简体中文",
+    ["zh-tw"] = "繁體中文",
+    ja = "日本語",
+    ko = "한국어",
+    ru = "Русский",
+    de = "Deutsch",
+    fr = "Français",
+    es = "Español",
+    it = "Italiano",
+    pl = "Polski",
+    ["pt-br"] = "Português (Brasil)",
+    uk = "Українська",
+}
+
+-- One body per language, after the identifying first line. A language that has no body falls back to
+-- English (never to an empty block), so adding a target language can never produce a header-less file.
+-- Ten of them are still missing: they are filled in from the translated list, one block at a time.
+local HEADER_BODY = {}
+
+HEADER_BODY.en = {
+    "",
+    "-- Translation memory: one mod, one language. Plain Lua, hand editable; the mod rewrites it when it",
+    "-- has new translations. \"text\" is the field to edit. An entry with only \"en\" and \"hash\" is not",
+    "-- translated yet - fill in \"text\" and it becomes yours (never overwritten).",
+    "",
+    "--   enabled = false   skip this mod",
+    "--   manual  = true    \"I checked this file\": the src lines are removed once, then the flag goes back",
+    "--                     to false. One shot: set it, start the game, done.",
+    "",
+    "-- No src line = hand written; src names the engine that wrote text, and is bookkeeping, not a",
+    "-- setting. Leave en, hash and ts alone. src = \"refused\" is an entry every engine gave up on: text",
+    "-- is the English again, and a translation you write there makes it hand written.",
+    "",
+    "-- By hand or with an AI: change text only, and keep the game's own wording for weapons, talents,",
+    "-- enemies and places - never replace an official term with a generic synonym.",
+}
+
+HEADER_BODY["zh-cn"] = {
+    "",
+    "-- 翻译记忆：一个模组、一种语言。纯 Lua 文本，可手改；模组翻出新条目时会重写这份文件。要改的是",
+    "-- “text”。只有 en 和 hash、没有 text 的条目表示“还没翻译”——自己填上 text 它就归你，不会被覆盖。",
+    "",
+    "--   enabled = false   跳过这个模组",
+    "--   manual  = true    “我已人工核对这份文件”：启动时删掉所有 src 行，再把该值改回 false。",
+    "--                     一次性：设上，进一次游戏，完事。",
+    "",
+    "-- 没有 src 行 = 人工写的。src 记录是哪个引擎写的，只是账本，不是开关。en、hash、ts 保持原样。",
+    "-- src = \"refused\" 表示每个引擎都翻不动它、text 已退回英文；换个引擎会再试，你在那儿写上译文",
+    "-- 它就变成人工条目。",
+    "",
+    "-- 手改或交给 AI 时：只改 text，并保持游戏官方译名（武器、天赋、敌人、地点用游戏里的叫法），",
+    "-- 不要换成同义泛称。",
+}
+
+HEADER_BODY["zh-tw"] = {
+    "",
+    "-- 翻譯記憶：一個模組、一種語言。純 Lua 文字，可手改；模組翻出新條目時會重寫這份檔案。要改的是",
+    "-- “text”。只有 en 和 hash、沒有 text 的條目表示“還沒翻譯”——自己填上 text 它就歸你，不會被覆蓋。",
+    "",
+    "--   enabled = false   跳過這個模組",
+    "--   manual  = true    “我已人工核對這份檔案”：啟動時刪掉所有 src 行，再把該值改回 false。",
+    "--                     一次性：設上，進一次遊戲，完事。",
+    "",
+    "-- 沒有 src 行 = 人工寫的。src 記錄是哪個引擎寫的，只是帳本，不是開關。en、hash、ts 保持原樣。",
+    "-- src = \"refused\" 表示每個引擎都翻不動它、text 已退回英文；換個引擎會再試，你在那兒寫上譯文",
+    "-- 它就變成人工條目。",
+    "",
+    "-- 手改或交給 AI 時：只改 text，並保持遊戲官方譯名（武器、天賦、敵人、地點用遊戲裡的說法），",
+    "-- 不要換成同義泛稱。",
+}
 
 local function header_lines(mod_id, lang)
-    return {
-        HEADER_MARK .. " " .. tostring(mod_id) .. "  (language: " .. tostring(lang) .. ")",
-        "--",
-        "-- This file is the mod's translation memory: one entry per string the mod translates, for one",
-        "-- mod and one language. It is plain Lua on purpose, so it can be edited by hand; the mod also",
-        "-- writes it back whenever it translates something new, so keep the shape and edit the entries.",
-        "--",
-        "--   enabled = false   skip this mod completely (none of it gets translated)",
-        "--   manual  = true    \"I have hand checked this file\". On the next start the mod removes the",
-        "--                     src line from every entry, writes the file back, and sets the flag to",
-        "--                     false again. One shot: set it, start the game, done.",
-        "--",
-        "-- The fields of an entry:",
-        "--",
-        "--   en     the source text (English). The mod finds an entry by key *and* compares this text,",
-        "--          so changing it detaches the entry from the game's string - it then counts as \"the",
-        "--          source changed\" and is translated again.",
-        "--   hash   a fingerprint of en. Same meaning as en, cheap to keep.",
-        "--   text   the translation the game shows. This is the field to edit.",
-        "--   src    bookkeeping: the name of the engine that wrote text (deepl, local_base, bing, ...).",
-        "--          An entry with NO src line is hand written, and hand written text is never",
-        "--          overwritten while en is unchanged. src is not a setting: writing it on every entry",
-        "--          marks nothing as hand written, it only throws away the record of which lines a",
-        "--          machine wrote. Leave it alone (or use the flag above).",
-        "--   ts     when the entry was last written, unix time. Informational.",
-        "--",
-        "-- An entry whose src line says `refused` is a string every engine has given up on (three",
-        "-- tries, counted in `refusals`): `text` is then the *source* text, not a translation, and the",
-        "-- entry stops being asked for. Another engine picks it up again, and if you write a",
-        "-- translation there yourself the markers go away and it counts as hand written from then on.",
-        "--",
-        "-- If this file is handed to an AI to improve the translations: edit `text` only, and keep",
-        "-- Warhammer 40,000: Darktide's official terminology exactly as the game shows it - the game's",
-        "-- own words for weapons, talents, abilities, enemies, places. Never replace a game term with a",
-        "-- generic synonym, never translate a proper noun the game leaves in English, and leave `en`,",
-        "-- `hash`, `src` and `ts` as they are.",
+    local body = HEADER_BODY[lang] or HEADER_BODY.en
+    local out = {
+        string.format("%s · %s · %s", HEADER_MARK, tostring(mod_id), LANG_NAMES[lang] or tostring(lang)),
     }
+    for i = 1, #body do
+        out[#out + 1] = body[i]
+    end
+    return out
 end
 
 -- The text of that block, ending exactly where the table begins.
 local function header_text(mod_id, lang)
     return table.concat(header_lines(mod_id, lang), "\n") .. "\n"
 end
+
+-- Reported by tools/smoke_store.lua: the block has to name the fields in every language, and only a
+-- language we have actually written may keep its own prose (the rest fall back to English on purpose).
+M.header_for_tests = header_lines
+M.header_body_for_tests = HEADER_BODY
+M.header_mark = HEADER_MARK
+M.lang_name = function(lang) return LANG_NAMES[lang] or tostring(lang) end
+
 
 -- Brings the comment block of a file up to date. Returns true when the file was rewritten.
 --
