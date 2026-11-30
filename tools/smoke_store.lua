@@ -102,7 +102,9 @@ check("and leaves no marker on it", data.entries["mine"].src, nil)
 store.set_entry(data, "mine", "Hello there", util.hash("Hello there"), "机器重译", "deepl", 333)
 check("the stale hand entry is replaced", data.entries["mine"].text, "机器重译")
 check("and now carries the engine's marker", data.entries["mine"].src, "deepl")
-check("with the old hand text kept", data.entries["mine"].text_prev, before)
+-- The old hand text is NOT kept any more: a translation for a source string that is gone looks
+-- verified and is not (see the note at the top of store.lua).
+check("and the old hand text is dropped", data.entries["mine"].text_prev, nil)
 text = store.serialize("some_mod", "zh-cn", data)
 hand_block = text:match('%["mine"%] = {(.-)}') or ""
 check_true("so the file shows it as machine again", contains(hand_block, 'src = "deepl"'))
@@ -237,8 +239,8 @@ check("a hand written entry survives", mixed.entries.hand and mixed.entries.hand
 check("an editor's 'manual' entry survives too", mixed.entries.typed and mixed.entries.typed.text, "也是手写的")
 check("an engine's entry goes", mixed.entries.machine, nil)
 check("a refusal record goes with it", mixed.entries.parked, nil)
--- A rewritten entry (stale hand text kept in text_prev) is the engine's now: it goes, and the comment
--- in store.lua says why - restoring a translation for a source text it no longer matches is worse.
+-- An entry an engine rewrote (an older file's `text_prev` leftover, kept only as a legacy shape) is
+-- the engine's now: it goes with the rest of the machine work.
 check("and so does one an engine rewrote", mixed.entries.stale, nil)
 
 local only_machine = { enabled = true, entries = {
@@ -381,6 +383,34 @@ check("the machine entry only loses its marker", checked.entries.t.text, "二")
 check("and both were carried out", checked.manual_stripped, 2)
 check_true("the written file no longer carries the refusal",
     not contains(entries_of(files[file]), "refused_by"))
+
+-- ---- 9b) an older file's `text_prev` is dropped, once, and written back -------------------------
+-- The pair existed to keep an out of date hand written translation. It is not kept any more: the entry
+-- had been hand checked, the source changed, and a translation for text that is no longer there looks
+-- verified without being it. Files written by an older version still carry it, so it is cleaned on the
+-- first load and the file is written once - then reading it again writes nothing.
+files[file] = table.concat({
+    "return {",
+    "    enabled = true,",
+    "    manual = false,",
+    "    entries = {",
+    '        ["a"] = { en = "New English", hash = "h6", text = "新的机翻", src = "deepl", text_prev = "旧的机翻", text_prev_src = "deepl", ts = 5 },',
+    '        ["b"] = { en = "Same", hash = "h6", text = "手写的" },',
+    "    },",
+    "}", "",
+}, "\n")
+writes = {}
+local legacy = store.load("some_mod", "zh-cn")
+check("the retired field is gone from the entry", legacy.entries.a.text_prev, nil)
+check("and so is its companion", legacy.entries.a.text_prev_src, nil)
+check("one entry carried it", legacy.text_prev_dropped, 1)
+check("the file is written once for it", #writes, 1)
+check_true("the written file no longer mentions it", not contains(files[file], "text_prev"))
+check("the text itself is untouched", legacy.entries.a.text, "新的机翻")
+writes = {}
+store.load("some_mod", "zh-cn")
+check("reading it again writes nothing", #writes, 0)
+check("and reports nothing dropped", store.load("some_mod", "zh-cn").text_prev_dropped, nil)
 
 -- ---- 10) the comment block is prose in the file's own language --------------------------------
 -- A player who opens translations/ru/<mod>.lua is translating *into* Russian; the block that tells

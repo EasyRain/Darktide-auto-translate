@@ -25,8 +25,12 @@
 --     `src = X`  written by engine X, and it is the entry's history (the engine re-writes it when
 --                the mod's source text changes, which is also how a hand written entry becomes a
 --                machine one again: it goes stale, gets re-translated and comes back with a marker)
--- `text_prev` keeps an out of date hand written translation (with `text_prev_src` saying where it
--- came from) when the mod's source text changed under it.
+-- An out of date hand translation is NOT kept. It used to be, in `text_prev` (with `text_prev_src`
+-- saying where it came from), and that was wrong for the one case the field existed for: the
+-- player had hand checked the entry, the mod's source text then changed, and the file kept showing
+-- the old translation next to the new English - text that looks verified and is not. So when a
+-- hand written entry goes stale its text goes with it (the entry is translated again, and a
+-- translation for a string that is no longer there is worse than none).
 --
 -- An outside editor that writes `src = "manual"` on every entry is a real case (it happened on the
 -- first file a player sent to an AI): those entries are treated as hand written either way, but the
@@ -145,6 +149,9 @@ local function strip_markers(data)
             stripped = stripped + 1
         elseif type(entry) == "table" and type(entry.src) == "string" and entry.src ~= "" then
             entry.src = nil
+            -- Retired with the field itself (see drop_text_prev): a file that still carries the pair
+            -- should not keep it just because the player hand checked it.
+            entry.text_prev = nil
             entry.text_prev_src = nil
             stripped = stripped + 1
         end
@@ -309,6 +316,26 @@ local function refresh_header(mod_id, lang, path)
     return util.write_file_atomic(path, header .. raw:sub(body_at + 1)) and true or false
 end
 
+-- Drops the retired `text_prev` / `text_prev_src` pair from every entry. Returns how many entries
+-- carried it.
+--
+-- The fields are gone from the format (see the note at the top of this file), but files written by an
+-- older version still have them, and a player who opens such a file reads an old translation next to
+-- the *new* English - the exact thing that made the pair wrong. Cleaning happens here, once, on load:
+-- nothing is written until the file is written for some other reason anyway, so a read-only pass does
+-- not touch the disk.
+local function drop_text_prev(data)
+    local dropped = 0
+    for _, entry in pairs(data.entries) do
+        if type(entry) == "table" and (entry.text_prev ~= nil or entry.text_prev_src ~= nil) then
+            entry.text_prev = nil
+            entry.text_prev_src = nil
+            dropped = dropped + 1
+        end
+    end
+    return dropped
+end
+
 function M.load(mod_id, lang)
     local path = M.path_for(mod_id, lang)
     if not util.file_exists(path) then
@@ -319,6 +346,10 @@ function M.load(mod_id, lang)
         return nil, err
     end
     data = normalize(data)
+
+    -- Retired fields first, so the write below (or any later save) drops them from the file.
+    local dropped = drop_text_prev(data)
+    data.text_prev_dropped = dropped > 0 and dropped or nil
 
     -- The hand-checking instruction is carried out here rather than at the next save, so the file
     -- the player opens is already free of markers, and the flag goes back to false: leaving it set
@@ -345,7 +376,14 @@ function M.load(mod_id, lang)
     -- player reads this, and hands it to an AI" is exactly why it has to be there. Skipped when the
     -- instruction above already wrote the file, which writes the header too.
     if not wrote then
-        data.header_refreshed = refresh_header(mod_id, lang, path) or nil
+        if dropped > 0 then
+            -- The file carried the retired pair: write it once, which takes the header with it. (Doing
+            -- it the other way round - refresh_header first, which writes the raw body back - kept the
+            -- pair on disk, and the next load dropped it again: one write per start, for ever.)
+            wrote = M.save(mod_id, lang, data) or false
+        else
+            data.header_refreshed = refresh_header(mod_id, lang, path) or nil
+        end
     end
     return data
 end
@@ -383,9 +421,6 @@ function M.serialize(mod_id, lang, data)
                 out[#out + 1] = "            hash = " .. lua_quote(e.hash) .. ","
             end
             out[#out + 1] = "            text = " .. lua_quote(e.text) .. ","
-            if type(e.text_prev) == "string" and e.text_prev ~= "" then
-                out[#out + 1] = "            text_prev = " .. lua_quote(e.text_prev) .. ", -- previous hand translation (source changed)"
-            end
             -- Only a real machine marker is written: an entry that has none is hand written, and
             -- inventing `src = "local"` for it (which this used to do) made the two indistinguishable.
             local src = machine_src(e)
@@ -518,8 +553,9 @@ end
 --
 -- Manual entries are protected while they still match the source text. When the
 -- source hash changed the hand written text is out of date, so the new translation
--- is accepted and the old one is kept in `text_prev`. Missing bookkeeping is always
--- filled in.
+-- is accepted and the old one is *dropped* (see the note at the top of the file: for
+-- the case this field existed for - a hand checked entry whose source changed - keeping
+-- the old text was worse than dropping it). Missing bookkeeping is always filled in.
 --
 -- The file level `manual` flag is deliberately left alone here: it is the player's instruction
 -- ("I have hand checked this file") and store.load is what carries it out. Clearing it on the first
@@ -540,11 +576,6 @@ function M.set_entry(data, key, en, hash, text, src, ts)
                 prev.hash = hash
             end
             return true
-        end
-
-        if protected and stale then
-            prev.text_prev = prev.text
-            prev.text_prev_src = prev.src or "manual"
         end
 
         prev.en = en
@@ -592,9 +623,8 @@ end
 -- record) has no text and no marker, and it *is* machine bookkeeping - it goes, or a cleared key
 -- would stay parked for the engine that gave up on it.
 --
--- An entry that an engine rewrote keeps its old hand written text in `text_prev`, and that goes with
--- the machine entry: the entry as a whole is the engine's now, and restoring a translation for a
--- source text it no longer matches would be worse.
+-- An entry an engine rewrote used to keep the old hand written text in `text_prev`; that field is
+-- gone (the text is dropped when the source changes), so nothing is restored here.
 function M.drop_machine_entries(data)
     if type(data) ~= "table" or type(data.entries) ~= "table" then
         return 0, 0
