@@ -297,6 +297,31 @@ check("11: and the entry of the removed key is still there",
     store.open(SCAN_MOD, LANG).entries.gone.text, "已经没有了")
 check("11: the scan counts it as an orphan", scanned.orphans, 1)
 
+-- A string that can never be translated is not a to-do line: the scan leaves it out, and a placeholder
+-- an older version wrote for it is removed (an entry with text is never touched).
+files["../mods/" .. SCAN_MOD .. "/loc.lua"] = table.concat({
+    "return {",
+    '    kept = { en = "Kept" },',
+    '    fresh = { en = "Fresh" },',
+    '    shortcut = { en = "[TAB]" },',
+    "}", "",
+}, "\n")
+store.forget(SCAN_MOD, LANG)
+local with_do = store.open(SCAN_MOD, LANG)
+store.reconcile(with_do, { { key = "shortcut", en = "[TAB]", hash = util.hash("[TAB]") } })
+store.save(SCAN_MOD, LANG, with_do)
+check("11: the untranslatable key has a placeholder", store.is_placeholder(store.open(SCAN_MOD, LANG).entries.shortcut), true)
+scanner.attach_guards(function(text)
+    if text:match("^%[.*%]$") then return "untranslatable" end
+    return nil
+end)
+local guarded_scan = scanner.scan_mod(SCAN_MOD, LANG, {})
+check("11: it is not queued as work", #guarded_scan.pending, 1)
+check("11: and it is counted separately", guarded_scan.guarded, 1)
+check("11: its placeholder is gone", store.open(SCAN_MOD, LANG).entries.shortcut, nil)
+check("11: while the real key is still there", store.open(SCAN_MOD, LANG).entries.kept.text, "保留的")
+scanner.attach_guards(nil)
+
 print("")
 if failures > 0 then
     print(string.format("%d FAILURE(S)", failures))

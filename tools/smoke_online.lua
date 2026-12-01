@@ -2961,6 +2961,25 @@ do
     online.rate_limit_for_tests.set_cooldown(0)
 end
 
+-- ---------------------------------------------------------------------------
+-- What is not worth a to-do line in the translation file.
+--
+-- A player opened a file and found it full of strings nobody will ever translate: shortcut labels,
+-- symbols, colour swatch names, and mods that build their text with the game's Localize() (their `en`
+-- field is then already Chinese). The scan asks this predicate before writing a line.
+do
+    local function reason(text, lang, colours) return online.todo_skip_reason(text, lang, colours) end
+    check("skip: a shortcut label", reason("[F10]", "zh-cn"), "untranslatable")
+    check("skip: a symbol", reason("+", "zh-cn"), "untranslatable")
+    check("skip: text already in the target language", reason("法务官", "zh-cn"), "untranslatable")
+    -- The real shape: a colour name wrapped in the game's own colour tag (NumericUI / true_level).
+    local swatch = "{#color(240,248,255)}Alice Blue{#reset()}"
+    check("skip: a colour swatch", reason(swatch, "zh-cn"), "colour")
+    check("skip: ...unless colour names were asked for", reason(swatch, "zh-cn", true), nil)
+    check("skip: a real label is kept", reason("Reload Speed", "zh-cn"), nil)
+    check("skip: and so is a sentence", reason("Press %s to continue", "ja"), nil)
+end
+
 print(string.format("%d failure(s) in total", failures))
 os.exit(failures == 0 and 0 or 1)
 

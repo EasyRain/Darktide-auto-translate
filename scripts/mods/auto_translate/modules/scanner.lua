@@ -17,6 +17,15 @@ function M.attach_injector(i)
     injector = i
 end
 
+-- Attached after construction, like the injector: online owns the "is this worth translating at all"
+-- rules (shortcut labels, symbols, colour swatches, text already in the target language), and the scan
+-- asks before it writes a to-do line. The alternative - writing the line and having the queue skip it
+-- later - filled the file with strings that can never be translated, which a player reads as a bug.
+local guards = nil
+function M.attach_guards(fn)
+    guards = fn
+end
+
 -- Text in a mod's own `value[lang]` slot that this mod put there earlier in the session is not the mod
 -- author's translation, and must not stop a new engine from redoing it. See injector.is_ours.
 local function is_our_text(name, key, lang)
@@ -81,6 +90,8 @@ function M.scan_mod(name, lang, opts)
     -- The shared table (store.open): the injector and the queue must see the same one. A file the
     -- player edited in between is handled by store.forget, which is where the file is re-read.
     local data = store.open(name, lang)
+    -- Placeholders this scan removes because the string can never be translated (see guards below).
+    local guarded_dropped = 0
     if type(data) == "table" and data.enabled == false then
         entry.skipped = "disabled in translation file"
         entry.tbl = tbl
@@ -115,10 +126,22 @@ function M.scan_mod(name, lang, opts)
                     -- other engine picks it up, so "switch to the API" retries it.
                     entry.parked = entry.parked + 1
                 else
-                    -- no translation yet, or the source text changed since it was written
-                    entry.pending[#entry.pending + 1] = { key = key, en = value["en"], hash = hash }
-                    if reason == "source changed" then
-                        entry.stale = entry.stale + 1
+                    -- Nothing translated it yet, or the source text changed since it was written.
+                    local skip = guards and guards(value["en"], lang)
+                    if skip then
+                        -- Not worth a line in the file (a shortcut label, a symbol, a colour swatch, or
+                        -- text that is already in the target language). A placeholder an older version
+                        -- wrote for it goes now; an entry with text, or a refusal record, is left alone.
+                        entry.guarded = (entry.guarded or 0) + 1
+                        if data and type(data.entries) == "table" and store.is_placeholder(data.entries[key]) then
+                            data.entries[key] = nil
+                            guarded_dropped = guarded_dropped + 1
+                        end
+                    else
+                        entry.pending[#entry.pending + 1] = { key = key, en = value["en"], hash = hash }
+                        if reason == "source changed" then
+                            entry.stale = entry.stale + 1
+                        end
                     end
                 end
             end
@@ -234,22 +257,23 @@ function M.scan(mod, lang, opts)
             -- that still needs a translation is written down as `{ en, hash }`, and an entry whose source
             -- text changed loses its now-wrong text. Once per mod, and only when something changed - an
             -- unchanged scan must not touch the disk (mtime, and every check that reads the folder).
-            if #entry.pending > 0 then
-                local data = store.open(name, lang)
+            if #entry.pending > 0 or guarded_dropped > 0 then
                 if not data then
                     data = { enabled = true, entries = {} }
                 end
                 local created, dropped, refreshed = store.reconcile(data, entry.pending)
-                local changed = created + dropped + refreshed
+                local changed = created + dropped + refreshed + guarded_dropped
                 if changed > 0 then
                     if store.save(name, lang, data) then
                         entry.wrote = changed
                         report.stats.written = (report.stats.written or 0) + changed
                         report.stats.files_written = (report.stats.files_written or 0) + 1
-                        if created > 0 or dropped > 0 then
-                            util.info(mod, "%s: wrote the to-do list (%d new key(s)%s)",
-                                name, created,
-                                dropped > 0 and string.format(", %d out of date translation(s) dropped", dropped) or "")
+                        if created > 0 or dropped > 0 or guarded_dropped > 0 then
+                            local parts = {}
+                            if created > 0 then parts[#parts + 1] = string.format("%d new key(s)", created) end
+                            if dropped > 0 then parts[#parts + 1] = string.format("%d out of date translation(s) dropped", dropped) end
+                            if guarded_dropped > 0 then parts[#parts + 1] = string.format("%d untranslatable line(s) removed", guarded_dropped) end
+                            util.info(mod, "%s: wrote the to-do list (%s)", name, table.concat(parts, ", "))
                         end
                     else
                         util.warn(mod, "could not write the to-do list for %s", name)
@@ -269,11 +293,20 @@ function M.scan(mod, lang, opts)
             st.redo = st.redo + (entry.redo or 0)
             st.reused = st.reused + (entry.reused or 0)
             st.orphans = (st.orphans or 0) + (entry.orphans or 0)
+            st.guarded = (st.guarded or 0) + (entry.guarded or 0)
             if entry.skipped then
                 st.skipped = st.skipped + 1
                 util.log(mod, "skipped %s: %s", name, entry.skipped)
             end
         end
+    end
+
+    -- Keys that are not worth a line in the file: shortcut labels, symbols, colour swatches, and mods
+    -- that build their text with the game's own Localize() (so their `en` is already the game language).
+    -- Said out loud once, because "why is my list shorter than the mod" is a fair question.
+    if (report.stats.guarded or 0) > 0 then
+        util.info(mod, "%d key(s) are not translatable (shortcut labels, symbols, colour/font names, or already in the target language) and are left out of the list",
+            report.stats.guarded)
     end
 
     -- Entries whose key the mod does not have any more: kept (see scan_mod), and said out loud once,

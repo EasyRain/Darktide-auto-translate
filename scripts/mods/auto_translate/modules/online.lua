@@ -932,6 +932,29 @@ M.is_translatable = function(text, lang)
     return translatable(text, lang)
 end
 
+-- Why a string is not worth a to-do line in the translation file, or nil when it is.
+--
+-- The scan writes every key that still needs a translation into the file (store.reconcile), and a
+-- player opening that file found it full of strings nobody will ever translate: shortcut labels
+-- ("[F10]", "[TAB]"), symbols, colour swatch names, and mods that build their text with the game's
+-- own Localize() - whose `en` field is therefore already Chinese/Japanese. Asking a service about
+-- those costs requests and fills the list with lines that can never be answered, so they are left
+-- out of it entirely. A key whose entry already carries text (hand written, or a refusal record with
+-- its counts) is never dropped - only the placeholders are, and the next scan brings them back if the
+-- reason goes away (turning "Translate colour names" on, say).
+function M.todo_skip_reason(text, lang, take_colours)
+    if type(text) ~= "string" or text == "" then
+        return "empty"
+    end
+    if is_asset_entry(text) and not take_colours then
+        return "colour"
+    end
+    if not translatable(text, lang) then
+        return "untranslatable"
+    end
+    return nil
+end
+
 -- ---------------------------------------------------------------------------
 -- Queue
 --
@@ -2491,12 +2514,19 @@ function M.start(mod, report, lang)
     local reason
     if queued <= 0 then
         local passed_over = skipped + colours
-        if passed_over <= 0 then
-            reason = "every key already has a translation"
-        else
+        local guarded = tonumber(report.stats and report.stats.guarded) or 0
+        if passed_over > 0 then
             reason = string.format(
                 "%d key(s) were passed over by the guards (%d colour/font name(s), %d too short or without letters)",
                 passed_over, colours, skipped)
+        elseif guarded > 0 then
+            -- The scan already left these out of the to-do list (see online.todo_skip_reason): shortcut
+            -- labels, symbols, colour swatches, text already in the target language.
+            reason = string.format(
+                "%d key(s) are not translatable (shortcut labels, symbols, colour/font names, or already in the target language)",
+                guarded)
+        else
+            reason = "every key already has a translation"
         end
     end
     return queued > 0, reason

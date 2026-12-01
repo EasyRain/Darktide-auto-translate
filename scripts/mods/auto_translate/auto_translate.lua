@@ -41,6 +41,13 @@ local custom = mod:io_dofile(BASE .. "custom")
 local online = mod:io_dofile(BASE .. "online")
 online.init(util, store, glossary, engines, injector, custom)
 
+-- The scan asks before it writes a to-do line: a shortcut label, a symbol, a colour swatch or a string
+-- that is already in the target language does not belong in the file (see online.todo_skip_reason).
+-- Attached here because the rules live in the module that owns the guards.
+scanner.attach_guards(function(text, lang)
+    return online.todo_skip_reason(text, lang, mod:get("translate_colours") == true)
+end)
+
 -- The model downloader: owns the file sequence, the progress state and the notices; the
 -- transfer itself is native (src/at_download.c).
 local download = mod:io_dofile(BASE .. "download")
@@ -400,8 +407,9 @@ local function run_pipeline(reason, quiet)
 
     util.info(
         mod,
-        "scan (%s) [%s]: mods=%d keys=%d already=%d ready=%d pending=%d stale=%d skipped=%d",
-        reason, lang, st.mods_total, st.keys_total, st.already, st.ready, st.pending, st.stale, st.skipped
+        "scan (%s) [%s]: mods=%d keys=%d already=%d ready=%d pending=%d stale=%d skipped=%d guarded=%d",
+        reason, lang, st.mods_total, st.keys_total, st.already, st.ready, st.pending, st.stale, st.skipped,
+        st.guarded or 0
     )
     if st.redo > 0 then
         -- Say it out loud: these are requests against the API quota, and the number is

@@ -87,6 +87,10 @@ local function entry_is_placeholder(entry)
     end
     return type(entry.en) == "string" and entry.en ~= ""
 end
+-- Public: the scan uses it to drop a to-do line for a string that can never be translated (a
+-- shortcut label, a symbol, text that is already in the target language) without touching an entry
+-- that carries text.
+M.is_placeholder = entry_is_placeholder
 M.entry_is_placeholder_for_tests = entry_is_placeholder
 
 -- Is this entry hand written, ignoring the file level flag? One rule, used by the two things that
