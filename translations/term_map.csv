@@ -52,13 +52,14 @@ Always Prepared,loc_talent_veteran_weapon_switch_replenish_ammo,5FFFFAEB,keys
 Ambuscade,loc_talent_zealot_increased_flanking_damage,5116647A,keys
 Ammo,loc_stats_display_ammo_stat,3C457F93,keys
 Ammo Belt,loc_talent_adamant_ammo_belt,3D362BB3,keys
-Ammo Crate,loc_pickup_pocketable_ammo_crate_01,0450D46C,game_source
+Ammo Crate,loc_pickup_pocketable_ammo_crate_01,0450D46C,keys
 "Ammo Crates also restore Grenades.
 Medi-Packs Heal {damage_heal:%s} faster, cleanse Corruption & Replenish {toughness:%s} Toughness per second.",loc_talent_veteran_better_deployables_description,2E81989A,keys
 Ammo Stash,loc_talent_ogryn_increased_ammo,4D649644,keys
 Anarchist,loc_talent_broker_aura_anarchist,9337FDEF,keys
 Anoint in Blood,loc_talent_zealot_ranged_damage_increased_to_close,E5A06EB7,keys
 Anointed,loc_item_weapon_rarity_3,66C095E3,keys
+Anti-Rad Stimms,loc_expeditions_pickup_description_syringe_timed,4C704811,keys
 Anticipation,loc_talent_psyker_improved_dodge,3A1D92BC,keys
 Apply {stacks:%s} stacks of Bleed on Enemies hit by {ability:%s}.,loc_talent_ogryn_bleed_on_bull_rush_desc,5F1E4B89,keys
 Arbites Grenade,loc_talent_ability_adamant_grenade,F50A5B6D,keys
@@ -79,6 +80,7 @@ Armourbane,loc_trait_bespoke_rend_armor_on_charged_shots,C3565B9B,keys
 Armoured Groaner,loc_chaos_armored_infected_breed_name,8721904C,keys
 Armoured Pox Hound,loc_breed_display_name_chaos_armored_hound,6ED87050,keys
 Armoury Exchange,loc_vendor_view_title,304F08D9,keys
+Artillery Locator Beacon,loc_expeditions_pickup_description_artillery_strike,E9DC70F2,keys
 Ascension Riser,loc_interactable_valve_ascension_riser,7F139D7A,uk_cache
 Ascension Riser 31,loc_mission_name_dm_rise,51FD0A36,keys
 Assail,loc_ability_psyker_blitz_throwing_knives,9CD7D808,keys
@@ -153,6 +155,7 @@ Bloodlust,loc_talent_adamant_stance_bloodlust,F426A613,keys
 Bolstered Shield,loc_talent_psyker_force_field_charges,DCC7895A,keys
 Bolt Pistol,loc_weapon_family_boltpistol_p1_m1,5AAA647A,keys
 Bolt Pistol,loc_weapon_family_boltpistol_p1_m2,4EB1D2D5,keys
+Bombing Run Signal Marker,loc_expeditions_pickup_airstrike_grenade,0302C461,keys
 Bombs Away!,loc_talent_bonebreaker_grenade_super_armor_explosion,173A91DC,keys
 Bone Saw,loc_weapon_family_saw_p1_m1,AEB0DBDC,keys
 Bonebreaker,loc_talent_ogryn_2_base_1,CBBEFF3B,keys
@@ -215,7 +218,7 @@ Castigator's Stance,loc_talent_adamant_stance_ability_name,126C5EF0,keys
 Quell to reduce {#color(216,237,190)}Peril{#reset()}.",loc_ranged_warp_charge_desc,1E1F2C55,keys
 Catch a Breath,loc_talent_veteran_replenish_toughness_outside_melee,F5A9FBB6,keys
 Cause an Explosion at your Cyber-Mastiff's Location. Staggering and Electrocuting nearby Enemies. {max_charges:%s} Charges. {cooldown:%s}s Cooldown.,loc_talent_ability_detonate_description,29C13C22,keys
-Celerity Stimm,loc_pickup_syringe_pocketable_04,353BECFE,game_source
+Celerity Stimm,loc_pickup_syringe_pocketable_04,353BECFE,keys
 Chance of landing a Critical Hit and how much Damage it will do.,loc_stats_display_crit_stat_desc,FD10F5AC,keys
 Change Operative,loc_exit_to_main_menu_display_name,901687D8,keys
 Channeled Force,loc_talent_psyker_force_staff_bonus,4DF98799,keys
@@ -285,18 +288,20 @@ Combat Blade,loc_weapon_family_combatknife_p1_m2,F9A9605B,keys
 Combat Shotgun,loc_weapon_family_shotgun_p1_m1,D0BDE35C,keys
 Combat Shotgun,loc_weapon_family_shotgun_p1_m2,653C203F,keys
 Combat Shotgun,loc_weapon_family_shotgun_p1_m3,5D6766F7,keys
-Combat Stimm,loc_pickup_syringe_pocketable_03,75F91CC9,game_source
+Combat Stimm,loc_pickup_syringe_pocketable_03,75F91CC9,keys
 Commendation from Condemnation,loc_talent_adamant_charge_toughness_name,1F97A4E8,keys
 Commissar Dukane,loc_npc_full_name_commissar_a,43F35D8D,keys
 Commissary,loc_cosmetics_vendor_view_title,6DC8553A,keys
 Commodore's Vestures,loc_item_source_premium_store,E2E4DE7E,game_source
+"Common-Grade
+Tech-Remnants",loc_expeditions_pickup_loot_quality_medium,083543E2,keys
 Comms-Plex 154/2f,loc_mission_name_hm_complex,D106A294,keys
 Companion,loc_arbites_customization_dog_title,3FF1128E,game_source
 Competitive Urge,loc_talent_veteran_ally_kills_increase_damage,9D5CB643,keys
 Complete a Havoc Assignment,loc_havoc_reward_objective_order,E478DABD,keys
 Complete {count:%d} missions,loc_contracts_task_label_complete_missions,26FCB34A,keys
 Complete {count:%d} missions with no player deaths,loc_contracts_task_label_complete_mission_no_death,74D16BAC,keys
-Concentration Stimm,loc_pickup_syringe_pocketable_02,752E775C,game_source
+Concentration Stimm,loc_pickup_syringe_pocketable_02,752E775C,keys
 Concussive,loc_talent_adamant_melee_weakspot_hits_count_as_stagger,CC861343,keys
 Conditioning,loc_talent_veteran_weapon_switch_stamina_reduction,FAD1D72B,keys
 Confident Strike,loc_trait_bespoke_toughness_recovery_on_chained_attacks,A38B21E9,keys
@@ -357,6 +362,7 @@ Damage,loc_stats_display_damage_stat,79671E78,keys
 Damage Dealt,loc_stat_display_damage_dealt,CF6E681B,keys
 Damage delivered to additional Enemies Hit beyond the main target.,loc_stats_display_cleave_damage_stat_desc,31E3E0FC,keys
 Damage inflicted by the powered up/activated attacks on Power Maul and similar power weapons.,loc_stats_display_power_output_desc,9C925059,keys
+Damaged Data Reliquary,loc_expeditions_pickup_loot_luggable_quality_low,9E97BEAE,keys
 Damnation,loc_achievement_difficulty_05,16E29D41,keys
 Damnation,loc_mission_board_danger_highest,3AD58FB8,keys
 Dance of Death,loc_talent_zealot_improved_spread_post_dodge,3BE70E6B,keys
@@ -407,6 +413,7 @@ Desperado,loc_talent_broker_ability_focus,E77F3E99,keys
 Desperado,loc_talent_veteran_increased_melee_crit_chance_and_melee_finesse,CD3136FE,keys
 Desperation,loc_talent_zealot_increased_damage_on_low_stamina,00B548F8,keys
 Determined,loc_talent_veteran_supression_immunity,829E5480,keys
+Devotional Bibelot,loc_saints_relic_pickup_small,B46321E0,keys
 Diamantine,loc_currency_name_diamantine,49C74921,game_source
 Diligent Patrol,loc_achievement_missions_adamant_2_objective_1_name,C27B4B37,uk_cache
 Direct hits apply {num_stacks:%s} Stacks of {rending_percentage:%s} Brittleness for {duration:%s}s. Stacks {max_stacks:%s} times,loc_trait_bespoke_armor_rending_from_dot_burning_desc,C674072F,keys
@@ -442,6 +449,7 @@ Dreg or Scab Gunners,loc_breed_gunner_generic_desc,1ADE87A2,keys
 Dreg or Scab Ragers,loc_breed_berzerker_generic_desc,68960F06,keys
 Dreg or Scab Shotgunners,loc_breed_shocktrooper_generic_desc,BC349E21,keys
 Drive them Back,loc_talent_adamant_cleave_after_push,F4653E5E,keys
+Dropped Tech-Remnants,loc_expeditions_pickup_loot_player_drop,C0EE9750,keys
 Dual Autopistols,loc_weapon_family_dual_autopistols_p1_m1,4FCC7C0D,keys
 Dual Stub Pistols,loc_weapon_family_dual_stubpistols_p1_m1,015301DA,keys
 Duck and Dive,loc_talent_ranger_stamina_on_ranged_dodge,FEDE6EFE,keys
@@ -555,6 +563,7 @@ Final Warning,loc_talent_adamant_ranged_damage_on_melee_stagger,EAFA6FC0,keys
 Finesse,loc_stats_display_finesse_stat,26DBAB24,keys
 Fire Grenade,loc_ability_fire_grenade,D7C40072,uk_cache
 Fire Team,loc_talent_veteran_damage_coherency,75BD6576,keys
+Fire-Support Signal Marker,loc_expeditions_pickup_valkyrie_hover_grenade,38ED473C,keys
 First Curio,loc_inventory_title_slot_attachment_1,C1C86A90,keys
 First Target,loc_stats_display_first_target_stat,EC11B583,keys
 Flak Armoured,loc_weapon_stats_display_armored,152B70B2,keys
@@ -583,6 +592,7 @@ Frenzy,loc_hordes_buff_explode_enemies_on_critical_kill_title,21B35F7D,uk_cache
 Full build,loc_alias_talent_builder_view_popup_title_summary,EC9B6972,keys
 Fully Charged Heavy Attacks ignore Enemy Hit Mass and have {damage:%s} Damage.,loc_trait_bespoke_pass_past_armor_and_damage_on_heavy_attack_desc,CA7DD319,keys
 Fully Loaded,loc_talent_veteran_ammo_increase,F2231E7D,keys
+Functional Data Reliquary,loc_expeditions_pickup_loot_luggable_quality_medium,7E173064,keys
 Furious,loc_talent_ogryn_damage_per_enemy_hit_previous,8984D87D,keys
 Fury Rising,loc_talent_zealot_fanatic_rage_crits,AE5C64FB,keys
 Fury of the Faithful,loc_talent_maniac_attack_speed_after_dash,813869F7,keys
@@ -623,6 +633,7 @@ Grenadier,loc_talent_veteran_extra_grenade,034B1131,keys
 Grenadier Gauntlet,loc_weapon_family_ogryn_gauntlet_p1_m1,96A1522F,keys
 Grenadiers,loc_breed_grenadier_generic_name,DA0E9DEC,keys
 Grievous Wounds,loc_talent_zealot_increased_stagger_on_weakspot_melee,A2C5C269,keys
+Grimoire,loc_pickup_side_mission_pocketable_01,89166CD5,keys
 Grimoires,loc_contract_task_pickup_type_grimoire,E04A2B6F,game_source
 Groaner,loc_breed_display_name_chaos_newly_infected,4287A113,keys
 Guaranteed chance to gain {talent_name:%s} on Elite Kills.,loc_talent_psyker_empowered_ability_on_elite_kills_description,23C36E9E,keys
@@ -726,6 +737,7 @@ Hitting {multi_hit:%s} or more Enemies with a single Attack grants {reload_speed
 Hive Scum,loc_class_broker_name,DAE684F3,keys
 Hive Scum,loc_class_broker_title,BFF838C6,keys
 Hold the Line,loc_talent_adamant_staggers_reduce_damage_taken,7186F17F,keys
+Holy Artifact,loc_saints_relic_pickup_medium,6B4EB515,keys
 Holy Cause,loc_talent_zealot_zealot_channel_grants_defensive_buff,6A8B51AA,keys
 Holy Revenant,loc_talent_zealot_heal_during_resist_death,3A3AFBF8,keys
 Honour Among Thieves,loc_circumstance_story_spillway_03_title,E41221F3,keys
@@ -896,6 +908,8 @@ Lords and Lies,loc_circumstance_story_spillway_02_title,1971B817,keys
 Low,loc_contracts_contract_complexity_easy,D2A08262,keys
 Low Profile,loc_talent_veteran_reduced_threat_after_combat_ability,6A142C22,keys
 Low intensity Pox Gas,loc_circumstance_toxic_gas_less_resistance_title,231DA384,keys
+"Low-Grade
+Tech-Remnants",loc_expeditions_pickup_loot_quality_low,7FC828E5,keys
 Low-Intensity Engagement Zone,loc_circumstance_dummy_less_resistance_title,BE1E3958,keys
 Low-Intensity Gauntlet (Power Supply Interruption),loc_circumstance_darkness_less_resistance_title,46FDF1BC,keys
 Low-Intensity Gauntlet (Ventilation Purge),loc_circumstance_ventilation_purge_less_resistance_title,F9A4ED04,keys
@@ -963,8 +977,9 @@ Measure of the explosion Damage.,loc_stats_display_explosion_damage_stat_desc,80
 Measure of the explosion Radius.,loc_stats_display_explosion_stat_desc,86A8721C,keys
 Measure of the time it takes to Reload.,loc_stats_display_reload_speed_stat_desc,87757B51,keys
 Mechanicus Power Sword,loc_weapon_family_powersword_p3_m1,8F21598E,keys
-Med Stimm,loc_pickup_pocketable_01,D66BF8A2,game_source
+Med Stimm,loc_pickup_pocketable_01,D66BF8A2,keys
 Medicae Station,loc_health_station,0D7F3E92,uk_cache
+Medicae Stations,loc_health_station_tutorial,2C3A624A,keys
 Medical Crate,loc_pickup_pocketable_medical_crate_01,EC7BCC9B,keys
 Medium,loc_contracts_contract_complexity_medium,228B643C,keys
 Melee Attacks that Hit at least {min_hits:%s}  Enemies grant {impact_modifier:%s} Impact Strength for {time:%s}s. Stacks {max_stacks:%s} times. At max Stacks gain Uninterruptible.,loc_talent_zealot_multi_hits_increase_impact_desc,137F18FA,keys
@@ -990,6 +1005,7 @@ Metalfab 36,loc_zone_name_tank_foundry_short,B654A07F,keys
 Mettle,loc_talent_psyker_crits_regen_tougness_and_movement_speed,56D92A9D,keys
 Midnight Raid,loc_circumstance_player_journey_09_title,724E6519,keys
 Mind in Motion,loc_talent_psyker_venting_doesnt_slow,F93D1ADE,keys
+Minor Salvage,loc_expeditions_pickup_currency_quality_low,1096090F,keys
 Mission,loc_hud_presence_mission,AF1A8807,keys
 Mission Terminal,loc_mission_board_view,9706261C,keys
 Mission starts in,loc_lobby_timer_description,3703632B,keys
@@ -1128,6 +1144,8 @@ MkVIII,loc_weapon_mark_dual_stubpistols_p1_m1,1D96E928,keys
 Mobile,loc_weapon_keyword_mobile,05D05C4D,keys
 Mobile Emplacement,loc_talent_ogryn_bracing_reduces_damage_taken,D5FDB21F,keys
 Mobility,loc_stats_display_mobility_stat,5331382B,keys
+Moderate Salvage,loc_expeditions_pickup_currency_quality_medium,0AA5027E,keys
+Modified Grenade,loc_expeditions_pickup_description_big_grenade,48DDF7A4,keys
 Modifiers,loc_item_information_stats_title_modifiers,C1020946,game_source
 Moebian 21st,loc_havoc_armored_infected_name,268056A6,keys
 Moebian VIth Outpost,loc_cartel_outpost_full,FE3647CA,keys
@@ -1304,12 +1322,14 @@ Previous Missions,loc_social_menu_roster_players_from_previous_missions,0BE74B2D
 Primary Action,loc_weapon_action_title_primary,8900F6B8,keys
 Primary Weapon,loc_inventory_title_slot_primary,727EC67D,keys
 Priority Endowment,loc_talent_adamant_clip_size,DA3B1720,keys
+Pristine Data Reliquary,loc_expeditions_pickup_loot_luggable_quality_high,3BFBEFDE,keys
 Probitor 1st Class,loc_havoc_militarium_rank_06,710644D7,keys
 Probitor 2nd Class,loc_havoc_militarium_rank_05,B52D10A4,keys
 Profane,loc_item_weapon_rarity_1,361D21C8,keys
 Progression,loc_class_progression_title,386D063D,keys
 "Projectiles from {talent_name:%s} now pierce additional targets.
 ",loc_talent_psyker_throwing_knives_pierce_description,392C597F,keys
+Promethium Barrel,loc_expeditions_pickup_explosive_luggable_01,87B08454,keys
 Prosecution Blow,loc_talent_adamant_crits_rend,E58EF98A,keys
 Psychic Leeching,loc_talent_psyker_empowered_chain_lightnings_replenish_toughness_to_allies,756C452B,keys
 Psychic Vampire,loc_talent_psyker_souls_on_kill_coop,302ABAE8,keys
@@ -1327,6 +1347,7 @@ Punishment,loc_talent_zealot_multi_hits_increase_impact,0AA70F49,keys
 Puppet Master,loc_talent_psyker_coherency_size_increase,3D9CAF6E,keys
 "Purchase items with Aquilas. The stock is always changing, so be sure to check in frequently.",loc_store_view_display_name_description,537750A4,keys
 Purgation Flamer,loc_weapon_family_flamer_p1_m1,3A1829FC,keys
+Purgation Snare,loc_expeditions_pickup_description_motion_detection_mine_fire,C74DA294,keys
 Purge and Purify,loc_circumstance_player_journey_02_title,1B089A6F,keys
 Purge the Unclean,loc_talent_zealot_3_passive_2,57C6F92B,keys
 Purloin Providence,loc_talent_psyker_mark_kills_can_vent,C9B1EE8E,keys
@@ -1394,7 +1415,7 @@ Regen,loc_player_stats_element_stat_title_stamina_regen,B2825678,uk_cache
 Regen Rate,loc_player_stats_element_stat_title_toughness_regen_rate,84496064,uk_cache
 Relay Station,loc_interactable_lever_small_rotate_antenna_03,94F24A50,uk_cache
 Relay Station TRS-150,loc_mission_name_dm_propaganda,BD5BA486,keys
-Relic,loc_pickup_side_mission_consumable_01,9B41E691,game_source
+Relic,loc_pickup_side_mission_consumable_01,9B41E691,keys
 Relic Blade,loc_weapon_family_powersword_2h_p1_m1,8860ADDB,keys
 Relic Blade,loc_weapon_family_powersword_2h_p1_m2,94AF3A54,keys
 Relics in Ruins,loc_circumstance_leftover_default_title,1311C13B,keys
@@ -1492,6 +1513,7 @@ Rupture,loc_trait_bespoke_burn_chance_to_explode_enemy_on_activated_kill,E7247A1
 Russian,loc_group_finder_language_russian,187A6C49,uk_cache
 Ruthless Backstab,loc_trait_bespoke_rending_on_backstabs,3C7C59E5,keys
 Ruthless Efficiency,loc_talent_adamant_wield_speed_aura,E2AC7225,keys
+Sacred Vessel,loc_saints_relic_pickup_large,CA45E5CF,keys
 Sacrifice Weapons,loc_mastery_crafting_sacrifice_weapon_title,E06FB9C0,keys
 Sainted,loc_item_weapon_rarity_6,D8C894AA,keys
 Sainted Gunslinger,loc_talent_zealot_increased_reload_speed_on_melee_kills,C3DD4060,keys
@@ -1521,6 +1543,7 @@ Scab Vanguard,loc_breed_display_name_renegade_vanguard,D973693F,keys
 Scavenger,loc_talent_veteran_elite_kills_grant_ammo_coop,B6F9523D,keys
 Scourge,loc_talent_zealot_bleed_melee_crit_chance,BC085CDC,keys
 Scrier's Gaze,loc_talent_psyker_combat_ability_overcharge_stance,B664D880,keys
+Scriptures,loc_pickup_side_mission_pocketable_02,14947AB5,keys
 Searching for players,loc_group_finder_status_panel_title,393935B6,keys
 Second Curio,loc_inventory_title_slot_attachment_2,D011FCD2,keys
 Second Wind,loc_talent_zealot_toughness_on_dodge,0B5BA976,keys
@@ -1540,6 +1563,7 @@ Sergeant Major Morrow,loc_npc_full_name_sergeant_a,486050E5,keys
 Serrated Blade,loc_talent_veteran_hits_cause_bleed,370E935F,keys
 Serrated Maw,loc_talent_adamant_dog_applies_brittleness,F882D8E5,keys
 Servo-Skull,loc_talent_cryptic_servo_skull,A5B45CEA,game_source
+Servo-Triggered Mine,loc_expeditions_pickup_description_motion_detection_mine_explosive,84D42799,keys
 Shambling Pyres,loc_havoc_common_minion_on_fire_name,3AB11D4F,keys
 Shattering Impact,loc_trait_bespoke_armor_rend_on_projectile_hit,36F31112,keys
 Shield Plates,loc_talent_adamant_shield_plates,3032BBE2,keys
@@ -1601,6 +1625,7 @@ Spearhead Boltgun,loc_weapon_family_bolter_p1_m1,B0A4A4DA,keys
 Spearhead Boltgun,loc_weapon_family_bolter_p1_m2,F242B722,keys
 Special Action,loc_weapon_action_title_special,C9B65577,keys
 Special Attacks gain {stagger:%s} Stagger and ignore Hit Mass Bonus from Armour.,loc_trait_bespoke_pass_trough_armor_on_weapon_special_and_stagger_desc,FECA3F1B,keys
+Special Issue Ammo,loc_interactable_luggable_ammo,F86764DE,keys
 Special Melee Attack,loc_weapon_special_special_attack,E84887C6,keys
 Specialists Killed,loc_stat_display_specials_killed,DF0AE4B0,keys
 Spending Stamina replenishes {toughness:%s} Toughness over {time:%s}s.,loc_talent_adamant_stamina_regens_toughness_description,557D9510,keys
@@ -1655,6 +1680,8 @@ Stun Grenade,loc_ability_shock_grenade,9BFD0B69,keys
 Subductor Shotpistol and Riot Shield,loc_weapon_family_shotpistol_shield_p1_m1,C578536D,keys
 Sunder,loc_trait_bespoke_infinite_armor_cleave_on_activated_attacks,C2BA97F2,keys
 Supercharge,loc_trait_bespoke_armor_rend_on_activated_attacks,EDE57171,keys
+"Superior-Grade
+Tech-Remnants",loc_expeditions_pickup_loot_quality_high,756CFBFA,keys
 Superiority Complex,loc_talent_veteran_increase_damage_vs_elites,2B206EFD,keys
 Suppress Enemies,loc_suppression_objective_1,B3137F66,game_source
 Suppression,loc_weapon_stats_display_suppression,6CB84702,game_source
@@ -1685,7 +1712,7 @@ Tactical Reload,loc_talent_ranger_reload_speed_empty_mag,2BE2BACA,keys
 Tainted Airwaves,loc_circumstance_communication_hack_01_title,5EF02CA8,keys
 Tainted Airwaves plus Hi-Intensity Hunting Grounds,loc_circumstance_communication_hack_02_title,8D8DC76F,keys
 Tainted Airwaves plus Hi-Intensity Shock Troop Gauntlet,loc_circumstance_communication_hack_07_title,4EEA3B49,keys
-Tainted Communications Device,loc_pickup_side_mission_communications_hack_device,85038EEC,game_source
+Tainted Communications Device,loc_pickup_side_mission_communications_hack_device,85038EEC,keys
 Tainted Sacrament,loc_circumstance_skulls_guns_default_title,7219BE6E,keys
 Tainted Sacrament (Hunting Grounds),loc_circumstance_skulls_guns_hunting_grounds_title,9766C4A9,keys
 Tainted Sacrament (Power Supply Interruption),loc_circumstance_skulls_guns_darkness_title,9771E851,keys
@@ -1905,6 +1932,7 @@ Vigilant Autogun,loc_weapon_family_autogun_p3_m3,7CB8FCBE,keys
 Virulent Strain,loc_talent_broker_passive_toxin_infected_enemies_take_increased_damage,C1ABBD9D,game_source
 Viscosity,loc_stimm_lab_viscosity,05A8D9AD,keys
 Voice of Command,loc_talent_veteran_combat_ability_stagger_nearby_enemies,36C11826,keys
+Void Shell,loc_expeditions_pickup_description_force_field_pocketable,BF8BE1F7,keys
 Voidblast Force Staff,loc_weapon_family_forcestaff_p1_m1,EFBD923B,keys
 Voidstrike Force Staff,loc_weapon_family_forcestaff_p4_m1,118DC70C,keys
 Volley Adept,loc_talent_veteran_reload_speed_on_elite_kill,A07849B9,keys
@@ -1913,6 +1941,7 @@ Voltaic,loc_achievement_horde_win_electric_archetype_name,0D98E631,uk_cache
 Voltaic Emitter,loc_talent_cryptic_discharge,0C5B9C4A,game_source
 Voltaic Mandibles Augment,loc_talent_adamant_dog_attacks_electrocute,CB0985B3,keys
 Voltaic Shock Mine,loc_talent_ability_shock_mine,DB593AF0,keys
+Voltaic Snare,loc_expeditions_pickup_description_motion_detection_mine_shock,C172DD40,keys
 Volume,loc_stimm_lab_volume,0938B400,game_source
 Vulture's Mark,loc_talent_broker_keystone_vultures_mark_on_kill,A46E752F,keys
 Waiting for Fatshark Friend Code...,loc_social_menu_find_player_wait_for_input,7FC046C2,keys
