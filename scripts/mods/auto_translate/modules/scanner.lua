@@ -194,6 +194,12 @@ function M.scan_mod(name, lang, opts)
         return a.key < b.key
     end)
     entry.tbl = tbl
+    -- The write happens in M.scan (it has to, the redo pass adds pending items after this returns), so
+    -- the count of placeholders dropped here travels on the entry. A name that is not a local of the
+    -- function that uses it is a global - nil at runtime - and that is exactly the crash this cost
+    -- (scanner.lua:265, "arithmetic on global 'guarded_dropped'"): the scan threw before it wrote
+    -- anything, and Reload did nothing at all.
+    entry.guarded_dropped = guarded_dropped
     return entry
 end
 
@@ -257,7 +263,12 @@ function M.scan(mod, lang, opts)
             -- that still needs a translation is written down as `{ en, hash }`, and an entry whose source
             -- text changed loses its now-wrong text. Once per mod, and only when something changed - an
             -- unchanged scan must not touch the disk (mtime, and every check that reads the folder).
+            local guarded_dropped = entry.guarded_dropped or 0
             if #entry.pending > 0 or guarded_dropped > 0 then
+                -- store.open is the same cached table scan_mod worked on (and with the placeholder
+                -- removals already applied to it); a fresh table here would overwrite the file with
+                -- the pending keys alone.
+                local data = store.open(name, lang)
                 if not data then
                     data = { enabled = true, entries = {} }
                 end

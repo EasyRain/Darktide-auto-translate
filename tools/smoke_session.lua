@@ -322,6 +322,58 @@ check("11: its placeholder is gone", store.open(SCAN_MOD, LANG).entries.shortcut
 check("11: while the real key is still there", store.open(SCAN_MOD, LANG).entries.kept.text, "保留的")
 scanner.attach_guards(nil)
 
+-- ---- 12) a whole scan, with guards, on a mod whose pending keys are all untranslatable ------------
+-- This is the shape that crashed in the game: a mod whose every pending key is a shortcut label or a
+-- symbol. In the scan the count of dropped placeholders travelled through a name that was not a local
+-- of the function that used it - a nil global - so the scan threw before writing anything and "Reload"
+-- did nothing at all (scanner.lua:265, reported from a real session). A whole scan is also the only way
+-- to reach that code: scan_mod alone does not.
+files["../mods/guard_only/guard_only.mod"] = 'mod_localization = "guard_only/loc"'
+files["../mods/guard_only/loc.lua"] = table.concat({
+    "return {",
+    '    tab = { en = "[TAB]" },',
+    '    plus = { en = "+" },',
+    "}", "",
+}, "\n")
+files["../mods/real_work/real_work.mod"] = 'mod_localization = "real_work/loc"'
+files["../mods/real_work/loc.lua"] = table.concat({
+    "return {",
+    '    label = { en = "Reload Speed" },',
+    '    keep = { en = "Kept" },',
+    "}", "",
+}, "\n")
+store.save("real_work", LANG, { enabled = true, entries = {
+    keep = { en = "Kept", hash = util.hash("Kept"), text = "保留的" },
+} })
+-- ...and the untranslatable mod has to-do lines an older version wrote, which this scan must remove
+-- (that is the count that travels on the entry; without it the lines would just stay).
+store.save("guard_only", LANG, { enabled = true, entries = {
+    tab = { en = "[TAB]", hash = util.hash("[TAB]") },
+    plus = { en = "+", hash = util.hash("+") },
+} })
+store.forget_all()
+_G.get_mod = function(name)
+    if name == "DMF" then
+        return { mods = { guard_only = true, real_work = true } }
+    end
+end
+scanner.attach_guards(function(text)
+    if text == "+" or text:match("^%[.*%]$") then return "untranslatable" end
+    return nil
+end)
+local ok_scan, report = pcall(scanner.scan, nil, LANG, {})
+_G.get_mod = nil
+check("12: a scan whose pending keys are all untranslatable does not throw", ok_scan, true)
+check("12: both mods were scanned", report and report.stats.mods_total, 2)
+check("12: the untranslatable keys are counted", report and report.stats.guarded, 2)
+check("12: only the real work is pending", report and report.stats.pending, 1)
+local written = store.open("real_work", LANG)
+check("12: the translation that was there survived the write", written.entries.keep.text, "保留的")
+check("12: and the missing key became a to-do line", written.entries.label.text, nil)
+local pruned = store.open("guard_only", LANG)
+check("12: the untranslatable to-do lines were removed", pruned and next(pruned.entries), nil)
+scanner.attach_guards(nil)
+
 print("")
 if failures > 0 then
     print(string.format("%d FAILURE(S)", failures))
