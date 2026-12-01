@@ -2911,6 +2911,56 @@ else
     end
 end
 
+-- ---------------------------------------------------------------------------
+-- Switching engine tier or API service: the verdict about the old one must not carry over.
+--
+-- Reported by the user after they switched API <-> free and the text followed correctly. The three
+-- things that live *outside* the translation files are the ones that would not: the reuse map, the
+-- failure breaker, and the rate-limit cooldown plus the pace it taught. Each of them was a report:
+--   * the map answered for keys the new service never saw (old wording, old src);
+--   * the breaker stopped the whole engine after three failures of the *previous* service, so the new
+--     provider was never asked at all;
+--   * a 300 s cooldown / doubled interval inherited from a provider the player had just left.
+do
+    local out = {}
+    local function log(fmt, ...) out[#out + 1] = string.format(fmt, ...) end
+    local reset_calls = 0
+    local eng = { reset = function(mod) reset_calls = reset_calls + 1 end }
+    local st = { path_for = function(id, lang) return id .. "." .. lang end,
+                 open = function() return nil end, forget = function() end }
+    online.init({ info = log, log = log, warn = log, popup = function() end }, st, nil, eng, nil, nil)
+    online.state.lang = "zh-cn"
+
+    -- an answer the reuse map is holding: written by "baidu", for a key the new service must see
+    online.shared_text_for_tests.remember("SomeMod", "zh-cn", "Reload Speed", "装填速度", "baidu")
+    check("switch: the reuse map holds the old answer",
+        online.shared_text_for_tests.get("SomeMod", "zh-cn", "Reload Speed").src, "baidu")
+
+    -- a rate limit taught the queue to wait and to slow down
+    online.rate_limit_for_tests.note()
+    online.rate_limit_for_tests.note()
+    local backoff_before = online.min_interval_for_tests("online_api", "baidu")
+    online.rate_limit_for_tests.set_cooldown(1e9)          -- the 300 s quota cooldown
+    check("switch: a cooldown is running", online.status().cooldown > 0, true)
+
+    online.reconfigure(nil)
+
+    check("switch: the old answer is gone",
+        online.shared_text_for_tests.get("SomeMod", "zh-cn", "Reload Speed"), nil)
+    check("switch: the breaker was reset", reset_calls, 1)
+    check("switch: the cooldown is gone", online.status().cooldown, 0)
+    check("switch: and the pace came back", online.min_interval_for_tests("online_api", "baidu") < backoff_before, true)
+    check("switch: the cooldown clock is cleared", online.rate_limit_for_tests.cooldown_until(), 0)
+
+    -- Without reconfigure the same state is still there, so the checks above are measuring it.
+    online.shared_text_for_tests.remember("SomeMod", "zh-cn", "Reload Speed", "装填速度", "deepl")
+    online.rate_limit_for_tests.set_cooldown(1e9)
+    check("switch: (control) the map keeps it when nothing resets",
+        online.shared_text_for_tests.get("SomeMod", "zh-cn", "Reload Speed").src, "deepl")
+    check("switch: (control) and so does the cooldown", online.status().cooldown > 0, true)
+    online.rate_limit_for_tests.set_cooldown(0)
+end
+
 print(string.format("%d failure(s) in total", failures))
 os.exit(failures == 0 and 0 or 1)
 

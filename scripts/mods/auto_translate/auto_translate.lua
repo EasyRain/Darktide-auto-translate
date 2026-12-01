@@ -856,15 +856,18 @@ mod.on_setting_changed = function(setting_id)
             engines.reset(mod)
         end
 
-        -- Answers cached in memory carry the engine that produced them, and a reused answer is written into
-        -- the file with that engine's marker (online.shared_text, store.set_entry). Switching the *service*
-        -- - Baidu to DeepL, which is what the player actually changes, since both are the API engine - left the
-        -- map full of the previous service's text, so keys whose source was already in it were "answered"
-        -- without a request (30 ms from queued to finished in the log) and the file kept the old wording and
-        -- the old src. Both settings are cleared here for that reason: `engine` picks the tier, `api_provider`
-        -- picks the service inside it.
-        if setting_id == "engine" or setting_id == "api_provider" then
-            online.clear_shared_text()
+        -- Everything this session concluded about the *previous* configuration is dropped here
+        -- (online.reconfigure): the reuse map (answers carry the engine that produced them, so a key
+        -- whose source was in it was "answered" without a request and kept the old wording and src),
+        -- the failure breaker (a service that failed three times pauses the whole engine - the new
+        -- provider would never be asked), and the rate-limit cooldown plus the learned pace (up to
+        -- 300 s and a doubled interval inherited from a provider we just left).
+        --
+        -- `engine` picks the tier, `api_provider` the service inside it, and `custom_*` re-points the
+        -- generic provider at another endpoint - all three are a different service, not a new key for
+        -- the same one (`online_api_key` keeps its own, narrower reset).
+        if setting_id == "engine" or setting_id == "api_provider" or setting_id:sub(1, 7) == "custom_" then
+            online.reconfigure(mod)
         end
 
         online.flush(mod)

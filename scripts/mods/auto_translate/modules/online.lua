@@ -250,6 +250,15 @@ local function note_rate_limit_ok()
     end
 end
 
+-- Everything the *old* configuration taught us about pacing, dropped. A different service has its own
+-- limits, and inheriting a doubled interval (or a "three 429s in a row" streak) from the provider the
+-- player just switched away from makes the new one look slow or throttled before it has said anything.
+-- A field rather than a `local function`: this chunk is at LuaJIT's ceiling of 200 locals, and one
+-- more local is a load error ("main function has more than 200 local variables").
+function M.reset_pacing()
+    backoff, backoff_ok, rate_limit_streak, rate_limit_notified = 1, 0, 0, false
+end
+
 local LOG_EVERY = 25
 
 -- How much of a reply this layer keeps, and the ceiling the core clamps it to (AT_MAX_BODY).
@@ -2162,9 +2171,10 @@ M.rate_limit_for_tests = {
     ok = note_rate_limit_ok,
     pause = rate_limit_pause,
     state = function() return backoff, backoff_ok, rate_limit_streak end,
-    reset = function()
-        backoff, backoff_ok, rate_limit_streak, rate_limit_notified = 1, 0, 0, false
-    end,
+    reset = function() M.reset_pacing() end,
+    -- The rate-limit cooldown the queue is holding (seconds, wall clock based) - see reconfigure.
+    set_cooldown = function(until_elapsed) cooldown_until = until_elapsed end,
+    cooldown_until = function() return cooldown_until end,
     defaults = {
         pause = RATE_LIMIT_PAUSE,
         max_pause = RATE_LIMIT_PAUSE_MAX,
@@ -2560,6 +2570,26 @@ M.shared_text_for_tests = {
     get = shared_text_for,
     clear = function() shared_text = {} end,
 }
+
+-- The engine tier or the API service changed: everything this session concluded about the *old* one
+-- has to go, or the new one inherits its verdict. Three of those conclusions are sticky, and each of
+-- them has cost a report:
+--
+--   * the shared-text map carries the engine that produced each answer, so a key whose source text was
+--     already in it was "answered" without a request and the file kept the old wording;
+--   * the failure breaker belongs to the service that failed - after switching away from a dead one,
+--     "paused after 3 failures" means the new provider is never asked at all;
+--   * the rate-limit cooldown and the learned pace belong to the service that hit the limit - up to
+--     300 s of waiting, at a doubled interval, for a provider that has not been asked anything yet.
+function M.reconfigure(mod)
+    M.clear_shared_text()
+    cooldown_until = 0
+    tier_retries = 0
+    M.reset_pacing()
+    if engines and engines.reset then
+        engines.reset(mod)
+    end
+end
 
 local function store_translation(mod, item, text, src)
     local data = data_for(item.mod_id, M.state.lang)
