@@ -87,6 +87,13 @@ function M.scan_mod(name, lang, opts)
         return entry
     end
 
+    -- Every key the mod has, whatever its shape: a key whose entry is just `{ ["de"] = "..." }` is
+    -- still a key, and its store entry is not an orphan.
+    local present = {}
+    for key in pairs(tbl) do
+        present[key] = true
+    end
+
     for key, value in pairs(tbl) do
         if type(value) == "table" and type(value["en"]) == "string" and value["en"] ~= "" then
             entry.total = entry.total + 1
@@ -146,6 +153,18 @@ function M.scan_mod(name, lang, opts)
             end
         end
         entry.pending = kept
+    end
+
+    -- Entries for keys the mod no longer has are *kept* (a key that comes back finds its translation
+    -- again - the hash decides whether it still matches - and nothing here is worth throwing a hand
+    -- written translation away for). Counted so the log can say it out loud instead of leaving the
+    -- player to wonder why a string is in the file but not in the game.
+    if type(data) == "table" and type(data.entries) == "table" then
+        for key in pairs(data.entries) do
+            if not present[key] then
+                entry.orphans = (entry.orphans or 0) + 1
+            end
+        end
     end
 
     table.sort(entry.pending, function(a, b)
@@ -249,11 +268,20 @@ function M.scan(mod, lang, opts)
             st.parked = st.parked + (entry.parked or 0)
             st.redo = st.redo + (entry.redo or 0)
             st.reused = st.reused + (entry.reused or 0)
+            st.orphans = (st.orphans or 0) + (entry.orphans or 0)
             if entry.skipped then
                 st.skipped = st.skipped + 1
                 util.log(mod, "skipped %s: %s", name, entry.skipped)
             end
         end
+    end
+
+    -- Entries whose key the mod does not have any more: kept (see scan_mod), and said out loud once,
+    -- because a file that holds strings the game no longer shows is the kind of thing a player reads as
+    -- a bug.
+    if (report.stats.orphans or 0) > 0 then
+        util.info(mod, "%d entr(ies) in the translation files belong to strings their mod no longer has (kept, so a key that comes back finds its translation again)",
+            report.stats.orphans)
     end
 
     -- Say the saving out loud: these keys were answered from another key's translation instead of

@@ -271,6 +271,32 @@ files[path] = files[path] .. "\n-- the player was here\n"
 check("10: and a real edit still reads as one",
     online.edited_since_load_for_tests(MOD, LANG), true)
 
+-- ---- 11) a key the mod no longer has: the entry is kept, and counted ----------------------------
+-- "My translation file has a string the game does not show any more" is the kind of thing a player
+-- reads as a bug. The entry stays (a key that comes back finds its translation again, and nobody's
+-- hand written text is thrown away for tidiness), but the scan counts it and says so once.
+local scanner = assert(loadfile(mods .. "/scanner.lua"))()
+scanner.init(util, store)
+local SCAN_MOD = "shrunk_mod"
+files["../mods/" .. SCAN_MOD .. "/" .. SCAN_MOD .. ".mod"] = 'mod_localization = "' .. SCAN_MOD .. '/loc"'
+files["../mods/" .. SCAN_MOD .. "/loc.lua"] = table.concat({
+    "return {",
+    '    kept = { en = "Kept" },',
+    '    fresh = { en = "Fresh" },',
+    "}", "",
+}, "\n")
+seed({})
+store.save(SCAN_MOD, LANG, { enabled = true, entries = {
+    kept = { en = "Kept", hash = util.hash("Kept"), text = "保留的" },
+    gone = { en = "Gone", hash = util.hash("Gone"), text = "已经没有了" },
+} })
+local scanned = scanner.scan_mod(SCAN_MOD, LANG, {})
+check("11: the mod's keys are counted", scanned.total, 2)
+check("11: the missing one is a to-do key", #scanned.pending, 1)
+check("11: and the entry of the removed key is still there",
+    store.open(SCAN_MOD, LANG).entries.gone.text, "已经没有了")
+check("11: the scan counts it as an orphan", scanned.orphans, 1)
+
 print("")
 if failures > 0 then
     print(string.format("%d FAILURE(S)", failures))
