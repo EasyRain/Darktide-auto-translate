@@ -2976,8 +2976,10 @@ do
     -- target, so a service asked for "English to Russian" would be fed Chinese.
     check("skip: a CJK source for a non-CJK target", reason("法务官", "ru"), "untranslatable")
     check("skip: ...and a mixed one", reason("法务官 (Adamant)", "ru"), "untranslatable")
-    -- Japanese keeps it on purpose: Chinese source into Japanese is a legitimate ask.
-    check("skip: ...but a Japanese target still accepts it", reason("法务官 (Adamant)", "ja"), nil)
+    -- No target keeps it: a CJK source is the game's own language (a mod's Localize()), not a source
+    -- string - there is no mod whose `en` really is Chinese, so "Chinese into Japanese" cannot happen
+    -- legitimately.
+    check("skip: ...and for Japanese too", reason("法务官 (Adamant)", "ja"), "untranslatable")
     check("skip: a Cyrillic source is left translatable (a Russian mod's own text)",
         reason("Перевести (Translate)", "zh-cn"), nil)
     -- The real shape: a colour name wrapped in the game's own colour tag (NumericUI / true_level).

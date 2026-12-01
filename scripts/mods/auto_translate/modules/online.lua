@@ -896,17 +896,23 @@ M.is_asset_entry_for_tests = is_asset_entry
 -- Detected by script: one leading byte in E3..ED means a three-byte UTF-8 sequence
 -- in U+3000..U+DFFF, which covers CJK ideographs, kana and Hangul.
 --
--- The target decides what a CJK source means (2026-12-01), and there are two cases:
---   * a non-CJK target (ru, de, ...) - a string with CJK in it is not English, so a service
---     asked for "English to Russian" would be fed Chinese. It is a mod that built its text
---     with the game's own Localize(), so `en` is whatever the game was showing; left alone
---     whatever the target is.
---   * a Chinese target - it is not a translation at all.
--- A Japanese or Korean target keeps it: Chinese source text into Japanese is a legitimate
--- ask (a Chinese mod read by a Japanese player), and the pure-CJK case is dropped by
--- has_letters anyway. Cyrillic/Greek sources are the same kind of "not English" but a
--- Russian-authored mod's `en` is worth translating, so they are left translatable - none
--- of them exists in the installed set.
+-- A CJK source is skipped for EVERY target (2026-12-01). Measured, not assumed: no installed
+-- mod writes Chinese into `en` as a literal - the only CJK sources are mods that build their
+-- text with the game's own `Localize()` (`en = Localize(breed.display_name)`, often inside a
+-- loop over game data), so `en` is the *game's current language*, not a source string.
+--
+-- That means two things follow, and neither needs the target:
+--   * for a Chinese target it is not a translation at all;
+--   * for any other target the string would be handed to a service as "English to X" while
+--     being Chinese - which is either refused or answered with nonsense.
+-- The one case that would make "Chinese into Japanese" a legitimate request - a mod whose
+-- `en` really is Chinese - does not exist, and a mod that computes its text cannot be
+-- translated at all: the same string is Chinese in a Chinese game and Japanese in a Japanese
+-- one, so there is nothing stable to translate from.
+--
+-- Cyrillic/Greek sources are the same "not English" shape but a Russian-authored mod's `en`
+-- may legitimately be its own text, so they stay translatable - no installed mod has one, and
+-- the pure forms are dropped by has_letters anyway.
 
 local function contains_cjk(text)
     for i = 1, #text do
@@ -917,11 +923,6 @@ local function contains_cjk(text)
     end
     return false
 end
-
--- The two Chinese targets, where a CJK source is not a translation but the same language.
--- (Japanese and Korean are CJK *targets* - see CJK_TARGETS - but a Chinese source into those is a
--- legitimate request, so they are deliberately not in this table.)
-local CJK_SAME_LANGUAGE = { ["zh-cn"] = true, ["zh-tw"] = true }
 
 -- Is there anything in this string worth translating?
 --
@@ -937,7 +938,7 @@ local function translatable(text, lang)
     if is_key_label(text) then
         return false
     end
-    if contains_cjk(text) and (CJK_SAME_LANGUAGE[lang] or not CJK_TARGETS[lang]) then
+    if contains_cjk(text) then
         return false
     end
     return true
