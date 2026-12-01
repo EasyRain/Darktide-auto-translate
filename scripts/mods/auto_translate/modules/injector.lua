@@ -63,9 +63,19 @@ end
 --
 -- Across a restart the table comes from the mod's own Lua again, so nothing here is needed then; within a
 -- session this is the only record of what was ours.
-function M.is_ours(name, key)
+--
+-- The *language* is part of the question. A mod can ship zh-cn and not ja; translating that mod into ja
+-- in this session used to make those keys read as "ours" in every language, so switching back to auto
+-- stopped counting the author's own zh-cn text as the author's - the keys were queued and overwritten
+-- with machine text (seen in a real session: 54 of one mod's keys). `lang` is optional only so older
+-- callers keep working; everything in this mod passes it.
+function M.is_ours(name, key, lang)
     local per_mod = written[name]
-    return per_mod ~= nil and per_mod[key] ~= nil
+    local rec = per_mod ~= nil and per_mod[key] or nil
+    if rec == nil then
+        return false
+    end
+    return lang == nil or rec.lang == lang
 end
 
 -- Merge our translations into a localization table that DMF is about to register.
@@ -119,7 +129,7 @@ function M.merge(mod, name, loc_table, lang, remember_only)
             -- A value that is already filled stays untouched - unless this mod put it there itself. That is
             -- the "delete the file, switch engine, reload" path: our own text from earlier in the session must
             -- not stop the store's (new engine's) text from taking its place. See M.is_ours.
-            local ours = M.is_ours(name, key)
+            local ours = M.is_ours(name, key, lang)
             if not (type(existing) == "string" and existing ~= "") or ours then
                 local hash = util.hash(value["en"])
                 local text, src, needs_backfill = store.lookup(data, key, value["en"], hash)

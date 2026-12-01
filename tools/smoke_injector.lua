@@ -99,6 +99,17 @@ check_true("but the live table is remembered", injector.tables["off_mod"] == loc
 check("turning it on then writes into that same table", injector.merge(nil, "off_mod", loc4, "zh-cn"), 1)
 check("the text is there", loc4.alpha["zh-cn"], "阿尔法")
 
+-- ---- 4) "ours" is per language ----------------------------------------------------------------
+-- A mod can ship zh-cn and not ja. Translating it into ja in this session made those keys read as
+-- "ours" in *every* language, so switching back to auto stopped counting the author's own zh-cn text
+-- as the author's and overwrote it (54 keys of one mod, seen in a real session). injector.is_ours
+-- therefore takes the language.
+local loc_ja = { alpha = { en = "Alpha" } }
+injector.merge(nil, "lang_mod", loc_ja, "ja")
+check("a ja merge is ours in ja", injector.is_ours("lang_mod", "alpha", "ja"), true)
+check("and not ours in zh-cn", injector.is_ours("lang_mod", "alpha", "zh-cn"), false)
+check("a key nobody wrote is not ours anywhere", injector.is_ours("lang_mod", "beta", "ja"), false)
+
 print("")
 if failures > 0 then
     print(string.format("%d FAILURE(S)", failures))

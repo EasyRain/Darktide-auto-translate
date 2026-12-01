@@ -797,7 +797,12 @@ function M.save(mod_id, lang, data)
         for _, entry in pairs(entries) do
             total = total + 1
             local s = (type(entry) == "table" and entry.src) or nil
-            if s == nil or s == "" then s = "hand" end
+            if s == nil or s == "" then
+                -- No marker: hand written, unless there is no text at all - that is a placeholder, the
+                -- to-do line the scan writes (counting it as "hand" made a file of 435 to-do keys read
+                -- as 435 hand written ones).
+                s = entry_has_text(entry) and "hand" or "pending"
+            end
             counts[s] = (counts[s] or 0) + 1
         end
         local parts = {}
@@ -816,7 +821,9 @@ function M.save(mod_id, lang, data)
         local listed = {}
         for key, entry in pairs(entries) do
             local s = (type(entry) == "table" and entry.src) or nil
-            if s == nil or s == "" then s = "hand" end
+            if s == nil or s == "" then
+                s = entry_has_text(entry) and "hand" or "pending"
+            end
             listed[#listed + 1] = string.format("%s(%s)", tostring(key), tostring(s))
         end
         table.sort(listed)
@@ -824,7 +831,15 @@ function M.save(mod_id, lang, data)
             table.concat(listed, ", "):sub(1, 700))
     end
 
-    return util.write_file_atomic(path, M.serialize(mod_id, lang, data))
+    local text = M.serialize(mod_id, lang, data)
+    local ok = util.write_file_atomic(path, text)
+    -- The size the queue compares against (edit detection) is the one this write produced: without this
+    -- the scan's own to-do-list write looked like a player edit, and the next flush re-read the file and
+    -- logged "was edited" (seen in a real session, on every launch).
+    if ok then
+        open_size[open_key(mod_id, lang)] = #text
+    end
+    return ok
 end
 
 -- Returns the usable translation for a source text, or nil.

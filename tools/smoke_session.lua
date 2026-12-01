@@ -254,6 +254,23 @@ check("9: the hand filled text is served", store.lookup(rescanned, "b", "Two", u
 check("9: and it is not a placeholder any more",
     store.entry_is_placeholder_for_tests(rescanned.entries.b), false)
 
+-- ---- 10) the scan's own write is not "the player edited the file" ---------------------------------
+-- The scan writes the to-do list after the store was opened, so the file on disk is newer than what
+-- open recorded. Comparing that against the stored size made the first flush believe the player had
+-- edited the file and merge it back - harmless, but it logged "was edited" on every launch, and a real
+-- edit is exactly what that line is supposed to mean (2026-12-01 session log).
+seed({ a = entry("One", "一", "deepl") })
+local opened = store.open(MOD, LANG)
+store.reconcile(opened, { { key = "b", en = "Two", hash = util.hash("Two") } })
+check("10: the scan writes the to-do list", store.save(MOD, LANG, opened), true)
+online.data_for_for_tests(MOD, LANG)
+check("10: that write does not read as an edit",
+    online.edited_since_load_for_tests(MOD, LANG), false)
+-- ...while a real edit still does.
+files[path] = files[path] .. "\n-- the player was here\n"
+check("10: and a real edit still reads as one",
+    online.edited_since_load_for_tests(MOD, LANG), true)
+
 print("")
 if failures > 0 then
     print(string.format("%d FAILURE(S)", failures))

@@ -2483,9 +2483,23 @@ function M.start(mod, report, lang)
         is_local and "offline model" or table.concat(providers, ", "),
         #notes > 0 and (" (" .. table.concat(notes, ", ") .. ")") or "")
 
-    -- The second value says why when nothing was queued: with a fully translated install that is the
-    -- normal case, and the caller must not report it as "see the warnings above" - there are none.
-    return queued > 0, queued == 0 and "every key already has a translation" or nil
+    -- The second value says why when nothing was queued, and there are two answers. With a fully
+    -- translated install that is the normal case ("every key already has a translation"); with pending
+    -- keys the guards passed over - colour swatches, one-word labels - it is *not*, and the old text
+    -- sent the player looking for missing translations that were right there. Reported from a session
+    -- whose 1125 pending keys were all colour names.
+    local reason
+    if queued <= 0 then
+        local passed_over = skipped + colours
+        if passed_over <= 0 then
+            reason = "every key already has a translation"
+        else
+            reason = string.format(
+                "%d key(s) were passed over by the guards (%d colour/font name(s), %d too short or without letters)",
+                passed_over, colours, skipped)
+        end
+    end
+    return queued > 0, reason
 end
 
 function M.stop(mod)
