@@ -561,13 +561,11 @@ end
 -- Mod options: "Reload translation files"
 function mod.reload_translations()
     -- keep whatever has already been translated before tearing the queue down
-    local flushed = online.flush(mod)
-    online.stop(mod)
-    -- Reload means "read the files again": the store keeps one table per (mod, language) for the whole
-    -- session (store.open), so without this a hand edit made in game would still be answered from the
-    -- table read at startup. It also drops everything cached in memory, which is what the button
-    -- promises.
-    online.forget_cache()
+    -- Save, stop, and forget everything read from disk (online.reload_reset): Reload means "read the
+    -- files again", and the store keeps one table per (mod, language) for the whole session - without
+    -- the reset a file the player deleted would still be answered from the table read at startup, and
+    -- the old engine's text would come back.
+    local flushed = online.reload_reset(mod)
     engines.reset(mod) -- give a paused engine another chance
     glossary.load(true)
     if flushed > 0 then

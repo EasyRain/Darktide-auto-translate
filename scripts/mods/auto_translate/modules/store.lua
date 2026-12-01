@@ -631,17 +631,30 @@ end
 -- and end up as nil as well: a file that cannot be parsed is not a file this session can use.
 function M.open(mod_id, lang)
     local key = open_key(mod_id, lang)
+    local path = M.path_for(mod_id, lang)
     local cached = open_cache[key]
     if cached == MISSING then
+        -- The file may have been dropped in since (the "open the folder, put a file there, Reload"
+        -- flow): a cached "there is nothing" must not outlive the disk.
+        if util.file_exists(path) then
+            open_cache[key] = nil
+        else
+            return nil
+        end
+    elseif cached ~= nil then
+        -- Deleted under us (the player deletes one mod's file to have it redone): answering from the
+        -- table we read at startup is exactly what made the file come back with the old text.
+        if util.file_exists(path) then
+            return cached
+        end
+        open_cache[key] = nil
+        open_size[key] = nil
         return nil
-    end
-    if cached ~= nil then
-        return cached
     end
     local data, err = M.load(mod_id, lang)
     if data then
         open_cache[key] = data
-        open_size[key] = size_of(M.path_for(mod_id, lang))
+        open_size[key] = size_of(path)
         return data
     end
     open_cache[key] = MISSING

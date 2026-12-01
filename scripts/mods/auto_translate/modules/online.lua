@@ -1430,15 +1430,36 @@ function M.flush(mod)
 end
 
 -- Drops cached store tables so the next run re-reads them from disk.
+--
+-- `loaded_from_disk` and `seen_size` go with them, because they describe the files being forgotten:
+-- "we read this file at time T, it was N bytes" is not true any more after a reset. The queue would
+-- recover on its own (its next data_for treats the pair as "deleted since load" and drops both), so
+-- this is not the mechanism that keeps a deleted file from being written back - store.open's own disk
+-- check and the deleted-since-load rule are. It is the state, not the rescue.
 function M.forget_cache()
     data_cache = {}
     dirty = {}
     dirty_count = 0
+    loaded_from_disk = {}
+    seen_size = {}
     -- The store's own cache is the one the scanner and the injector see: half a reset would leave the
     -- queue reading a table nobody else has.
     if store.forget_all then
         store.forget_all()
     end
+end
+
+-- One button's worth of reset: save what is done, stop, and forget everything read from disk.
+--
+-- mod.reload_translations (the "Reload translations" button) is exactly this followed by a fresh
+-- pipeline run; it lives here so tools/smoke_session.lua can drive the same sequence instead of a
+-- copy of it. The order matters: the flush must happen *before* the cache is dropped, so a file the
+-- player deleted is still "deleted since load" for it (flush then declines to write it back).
+function M.reload_reset(mod)
+    local written = M.flush(mod)
+    M.stop(mod)
+    M.forget_cache()
+    return written
 end
 
 -- ---------------------------------------------------------------------------

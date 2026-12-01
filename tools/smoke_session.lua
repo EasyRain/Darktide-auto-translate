@@ -169,6 +169,53 @@ check("6: an edit changes the size", store.size_at_open(MOD, LANG) ~= #files[pat
 online.forget_cache()
 check("6: forget_all drops the recorded size", store.size_at_open(MOD, LANG), nil)
 
+-- ---- 7) switch engine, delete the file, press Reload -------------------------------------------
+-- The flow reported twice in the past: engine A's file is deleted, the engine is switched, "Reload
+-- translations" is pressed - and the file came back with engine A's text. The cause was a cache
+-- answering for a file that no longer existed. With one table per (mod, language) there are now two
+-- caches in that path (the store's and the queue's), so this asserts the button's own sequence:
+-- flush, stop, forget (online.reload_reset) - the exact calls mod.reload_translations makes.
+seed({ a = entry("One", "一", "baidu"), b = entry("Two", "二", "baidu") })
+local startup = store.open(MOD, LANG)
+check("7: the file starts with engine A's text", startup.entries.a.src, "baidu")
+translate(MOD, "c", "Three", "三", "baidu")
+check("7: engine A wrote a file", online.flush(nil), 1)
+check("7: and the file says so", on_disk("c").src, "baidu")
+
+-- The player switches the engine (the setting change clears the reuse map), deletes this mod's file
+-- and presses Reload.
+online.clear_shared_text()
+files[path] = nil
+check("7: the store's table is dropped by the reset", (function()
+    online.reload_reset(nil)
+    return store.open(MOD, LANG)
+end)(), nil)
+local run = online.data_for_for_tests(MOD, LANG)
+check("7: the new run starts from an empty store", next(run.entries), nil)
+translate(MOD, "a", "One", "一（新引擎）", "bing")
+translate(MOD, "b", "Two", "二（新引擎）", "bing")
+check("7: the new engine's work is written", online.flush(nil), 1)
+check("7: with its own text", on_disk("a").text, "一（新引擎）")
+check("7: and its own marker", on_disk("a").src, "bing")
+check("7: no old engine text is left", files[path]:find("baidu", 1, true), nil)
+check("7: nor its entries", on_disk("c"), nil)
+
+-- ---- 8) delete the file without pressing Reload ------------------------------------------------
+-- The self-check in store.open: a cached table must not outlive its file, so the next run (which can
+-- come from any trigger) reads "no file" and redoes the mod - the behaviour before the cache existed.
+seed({ a = entry("One", "一", "baidu") })
+local cached_before = store.open(MOD, LANG)
+check("8: the table is cached", store.is_cached_for_tests(MOD, LANG), true)
+files[path] = nil
+check("8: a deleted file is not answered from the cache", store.open(MOD, LANG), nil)
+check("8: and the cache is gone", store.is_cached_for_tests(MOD, LANG), false)
+check("8: the old table is not reused", cached_before ~= nil, true)
+local rerun = online.data_for_for_tests(MOD, LANG)
+check("8: the run starts from nothing", next(rerun.entries), nil)
+translate(MOD, "a", "One", "一（重做）", "bing")
+check("8: the file comes back", online.flush(nil), 1)
+check("8: with the new text", on_disk("a").text, "一（重做）")
+
 print("")
 if failures > 0 then
     print(string.format("%d FAILURE(S)", failures))
