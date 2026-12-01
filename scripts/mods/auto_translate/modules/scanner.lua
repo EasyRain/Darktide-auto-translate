@@ -133,6 +133,10 @@ function M.scan_mod(name, lang, opts)
                         -- text that is already in the target language). A placeholder an older version
                         -- wrote for it goes now; an entry with text, or a refusal record, is left alone.
                         entry.guarded = (entry.guarded or 0) + 1
+                        if skip == "colour" then
+                            -- The only one of these the player can turn back on ("Translate colour names").
+                            entry.guarded_colours = (entry.guarded_colours or 0) + 1
+                        end
                         if data and type(data.entries) == "table" and store.is_placeholder(data.entries[key]) then
                             data.entries[key] = nil
                             guarded_dropped = guarded_dropped + 1
@@ -305,6 +309,7 @@ function M.scan(mod, lang, opts)
             st.reused = st.reused + (entry.reused or 0)
             st.orphans = (st.orphans or 0) + (entry.orphans or 0)
             st.guarded = (st.guarded or 0) + (entry.guarded or 0)
+            st.guarded_colours = (st.guarded_colours or 0) + (entry.guarded_colours or 0)
             if entry.skipped then
                 st.skipped = st.skipped + 1
                 util.log(mod, "skipped %s: %s", name, entry.skipped)
@@ -316,8 +321,12 @@ function M.scan(mod, lang, opts)
     -- that build their text with the game's own Localize() (so their `en` is already the game language).
     -- Said out loud once, because "why is my list shorter than the mod" is a fair question.
     if (report.stats.guarded or 0) > 0 then
-        util.info(mod, "%d key(s) are not translatable (shortcut labels, symbols, colour/font names, or already in the target language) and are left out of the list",
-            report.stats.guarded)
+        -- Two different answers in one number is what made this confusing: colour/font swatches are a
+        -- *preference* ("Translate colour names" turns them back on), while the rest cannot be
+        -- translated at all (shortcut labels, symbols, text that is already in the target language).
+        local colours = report.stats.guarded_colours or 0
+        util.info(mod, "%d key(s) left out of the list: %d colour/font name(s) (the «Translate colour names» option turns those back on), %d that cannot be translated (shortcut labels, symbols, text already in the target language)",
+            report.stats.guarded, colours, report.stats.guarded - colours)
     end
 
     -- Entries whose key the mod does not have any more: kept (see scan_mod), and said out loud once,
