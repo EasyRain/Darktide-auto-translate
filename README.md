@@ -1034,6 +1034,7 @@ python tools\check_localization.py               # 148 keys × 12 languages
 luajit tools\smoke_online.lua                    # loads modules/online.lua with stubs, runs 262 assertions
 python tools\build_term_keys.py <mods> --keep-version   # the key list rebuilds, and every key survives it
 luajit tools\smoke_store.lua                     # hand-written vs machine markers in a translation file
+luajit tools\smoke_session.lua                   # one table per file: in-game edit, delete and Reload, in one session
 luajit tools\smoke_hud.lua                       # the progress HUD's line splitting (long warnings)
 luajit tools\smoke_injector.lua                  # merging into other mods' tables, and taking it back out
 luajit tools\smoke_options_refresh.lua           # option texts: translated, and back to the source language
