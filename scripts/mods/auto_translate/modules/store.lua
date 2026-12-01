@@ -604,9 +604,24 @@ end
 -- tools and for the merge path, which has to see what is on disk *now*.
 -- ---------------------------------------------------------------------------
 local open_cache = {}
+-- The size of the file as `open` read it. The queue compares it with the file on disk to spot an edit
+-- the player made while the game runs (online.edited_since_load), and with one shared table it is the
+-- *open* that saw the disk - taking the size when the queue first asks would hide an edit made
+-- between startup and that moment.
+local open_size = {}
 -- Sentinel, not nil: "we asked and there is no file" is an answer worth caching as well - otherwise
 -- every scan of a mod without a store would stat the disk again.
 local MISSING = {}
+
+-- Every file operation has to go through util (the game's Lua has no `io`), and this is only a size -
+-- the content is read anyway by load, but that happens inside util.load_lua_file, which does not
+-- report it.
+local function size_of(path)
+    if type(util.read_file) ~= "function" then return nil end
+    local content = util.read_file(path)
+    if type(content) ~= "string" then return nil end
+    return #content
+end
 
 local function open_key(mod_id, lang)
     return tostring(mod_id) .. "\0" .. tostring(lang)
@@ -626,6 +641,7 @@ function M.open(mod_id, lang)
     local data, err = M.load(mod_id, lang)
     if data then
         open_cache[key] = data
+        open_size[key] = size_of(M.path_for(mod_id, lang))
         return data
     end
     open_cache[key] = MISSING
@@ -633,11 +649,20 @@ function M.open(mod_id, lang)
 end
 
 function M.forget(mod_id, lang)
-    open_cache[open_key(mod_id, lang)] = nil
+    local key = open_key(mod_id, lang)
+    open_cache[key] = nil
+    open_size[key] = nil
 end
 
 function M.forget_all()
     open_cache = {}
+    open_size = {}
+end
+
+-- The file size at the moment `open` read it, or nil when there is no file. The queue compares it with
+-- the size on disk; a difference means the player edited the file under us.
+function M.size_at_open(mod_id, lang)
+    return open_size[open_key(mod_id, lang)]
 end
 
 -- Reported by tools/smoke_store.lua: two opens must be the same table, and forget must re-read.

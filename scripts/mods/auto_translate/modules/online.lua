@@ -1368,7 +1368,11 @@ local function data_for(mod_id, lang)
         data = store.open(mod_id, lang)
         if type(data) == "table" then
             loaded_from_disk[k] = true
-            seen_size[k] = file_size(path_for(mod_id, lang))
+            -- The size as the *store* read it, not as it is now: with one shared table per (mod,
+            -- language) the disk was read at store.open, possibly before this call, and an edit made
+            -- in between has to count as an edit (store.size_at_open).
+            seen_size[k] = (store.size_at_open and store.size_at_open(mod_id, lang))
+                or file_size(path_for(mod_id, lang))
         else
             data = { enabled = true, entries = {} }
             seen_size[k] = nil
@@ -2552,6 +2556,11 @@ local function store_translation(mod, item, text, src)
         M.state.live = (M.state.live or 0) + 1
     end
 end
+
+-- The production "a translation arrived" path: store it, remember we wrote it, mark the file dirty.
+-- Exported for tools/smoke_session.lua, which drives whole sessions against a fake file system. (A
+-- name assigned before its local is declared would be nil - see the note above clear_shared_text.)
+M.store_translation_for_tests = store_translation
 
 -- Forward declarations. dispatch() is defined before these two, and without the
 -- declaration Lua resolves the names as *globals* inside it: the calls were nil, so any

@@ -1,0 +1,177 @@
+-- smoke_session.lua -- the session flows that were fixed the hard way, with the store's shared table.
+--
+-- Why: store.open gives one table per (mod, language) for the whole session, so the three writers
+-- (scanner, injector, queue) stop overwriting each other. That makes the store's cache *older* than
+-- the disk in one new way: a file the queue has not touched yet can already have been edited by the
+-- player. Everything below is a flow that cost a session to get right once, kept here so the cache
+-- cannot quietly break it:
+--
+--   1. the player edits a translation file *in game*, before the queue's first write
+--      -> their text must survive that write, and the run's own new translation must land next to it;
+--   2. they edit it again later, now that the queue holds the file
+--      -> same rule, through online.flush's merge path;
+--   3. they delete one mod's file mid-session and press Reload
+--      -> the keys are pending again and the file is written from scratch;
+--   4. they set `manual = true` in the file and press Reload
+--      -> the instruction is carried out then, not at the next game start;
+--   5. a mod that never had a file gets one (the ordinary first run, which "deleted" must not cover).
+--
+--   luajit tools/smoke_session.lua
+local here = arg[0]:match("^(.*)[/\\][^/\\]*$") or "."
+local mods = here .. "/../scripts/mods/auto_translate/modules"
+
+local failures = 0
+local function check(label, actual, expected)
+    local pass = actual == expected
+    if not pass then
+        failures = failures + 1
+    end
+    print(string.format("%-4s %-52s got %-20s want %s",
+        pass and "ok" or "FAIL", label, tostring(actual), tostring(expected)))
+end
+local function check_true(label, value)
+    check(label, value and true or false, true)
+end
+
+-- ---- an in-memory file system, the same shape the game's util gives us --------------------------
+-- The game has no `io`, so every read and write goes through util; the tests use the same door,
+-- which means store.load / store.save / online.file_size are exercised for real.
+local files = {}
+local util = {
+    TRANSLATIONS_DIR = "/at",
+    ensure_dir = function() return true end,
+    file_exists = function(p) return files[p] ~= nil end,
+    read_file = function(p) return files[p] end,
+    load_lua_file = function(p)
+        local src = files[p]
+        if not src then return nil, "missing" end
+        local loaded, err = pcall(function() return (loadstring or load)(src)() end)
+        if not loaded then return nil, err end
+        return err
+    end,
+    write_file_atomic = function(p, content)
+        files[p] = content
+        return true
+    end,
+    hash = function(s) return "h" .. tostring(#tostring(s)) end,
+    info = function() end, log = function() end, warn = function() end,
+}
+
+local store = assert(loadfile(mods .. "/store.lua"))()
+store.init(util)
+local online = assert(loadfile(mods .. "/online.lua"))()
+online.init(util, store)
+
+local MOD, LANG = "some_mod", "zh-cn"
+local path = store.path_for(MOD, LANG)
+online.state.lang = LANG          -- the queue stores into the language it is running for
+
+-- One translation arriving, through the production path (store + note written + mark the file dirty).
+local function translate(mod_id, key, en, text, src)
+    online.store_translation_for_tests(nil, { mod_id = mod_id, key = key, en = en, hash = util.hash(en) }, text, src)
+end
+
+local function seed(entries, extra)
+    local data = { enabled = true, entries = entries }
+    for k, v in pairs(extra or {}) do data[k] = v end
+    files[path] = store.serialize(MOD, LANG, data)
+    store.forget_all()                    -- a fresh session
+    online.forget_cache()
+end
+
+-- What the file on disk says for one key - parsed, not pattern-matched, so a broken file fails loudly.
+local function on_disk(key)
+    local data = assert((loadstring or load)(files[path]))()
+    return data.entries[key]
+end
+
+local function entry(en, text, src)
+    return { en = en, hash = util.hash(en), text = text, src = src, ts = 1 }
+end
+
+-- ---- 1) an edit made before the queue's first write --------------------------------------------
+-- The scanner reads every file at startup (store.open). The player then edits one of them in game,
+-- and only afterwards does the queue get to that mod. Its table is the scanner's - read *before* the
+-- edit - so the flush has to notice the file changed, re-read it, and let the player's text win.
+seed({ a = entry("One", "一", "baidu") })
+local at_startup = store.open(MOD, LANG)
+check("1: the startup scan has the old text", at_startup.entries.a.text, "一")
+
+files[path] = store.serialize(MOD, LANG, { enabled = true, entries = {
+    a = entry("One", "壹（玩家改的）"),          -- the player's edit: no src line, their text
+} })
+
+check_true("1: the queue and the scanner share one table",
+    online.data_for_for_tests(MOD, LANG) == at_startup)
+translate(MOD, "b", "Two", "二", "deepl")
+check("1: the flush writes the file", online.flush(nil), 1)
+check("1: the player's text survived it", on_disk("a").text, "壹（玩家改的）")
+check("1: and reads as hand written", on_disk("a").src, nil)
+check("1: the run's own translation landed next to it", on_disk("b").text, "二")
+
+-- ---- 2) an edit made after the queue holds the file --------------------------------------------
+-- The catch the merge path exists for: the player replaces a translation the run has just written.
+files[path] = store.serialize(MOD, LANG, { enabled = true, entries = {
+    a = entry("One", "壹（玩家又改）"),
+    b = entry("Two", "二", "deepl"),
+} })
+translate(MOD, "c", "Three", "三", "deepl")
+check("2: the flush writes again", online.flush(nil), 1)
+check("2: the second edit won too", on_disk("a").text, "壹（玩家又改）")
+check("2: the earlier machine text is still there", on_disk("b").text, "二")
+check("2: and the new key was written", on_disk("c").text, "三")
+
+-- ---- 3) delete the file mid-session, then redo it ----------------------------------------------
+-- "Delete this mod's file, switch engine, Reload" is how one mod gets redone. The keys must read as
+-- pending again (so the run asks for them), and the file must come back with the new engine's text.
+files[path] = nil
+local after_delete = online.data_for_for_tests(MOD, LANG)
+check("3: a deleted file starts empty", next(after_delete.entries), nil)
+check("3: and a fresh, empty store was started", next(after_delete.entries), nil)
+translate(MOD, "a", "One", "一（新引擎）", "bing")
+check("3: the file is written again", online.flush(nil), 1)
+check("3: with the new engine's text", on_disk("a").text, "一（新引擎）")
+check("3: and nothing from the deleted file", on_disk("b"), nil)
+
+-- ---- 4) `manual = true` set in game, then Reload ------------------------------------------------
+-- The instruction is carried out where a file is read, and Reload drops the cache first so there *is*
+-- a read: without that it would wait for the next game start, which is not what the button says.
+files[path] = store.serialize(MOD, LANG, {
+    enabled = true, manual = true,
+    entries = { a = entry("One", "一", "baidu"), b = entry("Two", "二", "deepl") },
+})
+check_true("4: the file starts with the markers",
+    files[path]:find('src = "baidu"', 1, true) ~= nil)
+online.forget_cache()                    -- the Reload button
+local reloaded = store.open(MOD, LANG)
+check("4: the instruction was carried out", reloaded.manual, false)
+check("4: two markers were removed", reloaded.manual_stripped, 2)
+check("4: the text itself is untouched", on_disk("a").text, "一")
+check("4: and the file no longer marks it", on_disk("a").src, nil)
+
+-- ---- 5) a mod that never had a file is not "a deleted file" -------------------------------------
+-- The ordinary first run: data_for starts an empty store, the run translates, the flush writes. This
+-- broke once in the other direction - "no file" was read as "deleted", so nothing was ever written.
+local fresh = online.data_for_for_tests("never_seen", LANG)
+check("5: a mod with no file starts empty", next(fresh.entries), nil)
+translate("never_seen", "a", "One", "一", "deepl")
+check("5: its first flush writes", online.flush(nil), 1)
+check("5: and the file is there", type(files[store.path_for("never_seen", LANG)]), "string")
+
+-- ---- 6) the size the store saw is what tells an edit apart from our own write --------------------
+-- The bookkeeping behind 1): store.open records the size it read, and the queue compares *that* with
+-- the disk. Reading the size at the queue's first call instead would hide an edit made in between.
+seed({ a = entry("One", "一", "baidu") })
+local opened = store.open(MOD, LANG)
+check("6: the size at open is the file's size", store.size_at_open(MOD, LANG), #files[path])
+files[path] = files[path] .. "\n-- an edit the player made\n"
+check("6: an edit changes the size", store.size_at_open(MOD, LANG) ~= #files[path], true)
+online.forget_cache()
+check("6: forget_all drops the recorded size", store.size_at_open(MOD, LANG), nil)
+
+print("")
+if failures > 0 then
+    print(string.format("%d FAILURE(S)", failures))
+    os.exit(1)
+end
+print("smoke_session: all checks passed")

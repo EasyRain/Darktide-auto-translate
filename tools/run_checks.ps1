@@ -33,6 +33,7 @@ $checks = @(
     @{ name = 'online';    hint = 'providers, batching, options tree';     cmd = { & $lua tools\smoke_online.lua } },
     @{ name = 'keys';      hint = 'the key list rebuilds without losing keys'; cmd = { python tools\build_term_keys.py $mods --keep-version } },
     @{ name = 'store';     hint = 'hand written vs machine entries';       cmd = { & $lua tools\smoke_store.lua } },
+    @{ name = 'session';   hint = 'a session: hand edit, delete, reload';  cmd = { & $lua tools\smoke_session.lua } },
     @{ name = 'hud';       hint = 'the progress HUD splits long lines';    cmd = { & $lua tools\smoke_hud.lua } },
     @{ name = 'injector';  hint = 'merging into other mods, and back out'; cmd = { & $lua tools\smoke_injector.lua } },
     @{ name = 'options';   hint = 'option texts, translated and restored'; cmd = { & $lua tools\smoke_options_refresh.lua } },

@@ -563,6 +563,11 @@ function mod.reload_translations()
     -- keep whatever has already been translated before tearing the queue down
     local flushed = online.flush(mod)
     online.stop(mod)
+    -- Reload means "read the files again": the store keeps one table per (mod, language) for the whole
+    -- session (store.open), so without this a hand edit made in game would still be answered from the
+    -- table read at startup. It also drops everything cached in memory, which is what the button
+    -- promises.
+    online.forget_cache()
     engines.reset(mod) -- give a paused engine another chance
     glossary.load(true)
     if flushed > 0 then
@@ -694,6 +699,10 @@ function mod.clear_cache()
             end
         end
     end
+    -- The files just changed under the session's one-table-per-(mod, language) cache, and the scan
+    -- above put the pre-clear tables in it: without this the next run would answer "already
+    -- translated" from a file that no longer says that - and could write the cleared entries back.
+    store.forget_all()
     util.info(mod, "cleared %d machine translation(s) for '%s': %d file(s) removed, %d kept with %d hand written entr(ies)%s",
         removed_entries, lang, removed_files, kept_files, kept_entries,
         skipped_files > 0 and string.format(", %d file(s) left alone (disabled or unreadable)", skipped_files) or "")
