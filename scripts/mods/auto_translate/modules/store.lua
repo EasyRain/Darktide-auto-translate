@@ -589,6 +589,63 @@ function M.load(mod_id, lang)
     return data
 end
 
+-- ---------------------------------------------------------------------------
+-- One table per (mod, language) for the whole session
+--
+-- Three components write these files: the scanner (as it decides what is pending), the injector (it
+-- backfills bookkeeping while merging) and the queue (it stores translations in batches). Each of
+-- them used to call M.load and get its *own* copy, so every writer wrote the whole file and the last
+-- one won. That worked only because run_pipeline happens to call them in one order; the order is an
+-- accident, and it stops being enough once a file holds every key of a mod - a scan that writes the
+-- pending placeholders, an engine that fills them in, a merge that re-reads the disk.
+--
+-- So: one table, handed out by `open`. `forget` drops it when the file changed under us (deleted, or
+-- edited by the player) and the next `open` reads the disk again. `load` stays a plain read for the
+-- tools and for the merge path, which has to see what is on disk *now*.
+-- ---------------------------------------------------------------------------
+local open_cache = {}
+-- Sentinel, not nil: "we asked and there is no file" is an answer worth caching as well - otherwise
+-- every scan of a mod without a store would stat the disk again.
+local MISSING = {}
+
+local function open_key(mod_id, lang)
+    return tostring(mod_id) .. "\0" .. tostring(lang)
+end
+
+-- The shared table for (mod, lang), or nil when there is no file. Read errors are logged by `load`
+-- and end up as nil as well: a file that cannot be parsed is not a file this session can use.
+function M.open(mod_id, lang)
+    local key = open_key(mod_id, lang)
+    local cached = open_cache[key]
+    if cached == MISSING then
+        return nil
+    end
+    if cached ~= nil then
+        return cached
+    end
+    local data, err = M.load(mod_id, lang)
+    if data then
+        open_cache[key] = data
+        return data
+    end
+    open_cache[key] = MISSING
+    return nil, err
+end
+
+function M.forget(mod_id, lang)
+    open_cache[open_key(mod_id, lang)] = nil
+end
+
+function M.forget_all()
+    open_cache = {}
+end
+
+-- Reported by tools/smoke_store.lua: two opens must be the same table, and forget must re-read.
+M.is_cached_for_tests = function(mod_id, lang)
+    local cached = open_cache[open_key(mod_id, lang)]
+    return cached ~= nil and cached ~= MISSING
+end
+
 local function lua_quote(s)
     s = tostring(s or "")
     s = s:gsub("\\", "\\\\"):gsub("\"", "\\\""):gsub("\n", "\\n"):gsub("\r", "")

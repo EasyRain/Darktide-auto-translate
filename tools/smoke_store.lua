@@ -486,6 +486,50 @@ check("an unknown code is passed through", store.header_for_tests("some_mod", "x
 check_true("the block is at most 20 lines", #en_header <= 20)
 check_true("and the written header is at most 1.6 kB", #store.serialize("some_mod", "zh-cn", data):match("^(.-)\nreturn {") <= 1600)
 
+-- ---- 11) one table per (mod, language), and forgetting it ---------------------------------------
+-- Three writers (scanner, injector, queue) used to hold their own copy of the same file, so the last
+-- write won the whole file - fine only while the pipeline called them in one order. store.open hands
+-- out one table and store.forget drops it when the file changed under us.
+-- Written through serialize, so the file already carries the current header: otherwise the first
+-- open would legitimately rewrite it and "no disk write" would be measuring the header, not the cache.
+files[file] = store.serialize("some_mod", "zh-cn", { enabled = true, entries = {
+    a = { en = "One", hash = "h3", text = "一" },
+} })
+store.forget_all()
+writes = {}
+local first = store.open("some_mod", "zh-cn")
+local second = store.open("some_mod", "zh-cn")
+check_true("two opens hand out the same table", first == second)
+check("and neither read the disk again", #writes, 0)
+first.entries["b"] = { en = "Two", hash = "h4", text = "二" }
+check("a write through one is visible through the other", second.entries["b"] and second.entries["b"].text, "二")
+check_true("and the store says it is cached", store.is_cached_for_tests("some_mod", "zh-cn"))
+
+-- The file changes under us (the player saved it, or another path wrote it): forget, then re-read.
+files[file] = table.concat({
+    "return {",
+    "    enabled = true,",
+    "    manual = false,",
+    "    entries = {",
+    '        ["a"] = { en = "One", hash = "h3", text = "一（改过）" },',
+    "    },",
+    "}", "",
+}, "\n")
+store.forget("some_mod", "zh-cn")
+check("forget drops the cached table", store.is_cached_for_tests("some_mod", "zh-cn"), false)
+local reread = store.open("some_mod", "zh-cn")
+check("and the next open sees the disk", reread.entries["a"].text, "一（改过）")
+check("the key written through the old table is gone", reread.entries["b"], nil)
+
+-- A language with no file is not cached as a table, and asking twice does not invent one.
+check("a missing file opens as nil", store.open("no_such_mod", "zh-cn"), nil)
+check("and stays nil", store.open("no_such_mod", "zh-cn"), nil)
+check("without being cached as a table", store.is_cached_for_tests("no_such_mod", "zh-cn"), false)
+
+store.forget_all()
+check("forget_all empties it", store.is_cached_for_tests("some_mod", "zh-cn"), false)
+check("and the next open reads the file again", store.open("some_mod", "zh-cn").entries["a"].text, "一（改过）")
+
 print("")
 if failures > 0 then
     print(string.format("%d FAILURE(S)", failures))

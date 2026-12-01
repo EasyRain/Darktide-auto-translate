@@ -915,14 +915,19 @@ end
 do
     local onl = assert(loadfile(here .. "/../scripts/mods/auto_translate/modules/online.lua"))()
     local exists, loaded = true, 0
+    local function read_store()
+        loaded = loaded + 1
+        if not exists then return nil end
+        return { enabled = true, entries = { k = { en = "e", text = "t", src = "baidu" } } }
+    end
     local st = {
         path_for = function(mod_id, lang) return mod_id .. "." .. lang .. ".lua" end,
         -- the real store returns nil for a file that is not there, which is the whole point
-        load = function()
-            loaded = loaded + 1
-            if not exists then return nil end
-            return { enabled = true, entries = { k = { en = "e", text = "t", src = "baidu" } } }
-        end,
+        load = read_store,
+        -- store.open is the production path. The queue keeps its own cache on top of it, so answering
+        -- exactly like load is right here (and the counting below stays honest).
+        open = read_store,
+        forget = function() end,
         save = function() return true end,
     }
     onl.init({ file_exists = function() return exists end, log = function() end, info = function() end, warn = function() end },
@@ -993,6 +998,8 @@ do
     }
     local fake_store = {
         load = function(name) return files[name] end,
+        open = function(name) return files[name] end,
+        forget = function() end,
         lookup = function(data, key, en, hash)
             local e = data and data.entries[key]
             if e and e.hash == hash then return e.text, e.src, false end
@@ -2743,6 +2750,8 @@ do
     local calls, counts = {}, {}
     local stub_store = {
         load = function() return { enabled = true, entries = {} } end,
+        open = function() return { enabled = true, entries = {} } end,
+        forget = function() end,
         note_refusal = function(_, key, en, hash, engine)
             calls[#calls + 1] = { key = key, engine = engine }
             counts[key] = (counts[key] or 0) + 1

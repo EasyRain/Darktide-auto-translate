@@ -1355,13 +1355,17 @@ local function data_for(mod_id, lang)
     local data = data_cache[k]
     if data and deleted_since_load(mod_id, lang) then
         -- The player deleted it: forget what we loaded, so the run starts from an empty store and writes the
-        -- new engine's translations into a file that is created fresh.
+        -- new engine's translations into a file that is created fresh. The store's own cache has to forget
+        -- it too, or the next open hands the deleted file's table back.
         data_cache[k] = nil
         loaded_from_disk[k] = nil
+        store.forget(mod_id, lang)
         data = nil
     end
     if not data then
-        data = store.load(mod_id, lang)
+        -- store.open, not store.load: this is the table the scanner and the injector are using, and a
+        -- separate copy here is what made the last writer win the whole file.
+        data = store.open(mod_id, lang)
         if type(data) == "table" then
             loaded_from_disk[k] = true
             seen_size[k] = file_size(path_for(mod_id, lang))
@@ -1395,8 +1399,9 @@ function M.flush(mod)
         local data = data_cache[k]
         if data and deleted_since_load(item.mod_id, item.lang) then
             -- Do not resurrect a file the player deleted: dropping the cache is what lets the next scan see the
-            -- keys as missing and redo them.
+            -- keys as missing and redo them. The store's cache goes with it.
             data_cache[k] = nil
+            store.forget(item.mod_id, item.lang)
             data = nil
             util.info(mod, "translation file for %s was deleted; not writing it back", item.mod_id)
         end
@@ -1425,6 +1430,11 @@ function M.forget_cache()
     data_cache = {}
     dirty = {}
     dirty_count = 0
+    -- The store's own cache is the one the scanner and the injector see: half a reset would leave the
+    -- queue reading a table nobody else has.
+    if store.forget_all then
+        store.forget_all()
+    end
 end
 
 -- ---------------------------------------------------------------------------

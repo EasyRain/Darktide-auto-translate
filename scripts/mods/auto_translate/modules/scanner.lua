@@ -78,7 +78,9 @@ function M.scan_mod(name, lang, opts)
         return entry
     end
 
-    local data = store.load(name, lang)
+    -- The shared table (store.open): the injector and the queue must see the same one. A file the
+    -- player edited in between is handled by store.forget, which is where the file is re-read.
+    local data = store.open(name, lang)
     if type(data) == "table" and data.enabled == false then
         entry.skipped = "disabled in translation file"
         entry.tbl = tbl

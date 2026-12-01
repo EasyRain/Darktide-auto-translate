@@ -98,7 +98,9 @@ function M.merge(mod, name, loc_table, lang, remember_only)
         return 0
     end
 
-    local data = store.load(name, lang)
+    -- The same table the scanner and the queue use (store.open): a second copy of a file means the
+    -- last writer overwrites the others' work.
+    local data = store.open(name, lang)
     if not data then
         -- No translation file for this mod and language: nothing to apply, and nothing is cleared either.
         -- A deleted file is how a player asks for *this* mod to be redone (possibly with another engine), and

@@ -29,8 +29,10 @@ local util = {
     info = function() end, warn = function() end, log = function() end,
 }
 local store = {
-    -- merge() bails out when the mod has no store at all, so give it an empty one
+    -- merge() bails out when the mod has no store at all, so give it an empty one. `open` is the
+    -- production path (one shared table per mod and language); the stub answers like it.
     load = function() return { enabled = true, entries = {} } end,
+    open = function() return { enabled = true, entries = {} } end,
     lookup = function(data, key, en, hash)
         local text = TRANSLATIONS[key]
         if text then return text, "deepl" end
