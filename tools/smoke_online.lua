@@ -2972,6 +2972,14 @@ do
     check("skip: a shortcut label", reason("[F10]", "zh-cn"), "untranslatable")
     check("skip: a symbol", reason("+", "zh-cn"), "untranslatable")
     check("skip: text already in the target language", reason("法务官", "zh-cn"), "untranslatable")
+    -- ...and the same text for a target that is *not* CJK: the source is not English, whatever the
+    -- target, so a service asked for "English to Russian" would be fed Chinese.
+    check("skip: a CJK source for a non-CJK target", reason("法务官", "ru"), "untranslatable")
+    check("skip: ...and a mixed one", reason("法务官 (Adamant)", "ru"), "untranslatable")
+    -- Japanese keeps it on purpose: Chinese source into Japanese is a legitimate ask.
+    check("skip: ...but a Japanese target still accepts it", reason("法务官 (Adamant)", "ja"), nil)
+    check("skip: a Cyrillic source is left translatable (a Russian mod's own text)",
+        reason("Перевести (Translate)", "zh-cn"), nil)
     -- The real shape: a colour name wrapped in the game's own colour tag (NumericUI / true_level).
     local swatch = "{#color(240,248,255)}Alice Blue{#reset()}"
     check("skip: a colour swatch", reason(swatch, "zh-cn"), "colour")
