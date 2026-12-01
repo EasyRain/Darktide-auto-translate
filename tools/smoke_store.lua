@@ -432,24 +432,29 @@ local function is_ascii(s)
     return s:find("[\128-\255]") == nil
 end
 
-check_true("the English block is pure ASCII", is_ascii(table.concat(store.header_body_for_tests.en, "\n")))
+check_true("the English fallback is pure ASCII",
+    is_ascii(table.concat(store.header_fallback_for_tests, "\n")))
+check_true("and names every field", mentions_all_fields(store.header_fallback_for_tests))
+-- English is not a target language: the mod does nothing for it and writes no file, so it must not be
+-- one of the per-language bodies. It is the fallback for a community language, nothing else.
+check("English is not a language body", store.header_body_for_tests.en, nil)
+check("twelve target languages have a body", (function()
+    local n = 0
+    for _ in pairs(store.header_body_for_tests) do n = n + 1 end
+    return n
+end)(), 12)
 local missing = nil
 for lang, body in pairs(store.header_body_for_tests) do
     local ok_fields, which = mentions_all_fields(body)
     if not ok_fields then missing = lang .. " is missing " .. tostring(which) end
 end
 check("every language names every field", missing, nil)
-check("all thirteen languages are written", (function()
-    local n = 0
-    for _ in pairs(store.header_body_for_tests) do n = n + 1 end
-    return n
-end)(), 13)
 
 -- The failure mode these two catch: a line the translator forgot, so it is still the English one.
 -- (An "is it ASCII" test would fire on half the Latin-script lines - "en, hash i ts nie zmieniaj" is a
 -- perfectly good Polish line - so the comparison is against the English lines themselves.)
 local en_lines = {}
-for _, line in ipairs(store.header_body_for_tests.en) do
+for _, line in ipairs(store.header_fallback_for_tests) do
     if line ~= "" then en_lines[line] = true end
 end
 for lang, body in pairs(store.header_body_for_tests) do
@@ -464,7 +469,7 @@ for lang, body in pairs(store.header_body_for_tests) do
 end
 
 local en_header = store.header_for_tests("some_mod", "en")
-check("the English header names the language", en_header[1], "-- Auto Translate · some_mod · English")
+check("the English fallback names the language", en_header[1], "-- Auto Translate · some_mod · English")
 check_true("and starts with the mark a load looks for", en_header[1]:find(store.header_mark, 1, true) == 1)
 local cn_header = store.header_for_tests("some_mod", "zh-cn")
 check("the simplified Chinese header names its language", cn_header[1], "-- Auto Translate · some_mod · 简体中文")

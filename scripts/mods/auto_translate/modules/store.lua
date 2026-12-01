@@ -181,6 +181,12 @@ end
 -- stay as they are in every language - a check enforces that they all survive the translation, since
 -- a header that stops naming the fields stops being useful.
 --
+-- English is NOT one of the languages: when the target language is English the mod has nothing to do
+-- (the mods are in English already) and writes no file at all - run_pipeline returns before the scan,
+-- so there is no store to put a header in. The English block is only the last resort for a
+-- *community* language this table does not cover yet; such a file does exist, and its reader still
+-- gets an explanation they can read.
+--
 -- The block is deliberately short: it used to be 35 lines / ~2.4 kB in every single file, which is
 -- 8.8% of the whole store folder and far more than a player needs. Everything that is not needed to
 -- edit the file, or to hand it to an AI, is gone.
@@ -188,6 +194,7 @@ local HEADER_MARK = "-- Auto Translate"
 
 -- The language as it calls itself. Shown on the first line, so a file says which language it is
 -- without the reader knowing the code: `zh-cn` would mean nothing to the player who opens it.
+-- `en` is here for the fallback body only; it is not a language this mod translates into.
 local LANG_NAMES = {
     en = "English",
     ["zh-cn"] = "简体中文",
@@ -204,12 +211,9 @@ local LANG_NAMES = {
     uk = "Українська",
 }
 
--- One body per language, after the identifying first line. A language that has no body falls back to
--- English (never to an empty block), so adding a target language can never produce a header-less file.
--- Ten of them are still missing: they are filled in from the translated list, one block at a time.
-local HEADER_BODY = {}
-
-HEADER_BODY.en = {
+-- The fallback body: used only for a language with no block of its own (see the note above - English
+-- as a *target* language never reaches this file).
+local HEADER_FALLBACK = {
     "",
     "-- Translation memory: one mod, one language. Plain Lua, hand editable; the mod rewrites it when it",
     "-- has new translations. \"text\" is the field to edit. An entry with only \"en\" and \"hash\" is not",
@@ -226,6 +230,10 @@ HEADER_BODY.en = {
     "-- By hand or with an AI: change text only, and keep the game's own wording for weapons, talents,",
     "-- enemies and places - never replace an official term with a generic synonym.",
 }
+
+-- One body per target language, after the identifying first line. A language with no body gets
+-- HEADER_FALLBACK - never an empty block, so a store file can not end up without an explanation.
+local HEADER_BODY = {}
 
 HEADER_BODY["zh-cn"] = {
     "",
@@ -454,7 +462,7 @@ HEADER_BODY["uk"] = {
 }
 
 local function header_lines(mod_id, lang)
-    local body = HEADER_BODY[lang] or HEADER_BODY.en
+    local body = HEADER_BODY[lang] or HEADER_FALLBACK
     local out = {
         string.format("%s · %s · %s", HEADER_MARK, tostring(mod_id), LANG_NAMES[lang] or tostring(lang)),
     }
@@ -473,6 +481,7 @@ end
 -- language we have actually written may keep its own prose (the rest fall back to English on purpose).
 M.header_for_tests = header_lines
 M.header_body_for_tests = HEADER_BODY
+M.header_fallback_for_tests = HEADER_FALLBACK
 M.header_mark = HEADER_MARK
 M.lang_name = function(lang) return LANG_NAMES[lang] or tostring(lang) end
 
