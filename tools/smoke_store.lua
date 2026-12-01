@@ -570,6 +570,31 @@ do
     check("so the file is kept", k + kp > 0, true)
 end
 
+-- ---- 12b) "Clear unused translations": only the entries the mod does not have ------------------
+-- The one action that removes hand written text on purpose, so the rule has to be exactly "the key is
+-- gone from the mod", nothing else: a translated entry, a to-do line, a refusal record and a hand
+-- written entry all stay when the mod still has the key.
+do
+    local prune = { enabled = true, entries = {
+        translated = { en = "One", hash = "h3", text = "一", src = "deepl" },
+        hand = { en = "Two", hash = "h4", text = "二（手写）" },
+        todo = { en = "Three", hash = "h5" },
+        parked = { en = "Four", hash = "h6", refused_by = "bing", refusals = 3 },
+        gone = { en = "Five", hash = "h7", text = "五（手写，键已删）" },
+        gone_too = { en = "Six", hash = "h8" },
+    } }
+    local live = { translated = true, hand = true, todo = true, parked = true }
+    check("unused: two entries go", store.drop_orphans(prune, live), 2)
+    check("unused: a translated entry stays", prune.entries.translated.text, "一")
+    check("unused: a hand written entry stays", prune.entries.hand.text, "二（手写）")
+    check("unused: a to-do line stays", prune.entries.todo and prune.entries.todo.text, nil)
+    check("unused: a refusal record stays", prune.entries.parked.refusals, 3)
+    check("unused: the removed key is gone, hand written or not", prune.entries.gone, nil)
+    check("unused: and so is the empty one", prune.entries.gone_too, nil)
+    check("unused: nothing to do is not an error", store.drop_orphans(prune, nil), 0)
+    check("unused: and neither is an empty table", store.drop_orphans({}, {}), 0)
+end
+
 -- ---- 11) one table per (mod, language), and forgetting it ---------------------------------------
 -- Three writers (scanner, injector, queue) used to hold their own copy of the same file, so the last
 -- write won the whole file - fine only while the pipeline called them in one order. store.open hands

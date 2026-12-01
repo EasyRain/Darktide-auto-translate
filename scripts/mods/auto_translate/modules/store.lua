@@ -996,6 +996,29 @@ function M.reconcile(data, items)
     return created, dropped, refreshed
 end
 
+-- Removes every entry whose key is not in `keys` (the keys the mod has right now) and returns how
+-- many went.
+--
+-- This is the only place in the mod that throws a *hand written* translation away, and it is behind a
+-- button the player presses themselves (mod.clear_orphans, "Clear unused translations"): an entry for a
+-- string the mod no longer has can never be shown again, so keeping it costs nothing but confusion -
+-- the file is supposed to be the mod's own list of strings, and the scan reports orphans precisely so
+-- the player can decide. Deliberately not automatic: a mod that drops a key and adds it back would
+-- lose its translation every time.
+function M.drop_orphans(data, keys)
+    if type(data) ~= "table" or type(data.entries) ~= "table" or type(keys) ~= "table" then
+        return 0
+    end
+    local removed = 0
+    for key in pairs(data.entries) do
+        if not keys[key] then
+            data.entries[key] = nil
+            removed = removed + 1
+        end
+    end
+    return removed
+end
+
 function M.count(data)
     local n = 0
     if type(data) == "table" and type(data.entries) == "table" then

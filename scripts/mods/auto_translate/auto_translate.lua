@@ -719,6 +719,55 @@ function mod.clear_cache()
         skipped_files > 0 and string.format(", %d file(s) left alone (disabled or unreadable)", skipped_files) or "")
 end
 
+-- Mod options: "Clear unused translations" (maintenance).
+--
+-- The one action in the mod that removes *hand written* text on purpose. The file is meant to be the
+-- mod's own list of strings, so an entry whose key the mod no longer has can never be shown again -
+-- but it is also a translation somebody may have written by hand, which is why this is a button and
+-- not part of the scan (a mod that drops a key and adds it back would lose it every time).
+--
+-- What it can see: the mods that are installed. A file for a mod that is not installed at all is left
+-- alone - nothing here can tell "removed" from "not loaded this launch", and deleting a file whose keys
+-- cannot be checked is how a player loses a translation for a mod they were about to reinstall.
+function mod.clear_orphans()
+    local lang = current_lang()
+    online.flush(mod) -- keep whatever the run finished before touching the files
+    online.stop(mod)
+
+    local report = scanner.scan(mod, lang)
+    if report.error then
+        util.warn(mod, "could not look at the translation files: %s", tostring(report.error))
+        util.popup(mod, "clear_orphans_failed", tostring(report.error))
+        return
+    end
+
+    local removed, files, unchecked = 0, 0, 0
+    for _, entry in ipairs(report.mods) do
+        local data = store.open(entry.name, lang)
+        if type(data) == "table" and type(entry.tbl) == "table" then
+            -- Every key the mod has, whatever shape its entry is - that is what "used" means here.
+            local live = {}
+            for key in pairs(entry.tbl) do
+                live[key] = true
+            end
+            local gone = store.drop_orphans(data, live)
+            if gone > 0 and store.save(entry.name, lang, data) then
+                removed = removed + gone
+                files = files + 1
+            end
+        elseif type(data) == "table" then
+            unchecked = unchecked + 1
+        end
+    end
+    -- The files just changed under the session's one-table-per-(mod, language) cache.
+    store.forget_all()
+
+    util.info(mod, "cleared %d unused entr(ies) from %d file(s) for '%s'%s",
+        removed, files, lang,
+        unchecked > 0 and string.format("; %d file(s) could not be checked (their mod's table was not read)", unchecked) or "")
+    util.popup(mod, "clear_orphans_done", removed, files)
+end
+
 -- Mod options: "Delete the model files".
 --
 -- One model per process means the memory of a loaded model cannot be given back, so the

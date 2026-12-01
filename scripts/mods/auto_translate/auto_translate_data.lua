@@ -394,6 +394,16 @@ return {
                         function_name = "clear_cache",
                     },
                     {
+                        -- The one action that removes hand written text on purpose: an entry for a
+                        -- string the mod no longer has can never be shown again. Deliberately a button
+                        -- and not part of the scan (see mod.clear_orphans), so the tooltip is where the
+                        -- consequences are spelled out.
+                        setting_id = "clear_orphans",
+                        type = "button",
+                        button_text = "clear_orphans",
+                        function_name = "clear_orphans",
+                    },
+                    {
                         setting_id = "test_glossary",
                         type = "button",
                         button_text = "test_glossary",
