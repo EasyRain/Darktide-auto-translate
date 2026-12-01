@@ -76,6 +76,19 @@ local function entry_has_text(entry)
     return type(entry) == "table" and type(entry.text) == "string" and entry.text ~= ""
 end
 
+-- A key the scan knows about that has no translation yet: `en` + `hash` and nothing else. The file is
+-- the to-do list (see reconcile), so these are entries, not blanks.
+local function entry_is_placeholder(entry)
+    if type(entry) ~= "table" or entry_has_text(entry) then
+        return false
+    end
+    if type(entry.refused_by) == "string" and entry.refused_by ~= "" then
+        return false                     -- a refusal record, which has its own story
+    end
+    return type(entry.en) == "string" and entry.en ~= ""
+end
+M.entry_is_placeholder_for_tests = entry_is_placeholder
+
 -- Is this entry hand written, ignoring the file level flag? One rule, used by the two things that
 -- ask the question - is_manual() when a translation comes back, and drop_machine_entries() when the
 -- player asks for the machine work to be thrown away - so "Clear machine translations" can never
@@ -750,6 +763,16 @@ function M.serialize(mod_id, lang, data)
                 out[#out + 1] = "            ts = " .. tostring(math.floor(e.ts)) .. ","
             end
             out[#out + 1] = "        },"
+        elseif type(e) == "table" and type(e.en) == "string" and e.en ~= "" then
+            -- A key that still needs a translation: `en` and `hash`, no `text`, no `ts` (nothing was
+            -- written yet). This is what makes the file complete - a player, an editor or another AI
+            -- opens it and sees the work that is left, not only the work that is done.
+            out[#out + 1] = "        [" .. lua_quote(k) .. "] = {"
+            out[#out + 1] = "            en = " .. lua_quote(e.en) .. ","
+            if type(e.hash) == "string" and e.hash ~= "" then
+                out[#out + 1] = "            hash = " .. lua_quote(e.hash) .. ","
+            end
+            out[#out + 1] = "        },"
         end
     end
 
@@ -896,6 +919,64 @@ function M.set_entry(data, key, en, hash, text, src, ts)
     return true
 end
 
+-- Brings a store in line with a scan: every key that still needs a translation is written down, and a
+-- translation whose source text changed is dropped.
+--
+-- Why it exists: the file used to hold only what had been translated, so "which strings are left" lived
+-- in memory only and could not be handed to anything. The file is what a player opens - and what they
+-- hand to an editor or another AI - so a key that is known but untranslated is written as
+-- `{ en = ..., hash = ... }`: no `text`, no `ts`, nothing invented.
+--
+-- The rules, in one place because they must not fight set_entry's:
+--
+--   * no entry                                  -> a placeholder;
+--   * an entry with text, and its hash changed  -> the text is dropped, the entry becomes a placeholder
+--     (it is a translation for a string that is no longer there - see the note at the top of this file);
+--   * an entry with text, and the hash matches  -> left alone. The scan only lists keys that need work,
+--     so this is the redo_local case: the old text stays until a better one is stored, because a failing
+--     API must cost requests, never data;
+--   * a refusal record                          -> left alone (its text is the source, its counts are the
+--     budget that stops the same strings being asked for on every launch);
+--   * a placeholder                             -> en/hash refreshed.
+--
+-- Returns how many were created, how many texts were dropped, and how many were refreshed - the caller
+-- writes the file only when one of them is non-zero, so an unchanged scan does not touch the disk.
+function M.reconcile(data, items)
+    data = normalize(data)
+    local created, dropped, refreshed = 0, 0, 0
+    for _, item in ipairs(items or {}) do
+        local key, en, hash = item.key, item.en, item.hash
+        if type(key) == "string" and key ~= "" and type(en) == "string" and en ~= "" then
+            local entry = data.entries[key]
+            if type(entry) ~= "table" then
+                data.entries[key] = { en = en, hash = hash }
+                created = created + 1
+            elseif type(entry.refused_by) == "string" and entry.refused_by ~= "" then
+                -- A refusal record: the next engine asks again (the scan already decided that), and its
+                -- bookkeeping stays until either a translation arrives or the player clears it.
+            elseif entry_has_text(entry) then
+                local stale = type(entry.hash) == "string" and entry.hash ~= "" and entry.hash ~= hash
+                if stale then
+                    entry.text = nil
+                    entry.src = nil
+                    entry.ts = nil
+                    entry.en = en
+                    entry.hash = hash
+                    dropped = dropped + 1
+                end
+            else
+                -- A placeholder: keep it in step with the source text.
+                if entry.en ~= en or entry.hash ~= hash then
+                    entry.en = en
+                    entry.hash = hash
+                    refreshed = refreshed + 1
+                end
+            end
+        end
+    end
+    return created, dropped, refreshed
+end
+
 function M.count(data)
     local n = 0
     if type(data) == "table" and type(data.entries) == "table" then
@@ -921,20 +1002,28 @@ end
 --
 -- An entry an engine rewrote used to keep the old hand written text in `text_prev`; that field is
 -- gone (the text is dropped when the source changes), so nothing is restored here.
+--
+-- Placeholders (a key the scan wrote down, `en` + `hash`, no text) are *kept*: clearing the machine
+-- translations is not the same as throwing away the to-do list, and a file that still lists what is
+-- left is exactly what the button's owner wants to look at. They are counted separately (third return
+-- value) so the caller can tell "kept because it is the player's text" from "kept because it is the
+-- list of work".
 function M.drop_machine_entries(data)
     if type(data) ~= "table" or type(data.entries) ~= "table" then
-        return 0, 0
+        return 0, 0, 0
     end
-    local removed, kept = 0, 0
+    local removed, kept, kept_pending = 0, 0, 0
     for key, entry in pairs(data.entries) do
         if entry_is_manual(entry) and entry_has_text(entry) then
             kept = kept + 1
+        elseif entry_is_placeholder(entry) then
+            kept_pending = kept_pending + 1
         else
             data.entries[key] = nil
             removed = removed + 1
         end
     end
-    return removed, kept
+    return removed, kept, kept_pending
 end
 
 -- ---------------------------------------------------------------------------

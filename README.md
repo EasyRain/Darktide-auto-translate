@@ -867,10 +867,17 @@ return {
     enabled = true,                      -- set false to skip this mod entirely
     manual  = false,                     -- set true once: "I have hand checked this file"
     entries = {
-        ["some_key"] = { text = "译文" },
+        ["some_key"]  = { text = "译文" },
+        ["untranslated"] = { en = "Original English", hash = "1a2b3c4d" },
     },
 }
 ```
+
+**The file is the complete list, not only the result.** Every string the mod still needs is written
+down as `{ en = ..., hash = ... }` with no `text` — open the file and the work that is left is right
+there, in one place, ready to be filled in by hand or handed to an AI (write `text`, leave `en` and
+`hash` alone; the entry then counts as hand written and machines never overwrite it). Keys a mod ships
+itself in that language are not listed, because they were never this mod's work.
 
 * The target language follows the game by default; override it with **Target language**.
 * **A mod that ships the target language itself always wins**: those keys are left completely
@@ -920,13 +927,16 @@ refusals — the budget is spent **per engine**, and it is smaller for the offli
   cannot do is still tried by the offline model and the other way round. *Clear local translations*
   removes these records, and so does `manual = true` — their text is the source, not a checked
   translation.
-* When a hand written entry goes out of date, the fresh translation is stored, the old text is
-  kept next to it as `text_prev`, and that one entry gets a `src` again - which is how a file
-  shows at a glance what is still yours and what the engine rewrote.
+* When a translation goes out of date - the mod changed that English string - its `text` is dropped
+  and the key goes back to being a to-do line (`en` + `hash`, no `text`). The old text is **not**
+  kept: it was hand checked against a string that no longer exists, so it would read as verified
+  without being it. The key is then translated again, and whatever engine does it writes its `src`.
 * Both flags are always written out (`enabled`, `manual`), so there is one word to flip in
   either direction and no field has to be guessed at.
 * `en` / `hash` are filled in automatically on the next run (they detect source changes). Delete
-  an entry (or the whole file) to have it translated again.
+  an entry's `text` - or the whole entry, or the whole file - to have it translated again.
+* `luajit tools\check_stores.lua` reads the folder before you play and reports, among other things,
+  how many entries are still waiting for a translation.
 
 ## Languages (the mod's own interface)
 

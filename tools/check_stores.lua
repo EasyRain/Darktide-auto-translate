@@ -8,7 +8,7 @@
 --   luajit tools/check_stores.lua                                  # the game folder
 --   luajit tools/check_stores.lua <translations-dir> [--strict]    # warnings fail the run
 --
--- Hard problems (a broken entry, exit 1): file does not parse, entry without en/text, source hash
+-- Hard problems (a broken entry, exit 1): file does not parse, entry with text but no en, source hash
 -- mismatch, format specifiers / [n] markers / {…} tags / line breaks that differ from the English
 -- source, a leftover mask placeholder.
 -- Warnings (nothing broken, worth knowing): text identical to the English source (correct for proper
@@ -135,7 +135,7 @@ if #langs == 0 then
     os.exit(1)
 end
 
-local files, entries_total, refused_total = 0, 0, 0
+local files, entries_total, refused_total, pending_total = 0, 0, 0, 0
 for _, lang in ipairs(langs) do
     local names = {}
     if lfs_ok then
@@ -173,6 +173,12 @@ for _, lang in ipairs(langs) do
                     if type(text) ~= "string" or text == "" then
                         if type(entry.refused_by) == "string" then
                             -- a parked key: no text by design
+                        elseif type(en) == "string" and en ~= ""
+                            and type(entry.hash) == "string" and entry.hash ~= "" then
+                            -- A placeholder: the scan wrote the key down because it still needs a
+                            -- translation. Nothing to inject, nothing to check - but counting them is
+                            -- how the file's own progress is visible (2026-12-01).
+                            pending_total = pending_total + 1
                         else
                             hard_issue("%s/%s [%s]: no text", lang, name, key)
                         end
@@ -285,5 +291,9 @@ if refused_total > 0 then
 end
 if hard > 0 or (strict and soft > 0) then
     os.exit(1)
+end
+if pending_total > 0 then
+    print(string.format("%d entr%s still waiting for a translation (en + hash only; the file is the to-do list)",
+        pending_total, pending_total == 1 and "y" or "ies"))
 end
 print("stores look safe to play")

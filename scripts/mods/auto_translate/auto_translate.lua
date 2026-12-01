@@ -677,6 +677,7 @@ function mod.clear_cache()
     online.forget_cache()
     local report = scanner.scan(mod, lang)
     local removed_files, kept_files, removed_entries, kept_entries, skipped_files = 0, 0, 0, 0, 0
+    local pending_entries = 0
     for _, entry in ipairs(report.mods) do
         local path = store.path_for(entry.name, lang)
         if util.file_exists(path) then
@@ -684,14 +685,17 @@ function mod.clear_cache()
             if type(data) ~= "table" or data.enabled == false then
                 skipped_files = skipped_files + 1
             else
-                local removed, kept = store.drop_machine_entries(data)
-                if kept == 0 then
+                -- A file that still lists keys to translate is kept even with no hand written entry
+                -- left: the placeholders are the to-do list (store.drop_machine_entries).
+                local removed, kept, kept_pending = store.drop_machine_entries(data)
+                if kept + kept_pending == 0 then
                     pcall(oslib.remove, path)
                     removed_files = removed_files + 1
                 else
                     store.save(entry.name, lang, data)
                     kept_files = kept_files + 1
                 end
+                pending_entries = pending_entries + (kept_pending or 0)
                 removed_entries = removed_entries + removed
                 kept_entries = kept_entries + kept
             end
@@ -701,8 +705,9 @@ function mod.clear_cache()
     -- above put the pre-clear tables in it: without this the next run would answer "already
     -- translated" from a file that no longer says that - and could write the cleared entries back.
     store.forget_all()
-    util.info(mod, "cleared %d machine translation(s) for '%s': %d file(s) removed, %d kept with %d hand written entr(ies)%s",
+    util.info(mod, "cleared %d machine translation(s) for '%s': %d file(s) removed, %d kept with %d hand written entr(ies)%s%s",
         removed_entries, lang, removed_files, kept_files, kept_entries,
+        pending_entries > 0 and string.format(" and %d key(s) still to translate", pending_entries) or "",
         skipped_files > 0 and string.format(", %d file(s) left alone (disabled or unreadable)", skipped_files) or "")
 end
 

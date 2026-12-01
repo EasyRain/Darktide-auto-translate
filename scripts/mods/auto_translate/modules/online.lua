@@ -1332,12 +1332,33 @@ local function merge_from_disk(memory, disk, wrote)
     wrote = wrote or {}
     local taken = 0
     for key, entry in pairs(disk.entries) do
-        if type(entry) == "table" and type(entry.text) == "string" and entry.text ~= "" then
+        -- Three shapes count as "something is on disk for this key": a translation, a refusal record, and
+        -- the placeholder (`en` + `hash`, no text) that the scan writes for a key it still has to
+        -- translate. All three are edits worth taking - but a placeholder must not undo a translation
+        -- this session already stored, which is what a naive "anything on disk wins" did.
+        local disk_text = type(entry) == "table" and type(entry.text) == "string" and entry.text ~= ""
+            and entry.text or nil
+        local disk_known = type(entry) == "table"
+            and (disk_text ~= nil
+                or (type(entry.en) == "string" and entry.en ~= "")
+                or (type(entry.refused_by) == "string" and entry.refused_by ~= ""))
+        if disk_known then
             local ours = memory.entries[key]
             local ours_text = wrote[key]
-            if ours == nil
-                or type(ours_text) ~= "string"                      -- this session never wrote it: the player's
-                or entry.text ~= ours_text then                     -- or: different text on disk means an edit
+            local take
+            if ours == nil then
+                take = true                                   -- a key the player added
+            elseif disk_text == nil then
+                -- The entry on disk has no text: either it is still the placeholder we wrote at scan
+                -- time (older than the translation we just stored - keep ours), or the player emptied
+                -- it to have it redone (take theirs). "We wrote this key this session" tells them apart.
+                take = type(ours_text) ~= "string"
+            elseif type(ours_text) ~= "string" then
+                take = true                                   -- we never wrote it: the disk is theirs
+            else
+                take = disk_text ~= ours_text                 -- different text on disk means an edit
+            end
+            if take then
                 memory.entries[key] = entry
                 taken = taken + 1
             end

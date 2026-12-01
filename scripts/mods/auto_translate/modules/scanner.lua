@@ -211,6 +211,33 @@ function M.scan(mod, lang, opts)
                 end)
             end
 
+            -- The translation file is the to-do list, not only the result (store.reconcile): every key
+            -- that still needs a translation is written down as `{ en, hash }`, and an entry whose source
+            -- text changed loses its now-wrong text. Once per mod, and only when something changed - an
+            -- unchanged scan must not touch the disk (mtime, and every check that reads the folder).
+            if #entry.pending > 0 then
+                local data = store.open(name, lang)
+                if not data then
+                    data = { enabled = true, entries = {} }
+                end
+                local created, dropped, refreshed = store.reconcile(data, entry.pending)
+                local changed = created + dropped + refreshed
+                if changed > 0 then
+                    if store.save(name, lang, data) then
+                        entry.wrote = changed
+                        report.stats.written = (report.stats.written or 0) + changed
+                        report.stats.files_written = (report.stats.files_written or 0) + 1
+                        if created > 0 or dropped > 0 then
+                            util.info(mod, "%s: wrote the to-do list (%d new key(s)%s)",
+                                name, created,
+                                dropped > 0 and string.format(", %d out of date translation(s) dropped", dropped) or "")
+                        end
+                    else
+                        util.warn(mod, "could not write the to-do list for %s", name)
+                    end
+                end
+            end
+
             report.mods[#report.mods + 1] = entry
             local st = report.stats
             st.mods_total = st.mods_total + 1

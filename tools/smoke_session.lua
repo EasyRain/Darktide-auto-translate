@@ -216,6 +216,44 @@ translate(MOD, "a", "One", "一（重做）", "bing")
 check("8: the file comes back", online.flush(nil), 1)
 check("8: with the new text", on_disk("a").text, "一（重做）")
 
+-- ---- 9) the scan's to-do list, filled in by an engine - and by a hand --------------------------
+-- The file holds every key of the mod now, translated or not (store.reconcile at scan time). Two things
+-- have to keep working on top of that: a translation must land in the placeholder's own entry (not a
+-- second one), and a text somebody filled in by hand must survive the next scan.
+seed({})
+local scan = store.open(MOD, LANG)
+check("9: the scan writes both keys down", select(1, store.reconcile(scan, {
+    { key = "a", en = "One", hash = util.hash("One") },
+    { key = "b", en = "Two", hash = util.hash("Two") },
+})), 2)
+check("9: the file is written", store.save(MOD, LANG, scan), true)
+check("9: and lists the untranslated one", on_disk("b").text, nil)
+check("9: with its source text", on_disk("b").en, "Two")
+
+translate(MOD, "a", "One", "一", "deepl")
+check("9: the translation is flushed", online.flush(nil), 1)
+check("9: into its own entry", on_disk("a").text, "一")
+check("9: leaving the other one a placeholder", on_disk("b").text, nil)
+check("9: one entry per key, not two", (function()
+    local n = 0
+    for _ in pairs(assert((loadstring or load)(files[path]))().entries) do n = n + 1 end
+    return n
+end)(), 2)
+
+-- Somebody fills a placeholder in by hand (an AI, an editor): no src line, so it is hand written, and a
+-- second scan must not treat it as missing work.
+local edited = assert((loadstring or load)(files[path]))()
+edited.entries.b.text = "二（手填的）"
+files[path] = store.serialize(MOD, LANG, edited)
+store.forget(MOD, LANG)
+local rescanned = store.open(MOD, LANG)
+check("9: a second scan drops nothing", select(2, store.reconcile(rescanned, {
+    { key = "b", en = "Two", hash = util.hash("Two") },
+})), 0)
+check("9: the hand filled text is served", store.lookup(rescanned, "b", "Two", util.hash("Two")), "二（手填的）")
+check("9: and it is not a placeholder any more",
+    store.entry_is_placeholder_for_tests(rescanned.entries.b), false)
+
 print("")
 if failures > 0 then
     print(string.format("%d FAILURE(S)", failures))

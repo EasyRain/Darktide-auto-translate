@@ -486,6 +486,90 @@ check("an unknown code is passed through", store.header_for_tests("some_mod", "x
 check_true("the block is at most 20 lines", #en_header <= 20)
 check_true("and the written header is at most 1.6 kB", #store.serialize("some_mod", "zh-cn", data):match("^(.-)\nreturn {") <= 1600)
 
+-- ---- 12) the file is the to-do list: placeholders, and the scan's reconcile ---------------------
+-- A key that still needs a translation is written down as `{ en, hash }` - no text, no ts, nothing
+-- invented - so the file says what is left, not only what is done. store.reconcile is what the scan
+-- calls: it adds those, and it drops the text of an entry whose source text changed.
+local todo = { enabled = true, entries = {} }
+local created, dropped, refreshed = store.reconcile(todo, {
+    { key = "a", en = "One", hash = "h3" },
+    { key = "b", en = "Two", hash = "h3" },
+})
+check("a scan adds the pending keys", created, 2)
+check("with no text", todo.entries.a.text, nil)
+check("no marker", todo.entries.a.src, nil)
+check("and no timestamp", todo.entries.a.ts, nil)
+check("but the source text", todo.entries.a.en, "One")
+check("and its hash", todo.entries.a.hash, "h3")
+text = store.serialize("some_mod", "zh-cn", todo)
+local block_ = text:match('%["a"%] = {(.-)}') or ""
+check_true("the file carries it", contains(block_, 'en = "One"') and contains(block_, 'hash = "h3"'))
+check_true("and does not invent a translation", not contains(block_, "text ="))
+check_true("nor a timestamp", not contains(block_, "ts ="))
+check("a placeholder is not served", store.lookup(todo, "a", "One", "h3"), nil)
+check("and does not count as translated", store.count(todo), 0)
+check_true("but is recognised as one", store.entry_is_placeholder_for_tests(todo.entries.a))
+
+-- Idempotent: a second scan of the same strings writes nothing.
+check("a second scan changes nothing", select(1, store.reconcile(todo, {
+    { key = "a", en = "One", hash = "h3" },
+    { key = "b", en = "Two", hash = "h3" },
+})), 0)
+check("and touches no disk", (function()
+    local before = files[file]
+    store.reconcile(todo, { { key = "a", en = "One", hash = "h3" } })
+    return files[file] == before
+end)(), true)
+
+-- The source text changed: the old translation is for a string that is no longer there.
+todo.entries.c = { en = "Three", hash = "h5", text = "三（旧）", src = "deepl", ts = 7 }
+check("a changed source drops the old text", select(2, store.reconcile(todo, {
+    { key = "c", en = "Three (new)", hash = "h9" },
+})), 1)
+check("the text is gone", todo.entries.c.text, nil)
+check("the marker too", todo.entries.c.src, nil)
+check("and the new source is recorded", todo.entries.c.en, "Three (new)")
+
+-- The same source text, a translation that exists: left alone. That is the redo_local case - the scan
+-- lists the key as work to redo, but the old text stays until a better one is stored (a failing API
+-- costs requests, never data).
+todo.entries.d = { en = "Four", hash = "h6", text = "四", src = "local_base", ts = 8 }
+check("a redo keeps the old text", select(2, store.reconcile(todo, {
+    { key = "d", en = "Four", hash = "h6" },
+})), 0)
+check("which is still there", todo.entries.d.text, "四")
+
+-- A refusal record is left alone: its text is the source and its counts are the budget.
+todo.entries.e = { en = "Five", hash = "h7", text = "Five", src = "refused", refused_by = "deepl", refusals = 3 }
+store.reconcile(todo, { { key = "e", en = "Five", hash = "h7" } })
+check("a refusal keeps its bookkeeping", todo.entries.e.refused_by, "deepl")
+check("and its count", todo.entries.e.refusals, 3)
+
+-- A placeholder follows the source text.
+check("a placeholder with a new source is refreshed", select(3, store.reconcile(todo, {
+    { key = "a", en = "One (edited)", hash = "h1" },
+})), 1)
+check("and now says the new source", todo.entries.a.en, "One (edited)")
+
+-- Clearing the machine work keeps the to-do list: the button is for redoing translations, not for
+-- throwing away the list of what is left.
+do
+    local mixed2 = { enabled = true, entries = {
+        hand = { en = "One", hash = "h3", text = "手写的" },
+        machine = { en = "Two", hash = "h3", text = "机翻", src = "deepl" },
+        parked = { en = "Three", hash = "h3", refused_by = "bing", refusals = 3 },
+        todo_key = { en = "Four", hash = "h4" },
+    } }
+    local r, k, kp = store.drop_machine_entries(mixed2)
+    check("clearing removes the machine entry and the refusal", r, 2)
+    check("and keeps the hand written one", k, 1)
+    check("and the to-do entry", kp, 1)
+    check_true("which is still there", mixed2.entries.todo_key ~= nil)
+    check("while the machine text is gone", mixed2.entries.machine, nil)
+    -- The caller's rule: a file with only the to-do list left is kept, not deleted.
+    check("so the file is kept", k + kp > 0, true)
+end
+
 -- ---- 11) one table per (mod, language), and forgetting it ---------------------------------------
 -- Three writers (scanner, injector, queue) used to hold their own copy of the same file, so the last
 -- write won the whole file - fine only while the pipeline called them in one order. store.open hands
