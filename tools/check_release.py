@@ -21,10 +21,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
-EXPECTED_ENTRIES = 18   # the README left the archive in 0.3.9; 0.3.10 added modules/services.lua
-# 0.3.10 adds scripts/mods/auto_translate/modules/services.lua, so this becomes 18 with that
-# release. It is deliberately not changed yet: this check reads the archive that was *shipped*, and
-# bumping it before packaging only turns the check red for a version nobody has.
+EXPECTED_ENTRIES = 17   # the README left the archive in 0.3.9; 0.3.10 merged services.lua away
+# 0.3.10 was expected to carry modules/services.lua and 18 entries, but the module was folded into
+# another one before that release shipped, so every archive since 0.3.10 has 17 - 0.4.0 included
+# (mod, DLL, glossary, 14 Lua files). Corrected 2026-12-07, when the 0.4.0 zip raised the note.
 
 
 
