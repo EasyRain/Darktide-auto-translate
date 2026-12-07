@@ -141,3 +141,29 @@ loc_weapon_mark_transonic_sword_transonic_knife_p1_m1
 # (theme_dawn, new in 1.13.2). The other 19 keys in that family are sentences, not names.
 loc_expeditions_modifier_simple_theme_darkness
 loc_expeditions_modifier_simple_theme_dawn
+
+# 2026-12-07 Sisters Novitiate DLC, read out of the shipped LuaJIT bytecode rather than guessed:
+# the game's own scripts are inside the preloaded bundles (11,266 *.lua entries extracted with
+# `dtmt bundle extract -i '*.lua'`), and a compiled chunk keeps its `loc_*` string constants as
+# plain text, so every key below was found by name and then hash-checked against the index.
+# The class's internal name is `dauntless`.
+loc_class_dauntless_name
+loc_class_dauntless_title
+loc_dlc_dauntless_name
+loc_dauntless_devotion_menu_title
+loc_term_glossary_dauntless_act_of_faith
+loc_term_glossary_dauntless_act_of_faith_plural
+loc_term_glossary_dauntless_act_of_faith_modifier
+loc_term_glossary_dauntless_ability_primary
+loc_term_glossary_dauntless_ability_secondary
+loc_term_glossary_dauntless_faith
+loc_term_glossary_dauntless_holy_debuff
+loc_circumstance_endless_hordes_grudge_default_title
+loc_live_event_endless_hordes_grudge_name
+loc_weapon_family_meltagun_p1_m1
+loc_weapon_family_flamer_pistol_p1_m1
+loc_weapon_family_maul_2h_p1_m1
+loc_weapon_family_chainsword_2h_p2_m1
+loc_weapon_family_combatsword_shield_p1_m1
+loc_weapon_family_combatsword_p4_m1
+loc_breed_display_name_poxwalker_spewer

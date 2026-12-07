@@ -587,32 +587,20 @@ MISSING_LOC = [
     ("Havoc Rank",     {"zh-cn": "浩劫任务等级", "zh-tw": "浩劫任務級別", "ja": "ハヴォック任務ランク", "ko": "파괴 임무 랭크", "ru": "Ранг задания верной смерти", "de": "Verwüstung-Auftragsrang", "fr": "Rang de mission de dévastation", "es": "Rango de encargo de pandemonio", "it": "Rango dell'incarico Scompiglio", "pl": "Ranga zadania spustoszenia", "pt-br": "Ranque de tarefa de Devastação"}),
     ("Assignment Rank", {"zh-cn": "任务等级", "zh-tw": "任務級別", "ja": "任務ランク", "ko": "임무 랭크", "ru": "Ранг задания", "de": "Auftragsrang", "fr": "Rang de mission", "es": "Rango de encargo", "it": "Rango dell'incarico", "pl": "Ranga zadania", "pt-br": "Ranque de tarefa"}),
     ("Clearance Level", {"zh-cn": "许可等级", "zh-tw": "許可等級", "ja": "クリアランスレベル", "ko": "허가 레벨", "ru": "Уровень допуска", "de": "Abschlusslevel", "fr": "Niveau d'autorisation", "es": "Nivel de permiso", "it": "Livello di autorizzazione", "pl": "Poziom dostępu", "pt-br": "Nível de conclusão"}),
-    # ---- 2026-12-07 Sisters Novitiate DLC (read out of the 2026-12-07 pack) ----
+    # ---- 2026-12-07 Sisters Novitiate DLC: the spellings the game itself never ships ----
     #
-    # The new class brought its own vocabulary and the key list has none of it yet: the game
-    # localises every row below, but under loc_class_*/loc_talent_*/loc_weapon_* keys this build
-    # has not collected, so an unknown key means machine translation - "Meltagun" becomes
-    # 融化枪 and "Acts of Faith" 信仰行为. Values are the game's own, all 12 languages, copied
-    # verbatim from the 2026-12-07 strings pack (index localization-1207); three rows are
-    # spelling variants of the class name that mods write (Sisters Novitiate, Novitiate, and the
-    # singular Act of Faith) and take the official wording of the spelling the game ships.
-    # Shadowed automatically once a collection round resolves the key that carries them.
-    ("Sister Novitiate", {"zh-cn": "见习修女", "zh-tw": "見習修女", "ja": "シスター・ノヴィシエイト", "ko": "시스터 노비시에이트", "ru": "Сестра-послушница", "de": "Sororitasnovizin", "fr": "Sœur novice", "es": "Hermana Novicia", "it": "Sorella Novizia", "pl": "Siostra Nowicjuszka", "pt-br": "Irmã Noviça"}),
+    # The class's vocabulary is not hand written any more: its keys were read out of the shipped
+    # LuaJIT bytecode on 2026-12-07 (tools/keys_discovered.txt, "the class's internal name is
+    # dauntless") and are in translations/term_keys.lua now, so loc_class_dauntless_name,
+    # the loc_term_glossary_dauntless_* keywords and the new loc_weapon_family_* rows bring their
+    # 12 languages from the index like every other exported term. What is left here are the
+    # source words a mod writes but the game has no string for: the DLC's own plural spelling of
+    # the class name, the short form its dialogue uses, and Pledge, which the addressee of the
+    # class trailer calls the mechanic and no key carries. Values are the wording of the spelling
+    # the game does ship (Sister Novitiate).
     ("Sisters Novitiate", {"zh-cn": "见习修女", "zh-tw": "見習修女", "ja": "シスター・ノヴィシエイト", "ko": "시스터 노비시에이트", "ru": "Сестра-послушница", "de": "Sororitasnovizin", "fr": "Sœur novice", "es": "Hermana Novicia", "it": "Sorella Novizia", "pl": "Siostra Nowicjuszka", "pt-br": "Irmã Noviça"}),
     ("Novitiate", {"zh-cn": "见习修女", "zh-tw": "見習修女", "ja": "シスター・ノヴィシエイト", "ko": "시스터 노비시에이트", "ru": "Сестра-послушница", "de": "Sororitasnovizin", "fr": "Sœur novice", "es": "Hermana Novicia", "it": "Sorella Novizia", "pl": "Siostra Nowicjuszka", "pt-br": "Irmã Noviça"}),
-    ("Acts of Faith", {"zh-cn": "信仰之举", "zh-tw": "信仰行動", "ja": "信仰の奉功", "ko": "신앙의 행적", "ru": "Акты веры", "de": "Glaubensakte", "fr": "Actes de foi", "es": "Actos de fe", "it": "Atti di Fede", "pl": "Akty Wiary", "pt-br": "Atos de fé"}),
-    ("Act of Faith", {"zh-cn": "信仰之举", "zh-tw": "信仰行動", "ja": "信仰の奉功", "ko": "신앙의 행적", "ru": "Акт веры", "de": "Glaubensakt", "fr": "Acte de foi", "es": "Acto de fe", "it": "Atto di Fede", "pl": "Akt Wiary", "pt-br": "Ato de fé"}),
-    ("Doctrines", {"zh-cn": "教义", "zh-tw": "教義", "ja": "教義", "ko": "교리", "ru": "Доктрины", "de": "Doktrinen", "fr": "Doctrines", "es": "Doctrinas", "it": "Dottrine", "pl": "Doktryny", "pt-br": "Doutrinas"}),
-    ("Sanctification", {"zh-cn": "圣化", "zh-tw": "聖化", "ja": "聖別", "ko": "성화", "ru": "Освящение", "de": "Heiligung", "fr": "Sanctification", "es": "Santificación", "it": "Santificazione", "pl": "Uświęcenie", "pt-br": "Santificação"}),
     ("Pledge", {"zh-cn": "誓约", "zh-tw": "誓約", "ja": "誓約", "ko": "서약", "ru": "Обет", "de": "Gelübde", "fr": "Serment", "es": "Juramento", "it": "Voto", "pl": "Ślubowanie", "pt-br": "Juramento"}),
-    ("Blighted Hordes", {"zh-cn": "腐疫敌群", "zh-tw": "瘟疫敵群", "ja": "疫病の大群", "ko": "역병 무리", "ru": "Оскверненные орды", "de": "Von Fäule befallene Horden", "fr": "Hordes du fléau", "es": "Hordas de la plaga", "it": "Orde appestate", "pl": "Zaśniecone hordy", "pt-br": "Hordas Empesteadas"}),
-    ("Meltagun", {"zh-cn": "热熔枪", "zh-tw": "熱熔槍", "ja": "メルタガン", "ko": "멜타건", "ru": "Мелта-ружьё", "de": "Schmelzgewehr", "fr": "Fusil fondeur", "es": "Fundidor", "it": "Fucile termico", "pl": "Karabin termiczny", "pt-br": "Fuzil térmico"}),
-    ("Hand Flamer", {"zh-cn": "手持火焰喷射器", "zh-tw": "手持火焰槍", "ja": "ハンドフレイマー", "ko": "핸드 플레이머", "ru": "Ручной огнемет", "de": "Hand-Flammenwerfer", "fr": "Lance-flammes de poing", "es": "Pistola lanzallamas", "it": "Pistola lanciafiamme", "pl": "Ręczny Miotacz Ognia", "pt-br": "Flamejante de Mão"}),
-    ("Mace of the Righteous", {"zh-cn": "正义钉锤", "zh-tw": "正義權杖", "ja": "正義のメイス", "ko": "정의의 메이스", "ru": "Булава праведных", "de": "Streitkolben der Rechtschaffenen", "fr": "Masse de vertu", "es": "Maza de la rectitud", "it": "Mazza dei giusti", "pl": "Buława Sprawiedliwych", "pt-br": "Maça do Honorável"}),
-    ("Penitent Eviscerator", {"zh-cn": "忏悔者开膛剑", "zh-tw": "懺罪者開腸鋸", "ja": "悔悟者エヴィサレイター", "ko": "참회의 에비서레이터", "ru": "Эвисцератор «Кающийся»", "de": "Büßender Ausweider", "fr": "Éviscérateur de pénitence", "es": "Eviscerador penitente", "it": "Eviscerator del penitente", "pl": "Pokutny Patroszyciel", "pt-br": "Eviscerador da Penitência"}),
-    ("Novitiate Blade and Shield", {"zh-cn": "见习修女剑盾", "zh-tw": "見習修女劍與盾", "ja": "ノヴィシエイトの剑と盾", "ko": "노비시에이트의 칼과 방패", "ru": "Клинок и щит послушницы", "de": "Klinge und Schild der Novizin", "fr": "Lame et bouclier de novice", "es": "Espada y escudo de Novicia", "it": "Lama e scudo della Novizia", "pl": "Ostrze i Tarcza Nowicjuszki", "pt-br": "Lâmina e Escudo da Noviça"}),
-    ("Novitiate Blade", {"zh-cn": "见习修女之刃", "zh-tw": "見習修女之劍", "ja": "ノヴィシエイト・ブレード", "ko": "노비시에이트의 칼", "ru": "Клинок послушницы", "de": "Klinge der Novizin", "fr": "Lame de Novice", "es": "Espada de Novicia", "it": "Lama della Novizia", "pl": "Ostrze nowicjuszki", "pt-br": "Lâmina da Noviça"}),
-    ("Poxwalker Spewer", {"zh-cn": "瘟疫行者喷吐者", "zh-tw": "瘟疫行者噴吐者", "ja": "ポクスウォーカー・スピューワー", "ko": "폭스워커 스퓨어", "ru": "Чумной ходок-изрыгатель", "de": "Seuchenwandler-Speier", "fr": "Cracheur scrofuleux", "es": "Regurgitador Plagabundo", "it": "Sputatore Pestevagante", "pl": "Plujący wysypkołaz", "pt-br": "Cuspidor de Peste-Ambulante"}),
 ]
 
 # ---- short names a mod UI writes for a breed ----

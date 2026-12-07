@@ -20,6 +20,8 @@ Abilities Used,loc_stat_display_abilities_used,28AB5CB3,keys
 Ability,loc_glossary_term_class_ability,EDE72D3E,keys
 Ability Modifier,loc_glossary_talent_ability_modifier,C34A5633,keys
 Account Wallet,loc_main_menu_account_wallet_title,DCCA8A9E,keys
+Act of Faith,loc_term_glossary_dauntless_act_of_faith,A8C4BB42,keys
+Act of Faith Modifier,loc_term_glossary_dauntless_act_of_faith_modifier,07756101,keys
 Activate,loc_talent_menu_tooltip_button_hint_first_level,66347C77,keys
 Activate Power,loc_tg_weapon_special_powermaul_p3,CA40D777,keys
 Activating Melee Specialist and Ranged Specialist replenishes {toughness:%s} Toughness. {cooldown:%s}s Cooldown for each.,loc_talent_veteran_weapon_switch_replenish_toughness_description,9A112DB1,keys
@@ -30,6 +32,7 @@ Activating Ranged Specialist grants {reload_speed:%s} Reload Speed for {duration
 Activating {talent_name:%s} Replenishes {toughness:%s} Toughness for each Stack.,loc_talent_adamant_exterminator_toughness_desc,1997C882,keys
 Activating {talent_name:%s} at Max Stacks restores {cooldown:%s} Combat Ability Cooldown.,loc_talent_adamant_exterminator_ability_cooldown_desc,3C473F5C,keys
 Activating {talent_name:%s} replenishes {toughness:%s} Toughness.,loc_talent_adamant_bullet_rain_toughness_desc,8CA7016D,keys
+Acts of Faith,loc_term_glossary_dauntless_act_of_faith_plural,A11B3BAD,keys
 Adamant Will,loc_talent_adamant_forceful_stamina_block_and_push_alt,D182E514,keys
 "Adds {min_stack_count:%s}-{max_stack_count:%s} stacks of 2.5% Brittleness to hit enemies, based on charge level.",loc_trait_bespoke_rend_armor_on_charged_shots_desc,363A7233,keys
 Admonition Champion,loc_breed_display_name_cultist_captain,00065DB0,keys
@@ -138,6 +141,8 @@ Blaze Force Sword,loc_weapon_family_forcesword_p1_m3,CBA51C49,keys
 Blazing Piety,loc_talent_zealot_fanatic_rage,E87AFD11,keys
 Bleed for the Emperor,loc_talent_zealot_3_tier_3_ability_2,8391B055,keys
 Blessed Armament,loc_talent_adamant_stance_ranged_kills_transfer_ammo,90BEEAF5,keys
+Blighted Hordes,loc_circumstance_endless_hordes_grudge_default_title,2BAA601E,keys
+Blighted Hordes,loc_live_event_endless_hordes_grudge_name,0D739AB8,keys
 Blinder,loc_talent_broker_blitz_flash_grenade,6FA18120,keys
 Blitz,loc_tactical_overlay_build_blitz,4BED9EEA,keys
 Blitz,loc_talents_category_tactical,9E6AD2C4,keys
@@ -424,6 +429,7 @@ Dispense Justice,loc_talent_adamant_bullet_rain_fire_rate,F8AC8972,keys
 Disrupt Destiny,loc_talent_psyker_marked_enemies_passive,6A38907D,keys
 Disruption,loc_mission_type_04_name,3BFE284C,keys
 Do you wish to restore these settings to the Default Values?,loc_popup_description_settings_reset_default,4B276FAF,keys
+Doctrines,loc_dauntless_devotion_menu_title,635B8415,keys
 Dodge Distance,loc_weapon_stats_display_dodge_distance,A51FC9DE,keys
 "Dodge Speed is increased by {dodge_distance_modifier:%s}, and time considered Dodging by {dodge_linger_time:%s}s.",loc_talent_broker_passive_improved_dodges_desc_02,1CC9786F,keys
 Dodges,loc_player_stats_element_stat_title_dodges,EC1BE8BB,uk_cache
@@ -551,6 +557,7 @@ Explosive Uprising plus Hi-Intensity Shock Troop Gauntlet,loc_circumstance_barre
 Explosive Uprising plus Pox Gas,loc_circumstance_barrel_grounds_gas_title,22490C77,keys
 Exterminator Shotgun,loc_weapon_family_shotgun_p4_m1,C2E884D3,keys
 Exterminator Shotgun,loc_weapon_family_shotgun_p4_m2,9A7F6CC2,keys
+Faith,loc_term_glossary_dauntless_faith,31360A74,keys
 Faith's Fortitude,loc_talent_zealot_3_tier_1_ability_3,6F7A7374,keys
 Faithful Frenzy,loc_talent_zealot_attack_speed,292B37D4,keys
 False Truths,loc_circumstance_player_journey_03_title,68A277FF,keys
@@ -646,6 +653,7 @@ Hail of Fire,loc_talent_ogryn_special_ammo_armor_pen,4AB8B42E,keys
 Hammer of Faith,loc_talent_zealot_3_tier_1_ability_1,1CC57BBB,keys
 Hammer of Judgement,loc_talent_adamant_multiple_hits_attack_speed,FA31C3CC,keys
 Hammer of the Emperor,loc_circumstance_story_nomansland_03_title,5621B673,keys
+Hand Flamer,loc_weapon_family_flamer_pistol_p1_m1,5D7DDCE3,keys
 Hard Knocks,loc_talent_ogryn_big_bully_heavy_hits,EB9AC8B6,keys
 Havoc,loc_havoc_name,DCD29469,keys
 Havoc Rewards,loc_havoc_reset_rewards,7460A8C3,game_source
@@ -925,6 +933,7 @@ M1,loc_weapon_mark_shotgun_p5_m1,71D7E25F,keys
 MK IIIa,loc_weapon_mark_lasgun_p2_m1,E181430F,keys
 MK V,loc_weapon_mark_lasgun_p2_m2,D1EF33C6,keys
 MKII,loc_weapon_mark_needlepistol_p1_m2,36F85C5D,keys
+Mace of the Righteous,loc_weapon_family_maul_2h_p1_m1,7FDF7461,keys
 Maelstrom Mission A-I-II,loc_circumstance_flash_mission_05_title,FBC4CCF7,keys
 Maelstrom Mission A-XIII,loc_circumstance_six_one_flash_mission_03_title,E9AB4D6C,keys
 Maelstrom Mission B-I-IV,loc_circumstance_flash_mission_06_title,E0214210,keys
@@ -1000,6 +1009,7 @@ At {max_stacks:%s} Stacks, remove all stacks of {adrenaline:%s} and gain {frenzy
 Melee Weakspot Kills Quell {vent:%s} Peril and Reduce further Peril Generation by {warp_generation:%s} for {duration:%s}s.,loc_talent_psyker_melee_weaving_desc,9A0CBDA1,keys
 Melee Weakspot hits make the enemy count as Staggered for {duration:%s}s.,loc_talent_adamant_melee_weakspot_hits_count_as_stagger_desc,3BE4DAEA,keys
 Melee Weapons,loc_glossary_term_melee_weapons,AB476A10,game_source
+Meltagun,loc_weapon_family_meltagun_p1_m1,5B1B4591,keys
 Mercantile HL-70-04,loc_mission_name_fm_armoury,7DD4086E,keys
 Metalfab 36,loc_zone_name_tank_foundry_short,B654A07F,keys
 Mettle,loc_talent_psyker_crits_regen_tougness_and_movement_speed,56D92A9D,keys
@@ -1198,6 +1208,8 @@ Non-Weakspot Hits grant {strength:%s} Weakspot Strength on next Weakspot Hit. {m
 None,loc_setting_com_wheel_tap_none,528E1B4C,game_source
 Noospheric Command,loc_talent_cryptic_servo_skull_improved_tagging,DD8D8400,game_source
 Not Far Behind,loc_talent_adamant_pinning_dog_bonus_moving_towards,8F9342AF,keys
+Novitiate Blade,loc_weapon_family_combatsword_p4_m1,418D4F16,keys
+Novitiate Blade and Shield,loc_weapon_family_combatsword_shield_p1_m1,8CD501A0,keys
 Number of Stamina segments.,loc_stats_display_stamina_title_desc,91C28C80,keys
 Nuncio-Aquila,loc_talent_ability_area_buff_drone,82756B8C,keys
 Obliterating,loc_weapon_keyword_thunder_hammer,C6A6DE52,keys
@@ -1262,6 +1274,7 @@ Penetrating Flame,loc_trait_bespoke_armor_rending_from_dot_burning,E02D8784,keys
 Penetration,loc_stats_display_ap_stat,6093B7AD,keys
 Penetration (Blast),loc_stats_display_explosion_ap_stat,5C25B999,keys
 Penetration of the Soul,loc_talent_psyker_warp_attacks_rending,5437D8C9,keys
+Penitent Eviscerator,loc_weapon_family_chainsword_2h_p2_m1,060E87D5,keys
 "Perfect Blocks can block All Attacks. On reaching {stamina:%s} Stamina, release a small shockwave, staggering enemies around you. {cooldown:%s}s Cooldown.",loc_talent_adamant_forceful_stamina_block_and_push_alt_description,BB52AF8F,keys
 Perfect Timing,loc_talent_psyker_crits_empower_next_attack,DC8EE87D,keys
 Perfectionism,loc_talent_psyker_mark_increased_max_stacks,AF94AB08,keys
@@ -1310,6 +1323,7 @@ Pox Gas (Tox Bomber),loc_circumstance_toxic_gas_cultist_grenadier_title,C7FD40DB
 Pox Hound,loc_breed_display_name_chaos_hound,70CA843D,keys
 Poxburster,loc_breed_display_name_chaos_poxwalker_bomber,AF175846,keys
 Poxwalker,loc_breed_display_name_chaos_poxwalker,B3631240,keys
+Poxwalker Spewer,loc_breed_display_name_poxwalker_spewer,16495DFE,keys
 Poxwalkers,loc_credits_view_poxwalkers_title,353BA961,game_source
 Preacher,loc_archetype_specialization_zealot_maniac,854B23DD,keys
 Precise,loc_weapon_keyword_accurate,96E6A606,keys
@@ -1319,6 +1333,7 @@ Prescience,loc_ability_psyker_gunslinger_aura,23F5F870,keys
 "Press the new button for this action or {#color(226,199,126)}{cancel_input:%s}{#reset()} to cancel.",loc_setting_keybinding_press_new_button,D1758A19,keys
 Press {input:%s} to continue,loc_title_view_input_description,AAC7C792,keys
 Previous Missions,loc_social_menu_roster_players_from_previous_missions,0BE74B2D,keys
+Primary Act of Faith,loc_term_glossary_dauntless_ability_primary,A49864AC,keys
 Primary Action,loc_weapon_action_title_primary,8900F6B8,keys
 Primary Weapon,loc_inventory_title_slot_primary,727EC67D,keys
 Priority Endowment,loc_talent_adamant_clip_size,DA3B1720,keys
@@ -1518,6 +1533,7 @@ Sacrifice Weapons,loc_mastery_crafting_sacrifice_weapon_title,E06FB9C0,keys
 Sainted,loc_item_weapon_rarity_6,D8C894AA,keys
 Sainted Gunslinger,loc_talent_zealot_increased_reload_speed_on_melee_kills,C3DD4060,keys
 Salvage,loc_expeditions_currency_name_hud,20C6B54C,keys
+Sanctification,loc_term_glossary_dauntless_holy_debuff,A6AB2D12,keys
 Sanctuary,loc_talent_psyker_force_field_grants_toughness,E330A9D7,keys
 Sapper Shovel,loc_weapon_family_combataxe_p3_m1,57378755,keys
 Sapper Shovel,loc_weapon_family_combataxe_p3_m2,38028D86,keys
@@ -1547,6 +1563,7 @@ Scriptures,loc_pickup_side_mission_pocketable_02,14947AB5,keys
 Searching for players,loc_group_finder_status_panel_title,393935B6,keys
 Second Curio,loc_inventory_title_slot_attachment_2,D011FCD2,keys
 Second Wind,loc_talent_zealot_toughness_on_dodge,0B5BA976,keys
+Secondary Act of Faith,loc_term_glossary_dauntless_ability_secondary,E25A206C,keys
 Secondary Action,loc_weapon_action_title_secondary,E902B545,keys
 Secondary Weapon,loc_inventory_title_slot_secondary,1FC4339D,keys
 Sedition,loc_achievement_difficulty_01,AFC3C887,keys
@@ -1594,6 +1611,9 @@ Sire Darius Melk,loc_npc_full_name_contract_vendor_a,DF277106,keys
 Sire Melk's Requisitorium,loc_contract_view_intro_title,0E4B56A6,keys
 Sire Melk's Requisitorium,loc_marks_vendor_view_title,68F20CD7,keys
 Sister Hestia Prine,loc_npc_full_name_boon_vendor_a,D4032BDE,keys
+Sister Novitiate,loc_class_dauntless_name,62D5540C,keys
+Sister Novitiate,loc_class_dauntless_title,1331AE2C,keys
+Sister Novitiate,loc_dlc_dauntless_name,35E17C88,keys
 Skirmisher,loc_talent_veteran_damage_damage_after_sprinting,0C863DA8,keys
 Skitarii,loc_dlc_cryptic_name,CCC8A86B,game_source
 Skitarius,loc_class_cryptic_name,CE63BED1,keys
