@@ -1405,7 +1405,6 @@ Reconnect,loc_popup_reconnect_to_session_reconnect_button,9BD03E82,keys
 Recover Relics,loc_objective_side_mission_consumable_header,23854192,keys
 Recover Scriptures,loc_objective_side_mission_tome_header,16E34A0D,keys
 "Recover {toughness:%s} toughness when hitting an enemy with a heavy attack, based on charge time.",loc_trait_bespoke_toughness_on_hit_based_on_charge_time_desc,B386C76E,keys
-Redeemed,loc_item_weapon_rarity_2,8C73CE61,keys
 Redirect Fire!,loc_talent_veteran_improved_tag_dead_coherency_bonus,16F9E496,keys
 Redoubled Zeal,loc_talent_zealot_dash_has_more_charges,973B6F3C,keys
 Refill Ammo,loc_pickup_deployable_ammo_crate_01,7FB5AADF,keys
@@ -1488,6 +1487,7 @@ Restore Settings,loc_popup_header_settings_reset_default,5D5A06FA,keys
 Restoring Faith,loc_talent_zealot_heal_damage_taken,A90F2F4A,keys
 Retaliatory Force,loc_talent_adamant_perfect_block_damage_boost,70A444B4,keys
 Retributor's Stance,loc_talent_zealot_quickness_toughness_per_stack,AF56F063,keys
+Revered,loc_item_weapon_rarity_2,8C73CE61,keys
 Revives,loc_stat_display_revives,17A067E9,keys
 Right,loc_alias_view_right,1E65F6C3,game_source
 Right Arrow,loc_keyboard_input_arrow_right,40B9D1F9,keys
@@ -2004,7 +2004,6 @@ Wildfire,loc_talent_psyker_warpfire_spread,19F630C7,keys
 Withering Fire,loc_talent_adamant_damage_after_reloading,8AE492A7,keys
 Won't Give In,loc_talent_ogryn_tanky_with_downed_allies,229FA257,keys
 Worker Hab Phi-Gamma-4,loc_dam_transition_full,E1906CD2,keys
-Wounds,loc_player_stats_element_stat_title_wounds,F38B05D6,uk_cache
 Writ of Execution,loc_talent_adamant_stance_elite_kills_stack_damage,E294998F,keys
 Writ of Judgement,loc_talent_adamant_bullet_rain_ability,E22C0CC7,keys
 You always count as being in at least {coherency_min_stack:%s} Coherency.,loc_talent_zealot_always_in_coherency_description,9D1B1D80,keys
@@ -2041,7 +2040,7 @@ Zealot: Preacher,loc_class_zealot-preacher_title,1B615483,keys
 Zealous Dedication,loc_talent_adamant_crit_chance_on_kill,AF841369,keys
 [UNASSIGNED],loc_keybind_unassigned,886190A1,keys
 "{#color(79,175,255)} I need Ammo! {#reset()}",loc_communication_wheel_need_ammo,666F5A05,keys
-"{#color(79,175,255)} I need healing! {#reset()}",loc_communication_wheel_need_health,A10478CA,keys
+"{#color(79,175,255)} I need Healing! {#reset()}",loc_communication_wheel_need_health,A10478CA,keys
 "{#color(79,175,255)} Thanks! {#reset()}",loc_communication_wheel_thanks,FABCACB3,keys
 {ability:%s} has a {proc_chance:%s} chance to Stun enemies that pass through it. Specialist enemies have a {special_proc_chance:%s} chance to get Stunned but also damage the {ability:%s}.,loc_talent_psyker_force_field_stun_increased_description,A9DAC497,keys
 {ammo:%s} Ammo Capacity.,loc_talent_adamant_ammo_belt_desc,76199C1C,keys
