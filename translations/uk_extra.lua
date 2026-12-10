@@ -16,12 +16,15 @@ return {
     ["Ability"] = "Здібність", -- community 'Ability'
     ["Ability Modifier"] = "Модифікатор здібності", -- community 'Ability Modifier'
     ["Account Wallet"] = "Гаманець облікового запису", -- community 'Account Wallet'
+    ["Act of Faith"] = "Акт віри", -- community 'Act of Faith'
+    ["Act of Faith Modifier"] = "Модифікатор Акта віри", -- community 'Act of Faith Modifier'
     ["Activate"] = "Активувати", -- community 'Activate'
     ["Activate Power"] = "Активувати Живлення", -- community 'Activate Power'
+    ["Acts of Faith"] = "Акти віри", -- community 'Acts of Faith'
     ["Adamant Will"] = "Непохитна воля", -- community 'Adamant Will'
     ["Admonition Champion"] = "Чемпіон покарання", -- community 'Admonition Champion'
-    ["Adrenaline"] = "Адреналін", -- community 'Adrenaline'
-    ["Adrenaline Frenzy"] = "Адреналіновий шал", -- community 'Adrenaline Frenzy'
+    ["Adrenaline"] = "Адреналін", -- hand
+    ["Adrenaline Frenzy"] = "Адреналіновий шал", -- hand
     ["Agile"] = "Спритність", -- community 'Agile'
     ["Agile Engagement"] = "Гнучке зіткнення", -- community 'Agile Engagement'
     ["Aim Down Sights"] = "Прицілювання", -- community 'Aim Down Sights'
@@ -34,7 +37,6 @@ return {
     ["Ammo Crate"] = "Ящик із набоями", -- community 'Ammo Crate'
     ["Ammo Reserve"] = "Запас набоїв", -- community 'Ammo Reserve'
     ["Ammo Stash"] = "Схованка набоїв", -- community 'Ammo Stash'
-    ["Anarchist"] = "Анархіст", -- community 'Anarchist'
     ["Anoint in Blood"] = "Помазання у крові", -- community 'Anoint in Blood'
     ["Anointed"] = "Освячений", -- community 'Anointed'
     ["Anti-Rad Stimms"] = "Антирадіаційні Стимулятори", -- community 'Anti-Rad Stimms'
@@ -66,7 +68,6 @@ return {
     ["Assault Chainaxe"] = "Штурмова ланцюгова сокира", -- community 'Assault Chainaxe'
     ["Assault Chainsword"] = "Штурмовий ланцюговий меч", -- community 'Assault Chainsword'
     ["Assignment Rank"] = "Ранг Задання", -- community 'Assignment Rank'
-    ["Atonement"] = "Спокута", -- community 'Atonement'
     ["Atonement (Hunting Grounds)"] = "«Спокута» (Мисливські угіддя)", -- hand
     ["Atonement (Pox Gas)"] = "«Спокута» (Чумний газ)", -- hand
     ["Atonement (Ventilation Purge)"] = "«Спокута» (Очищення вентиляції)", -- hand
@@ -105,9 +106,8 @@ return {
     ["Blazing Piety"] = "Палаюча побожність", -- community 'Blazing Piety'
     ["Bleed for the Emperor"] = "Кров за імператора", -- community 'Bleed for the Emperor'
     ["Blessed Armament"] = "Благословене озброєння", -- community 'Blessed Armament'
-    ["Blinder"] = "Хлопушка", -- community 'Blinder'
     ["Blitz"] = "Бліц", -- community 'Blitz'
-    ["Blitzes Used"] = "Використано Натисків", -- community 'Blitzes Used'
+    ["Blitzes Used"] = "Блітців використано", -- community 'Blitzes Used'
     ["Blocked"] = "Заблоковано", -- community 'Blocked'
     ["Blood Redemption"] = "Кровна спокута", -- community 'Blood Redemption'
     ["Bloodlust"] = "Кровожерність", -- community 'Bloodlust'
@@ -120,7 +120,7 @@ return {
     ["Bone Saw"] = "Кісткопилка", -- community 'Bone Saw'
     ["Bonebreaker"] = "«Кістколом»", -- hand
     ["Bonebreaker's Aura"] = "Аура кістколама", -- community 'Bonebreaker's Aura'
-    ["Boom Bringer"] = "Бабахоносець", -- community 'Boom Bringer'
+    ["Boom Bringer"] = "Бабахоносець", -- hand
     ["Born Leader"] = "Природжений лідер", -- community 'Born Leader'
     ["Born in Blood"] = "Народжений у крові", -- community 'Born in Blood'
     ["Both Barrels"] = "Обидва стволи", -- community 'Both Barrels'
@@ -155,7 +155,7 @@ return {
     ["Captains"] = "Капітани", -- hand (plural term)
     ["Carapace Armoured"] = "Панцерна броня", -- community 'Carapace Armoured'
     ["Carnival Nights"] = "Ночі Карнавалу", -- community 'Carnival Nights'
-    ["Cartel Special"] = "Фірмовий від Картелю", -- community 'Cartel Special'
+    ["Cartel Special"] = "Фірмовий від Картелю", -- hand
     ["Cartel's Favours"] = "Підтримка Картелю", -- community 'Cartel's Favours'
     ["Castigator's Stance"] = "Постава карателя", -- community 'Castigator's Stance'
     ["Catch a Breath"] = "Перевести дух", -- community 'Catch a Breath'
@@ -167,7 +167,7 @@ return {
     ["Charge Up"] = "Заряджання", -- hand
     ["Charged Attack"] = "Заряджена атака", -- community 'Charged Attack'
     ["Charged Strike"] = "Заряджений удар", -- community 'Charged Strike'
-    ["Charged Swings"] = "Заряджені Удари", -- community 'Charged Swings'
+    ["Charged Swings"] = "Заряджені Удари", -- hand
     ["Charged Up"] = "Повний заряд", -- community 'Charged Up'
     ["Charges"] = "Заряди", -- hand
     ["Charismatic"] = "Харизматичний", -- hand
@@ -177,9 +177,9 @@ return {
     ["Chasm Terminus"] = "Безодня Термінусу", -- community 'Chasm Terminus'
     ["Chastise the Wicked"] = "Кара грішників", -- community 'Chastise the Wicked'
     ["Chem"] = "Хімікати", -- community 'Chem'
-    ["Chem Grenade"] = "Хімграната", -- community 'Chem Grenade'
-    ["Chem Toxin"] = "Хімтоксин", -- community 'Chem Toxin'
-    ["Chemical Dependency"] = "Хімозна залежність", -- community 'Chemical Dependency'
+    ["Chem Grenade"] = "Хімграната", -- hand
+    ["Chem Toxin"] = "Хімтоксин", -- hand
+    ["Chemical Dependency"] = "Хімозна залежність", -- hand
     ["Chink in their Armour"] = "Прогалина в броні", -- community 'Chink in their Armour'
     ["Chorus of Spiritual Fortitude"] = "Хор духовної міці", -- community 'Chorus of Spiritual Fortitude'
     ["Circumstance more Witches"] = "Обставина: більше відьом", -- community 'Circumstance more Witches'
@@ -227,7 +227,7 @@ return {
     ["Consignment Yard HL-17-36"] = "Вантажний двір HL-17-36", -- community 'Consignment Yard HL-17-36'
     ["Contaminated Stimms"] = "Заражені стимулятори", -- community 'Contaminated Stimms'
     ["Contracts"] = "Контракти", -- community 'Contracts'
-    ["Cooldown"] = "Перезарядка", -- community 'Cooldown'
+    ["Cooldown"] = "Перезарядка", -- hand
     ["Corruption"] = "Погань", -- community 'Corruption'
     ["Counter-Fire"] = "Вогонь у відповідь", -- community 'Counter-Fire'
     ["Covering Fire"] = "Прикривальний вогонь", -- community 'Covering Fire'
@@ -290,6 +290,7 @@ return {
     ["Dispense Justice"] = "Нести правосуддя", -- community 'Dispense Justice'
     ["Disrupt Destiny"] = "Порушена доля", -- community 'Disrupt Destiny'
     ["Disruption"] = "Зрив", -- community 'Disruption'
+    ["Doctrines"] = "Доктрини", -- community 'Doctrines'
     ["Dodge Distance"] = "Дистанція ухилення", -- community 'Dodge Distance'
     ["Dodges"] = "Ухилення", -- community 'Dodges'
     ["Dominate"] = "Домінування", -- community 'Dominate'
@@ -335,7 +336,7 @@ return {
     ["Empyric Resolve"] = "Емпірична рішучість", -- community 'Empyric Resolve'
     ["Empyric Shock"] = "Емпіричний шок", -- community 'Empyric Shock'
     ["Enclavum Baross"] = "Анклав Баросс", -- community 'Enclavum Baross'
-    ["End of the Line"] = "Кінець колії", -- community 'End of the Line'
+    ["End of the Line"] = "Кінець колії", -- hand
     ["Endless Hordes"] = "Нескінченні Орди", -- community 'Endless Hordes'
     ["Endless Hordes (Pox Gas)"] = "Нескінченні Орди (Чумний Газ)", -- community 'Endless Hordes (Pox Gas)'
     ["Enduring Faith"] = "Непохитна віра", -- community 'Enduring Faith'
@@ -372,6 +373,7 @@ return {
     ["Explosive Offensive"] = "Вибуховий наступ", -- hand
     ["Explosive Uprising"] = "Вибухове повстання", -- hand
     ["Exterminator Shotgun"] = "Дробовик винищувача", -- community 'Exterminator Shotgun'
+    ["Faith"] = "Віра", -- community 'Faith'
     ["Faith's Fortitude"] = "Міць віри", -- community 'Faith's Fortitude'
     ["Faithful Frenzy"] = "Шал віри", -- community 'Faithful Frenzy'
     ["False Truths"] = "Фальшиві істини.", -- community 'False Truths'
@@ -401,7 +403,7 @@ return {
     ["Force Weapon"] = "Силова зброя", -- community 'Force Weapon'
     ["Force of Will"] = "Сила волі", -- community 'Force of Will'
     ["Forceful"] = "Непохитна сила", -- community 'Forceful'
-    ["Forge's Bellow"] = "Рев наковальні", -- community 'Forge's Bellow'
+    ["Forge's Bellow"] = "Рев наковальні", -- hand
     ["Fortitude in Fellowship"] = "Стійкість у братерстві", -- hand
     ["Frag Bomb"] = "Осколкова бомба", -- community 'Frag Bomb'
     ["Frag Grenade"] = "Осколкова граната", -- community 'Frag Grenade'
@@ -432,7 +434,6 @@ return {
     ["Groaner"] = "Хрипун", -- community 'Groaner'
     ["Gunner"] = "Кулеметник", -- hand
     ["Gunners"] = "Кулеметники", -- community 'Gunners'
-    ["Gunslinger"] = "Швидкостріл", -- community 'Gunslinger'
     ["Gurry \"Brunt\" Cernik"] = "Ґаррі «Брант» Кернік", -- community 'Gurry "Brunt" Cernik'
     ["Hab Dreyko"] = "Хаб Дрейко", -- community 'Hab Dreyko'
     ["Hadron Omega-7-7"] = "Гадрона Омега-7-7", -- community 'Hadron Omega-7-7'
@@ -440,6 +441,7 @@ return {
     ["Hammer of Faith"] = "Молот віри", -- hand
     ["Hammer of Judgement"] = "Молот суду", -- community 'Hammer of Judgement'
     ["Hammer of the Emperor"] = "Молот Імператора", -- community 'Hammer of the Emperor'
+    ["Hand Flamer"] = "Ручний вогнемет", -- community 'Hand Flamer'
     ["Hard Knocks"] = "Жорсткі удари", -- community 'Hard Knocks'
     ["Havoc"] = "«Божевілля»", -- community 'Havoc'
     ["Havoc Assignment"] = "Божевільне завдання", -- hand
@@ -575,6 +577,7 @@ return {
     ["Lower Body"] = "Нижня частина тіла", -- community 'Lower Body'
     ["Loyal Protector"] = "Вірний захисник", -- community 'Loyal Protector'
     ["Lynchpin"] = "Опора", -- community 'Lynchpin'
+    ["Mace of the Righteous"] = "Булава праведних", -- community 'Mace of the Righteous'
     ["Maelstrom Mission A-I-II"] = "Місія Мальстром A-I-II", -- community 'Maelstrom Mission A-I-II'
     ["Maelstrom Mission A-XIII"] = "Місія Мальстром a-XIII", -- community 'Maelstrom Mission A-XIII'
     ["Maelstrom Mission B-I-IV"] = "Місія Мальстром B-I-IV", -- community 'Maelstrom Mission B-I-IV'
@@ -631,6 +634,7 @@ return {
     ["Melee Kills"] = "Вбивства у ближньому бою", -- hand
     ["Melee Weapon"] = "Зброя ближнього бою", -- community 'Melee Weapon'
     ["Melee Weapons"] = "Зброя ближнього бою", -- community 'Melee Weapons'
+    ["Meltagun"] = "Мельтаган", -- community 'Meltagun'
     ["Mercantile HL-70-04"] = "Торгівельний HL-70-04", -- community 'Mercantile HL-70-04'
     ["Metalfab 36"] = "Металфаб 36", -- community 'Metalfab 36'
     ["Mettle"] = "Відвага", -- community 'Mettle'
@@ -681,13 +685,15 @@ return {
     ["No Escape"] = "Без втечі", -- community 'No Escape'
     ["No Guts, No Glory"] = "Без сміливості — без слави", -- community 'No Guts, No Glory'
     ["No Lenience"] = "Без поблажок", -- community 'No Lenience'
-    ["No Man's Land"] = "Нічиї Землі", -- community 'No Man's Land'
+    ["No Man's Land"] = "Нічиї Землі", -- hand
     ["No Pushover"] = "Не розмазня", -- community 'No Pushover'
     ["No Respite"] = "Без перепочинку", -- community 'No Respite'
     ["Noble Prerogative"] = "Шляхетна прерогатива", -- community 'Noble Prerogative'
     ["None"] = "Немає", -- community 'None'
     ["Noospheric Command"] = "Ноосферне Командування", -- community 'Noospheric Command'
     ["Not Far Behind"] = "Не відставай", -- community 'Not Far Behind'
+    ["Novitiate Blade"] = "Клинок послушниці", -- community 'Novitiate Blade'
+    ["Novitiate Blade and Shield"] = "Клинок і щит послушниці", -- community 'Novitiate Blade and Shield'
     ["Nuncio-Aquila"] = "Нунцій-аквіла", -- community 'Nuncio-Aquila'
     ["Obliterating"] = "Розгромний", -- community 'Obliterating'
     ["Obstinate"] = "Упертий", -- community 'Obstinate'
@@ -733,6 +739,7 @@ return {
     ["Penetration"] = "Проникність", -- community 'Penetration'
     ["Penetration (Blast)"] = "Проникність (вибух)", -- community 'Penetration (Blast)'
     ["Penetration of the Soul"] = "Пронзання душі", -- community 'Penetration of the Soul'
+    ["Penitent Eviscerator"] = "Випатрашувач покути", -- community 'Penitent Eviscerator'
     ["Perfect Timing"] = "Ідеальний момент", -- community 'Perfect Timing'
     ["Perfectionism"] = "Перфекціонізм", -- community 'Perfectionism'
     ["Perfectionist"] = "Перфекціоніст", -- community 'Perfectionist'
@@ -754,7 +761,7 @@ return {
     ["Polish"] = "Польська", -- community 'Polish'
     ["Portrait Frame"] = "Рамка портрета", -- community 'Portrait Frame'
     ["Portuguese"] = "Португальська", -- community 'Portuguese'
-    ["Potent Tox"] = "Потужний токсин", -- community 'Potent Tox'
+    ["Potent Tox"] = "Потужний токсин", -- hand
     ["Power Cell"] = "Батарея", -- community 'Power Cell'
     ["Power Channeling"] = "Спрямування Енергії", -- community 'Power Channeling'
     ["Power Falchion"] = "Силовий фальшион", -- community 'Power Falchion'
@@ -773,6 +780,7 @@ return {
     ["Pox Hound"] = "Чумна гонча", -- community 'Pox Hound'
     ["Poxburster"] = "Чумовибухач", -- community 'Poxburster'
     ["Poxwalker"] = "Чумоходець", -- community 'Poxwalker'
+    ["Poxwalker Spewer"] = "Чумний блювальник", -- community 'Poxwalker Spewer'
     ["Poxwalkers"] = "Чумоходець", -- community 'Poxwalkers'
     ["Preacher"] = "Проповідник", -- community 'Preacher'
     ["Precise"] = "Точний", -- community 'Precise'
@@ -780,6 +788,7 @@ return {
     ["Precognition"] = "Прозорливість", -- community 'Precognition'
     ["Prescience"] = "Провидіння", -- community 'Prescience'
     ["Previous Missions"] = "Попереднi мiсii", -- community 'Previous Missions'
+    ["Primary Act of Faith"] = "Основний Акт віри", -- community 'Primary Act of Faith'
     ["Primary Action"] = "Основна дія", -- community 'Primary Action'
     ["Primary Weapon"] = "Основна зброя", -- community 'Primary Weapon'
     ["Priority Endowment"] = "Пріоритетне наділення", -- community 'Priority Endowment'
@@ -888,7 +897,6 @@ return {
     ["Rolling Steel"] = "Каток сталі", -- community 'Rolling Steel'
     ["Rotten Armour"] = "Гнила броня", -- community 'Rotten Armour'
     ["Rotten Armour and Pox Gas"] = "Гнила броня і Чумний газ", -- hand
-    ["Ruffian"] = "Гультяй", -- community 'Ruffian'
     ["Rumbler"] = "Громовержець", -- community 'Rumbler'
     ["Rupture"] = "Розрив", -- community 'Rupture'
     ["Russian"] = "Російська", -- community 'Russian'
@@ -899,10 +907,11 @@ return {
     ["Sainted"] = "Святий", -- community 'Sainted'
     ["Sainted Gunslinger"] = "Святий стрілець", -- hand
     ["Salvage"] = "Брухт", -- community 'Salvage'
+    ["Sanctification"] = "Освячення", -- community 'Sanctification'
     ["Sanctuary"] = "Святилище", -- community 'Sanctuary'
     ["Sapper Shovel"] = "Саперна лопата", -- community 'Sapper Shovel'
     ["Saves"] = "Врятовано союзників", -- community 'Saves'
-    ["Savvy Operator"] = "Тямущий оператор", -- community 'Savvy Operator'
+    ["Savvy Operator"] = "Тямущий оператор", -- hand
     ["Scab"] = "Скабів", -- community 'Scab'
     ["Scab Bomber"] = "Скаб-Бомбер", -- community 'Scab Bomber'
     ["Scab Bruiser"] = "Скаб-Громило", -- community 'Scab Bruiser'
@@ -927,6 +936,7 @@ return {
     ["Searching for players"] = "Пошук гравців", -- community 'Searching for players'
     ["Second Curio"] = "Друга реліквія", -- community 'Second Curio'
     ["Second Wind"] = "Друге дихання", -- community 'Second Wind'
+    ["Secondary Act of Faith"] = "Додатковий Акт віри", -- community 'Secondary Act of Faith'
     ["Secondary Action"] = "Додаткова дія", -- community 'Secondary Action'
     ["Secondary Weapon"] = "Додаткова зброя", -- community 'Secondary Weapon'
     ["Sedition"] = "Заколот", -- community 'Sedition'
@@ -966,6 +976,7 @@ return {
     ["Sire Darius Melk"] = "Сір Даріус Мелк", -- community 'Sire Darius Melk'
     ["Sire Melk's Requisitorium"] = "Реквізиторіум Сіра Мелка", -- community 'Sire Melk's Requisitorium'
     ["Sister Hestia Prine"] = "Сестра Гестія Прайн", -- community 'Sister Hestia Prine'
+    ["Sister Novitiate"] = "Сестра-послушниця", -- community 'Sister Novitiate'
     ["Skirmisher"] = "Сутичник", -- community 'Skirmisher'
     ["Skitarii"] = "Скітарій", -- community 'Skitarii'
     ["Skitarius"] = "Скітарій", -- community 'Skitarius'
@@ -1011,9 +1022,9 @@ return {
     ["Stamina Regeneration Boost"] = "Прискорене відновлення витривалості", -- community 'Stamina Regeneration Boost'
     ["Stances"] = "Стійки", -- community 'Stances'
     ["Steady Grip"] = "Стійке зчеплення", -- community 'Steady Grip'
-    ["Stimm Component"] = "Компонент Стимма", -- community 'Stimm Component'
-    ["Stimm Lab"] = "Лабораторія", -- community 'Stimm Lab'
-    ["Stimm Supply"] = "Постачання Стимів", -- community 'Stimm Supply'
+    ["Stimm Component"] = "Компонент Стимма", -- hand
+    ["Stimm Lab"] = "Лабораторія", -- hand
+    ["Stimm Supply"] = "Постачання Стимів", -- hand
     ["Stolen Rations"] = "Захоплені запаси", -- community 'Stolen Rations'
     ["Stolen Rations (Angry Ogryns)"] = "Викрадені пайки (Розлючені огрини)", -- hand
     ["Stomping Boots"] = "Громові чоботи", -- community 'Stomping Boots'
@@ -1022,6 +1033,7 @@ return {
     ["Strike"] = "Ударна операція", -- community 'Strike'
     ["Strike Down"] = "Знищення", -- community 'Strike Down'
     ["Strike Team"] = "Ударна група", -- community 'Strike Team'
+    ["Strike Team Invitation"] = "Запрошення в ударну групу", -- community 'Strike Team Invitation'
     ["Strikedown"] = "Нищівний удар", -- community 'Strikedown'
     ["Stub Revolver"] = "Кустарний револьвер", -- hand
     ["Stun Grenade"] = "Світлошумова граната", -- community 'Stun Grenade'
@@ -1057,7 +1069,7 @@ return {
     ["Target Selection"] = "Вибір цілі", -- community 'Target Selection'
     ["Target the Weak"] = "Вразити слабких", -- community 'Target the Weak'
     ["Targeted Brutality"] = "Спрямована жорстокість", -- community 'Targeted Brutality'
-    ["Targeted Toxin"] = "Прицільний токсин", -- community 'Targeted Toxin'
+    ["Targeted Toxin"] = "Прицільний токсин", -- hand
     ["Targets Acquired"] = "Цілі отримано", -- community 'Targets Acquired'
     ["Telekine Dome"] = "Телекінетичний купол", -- community 'Telekine Dome'
     ["Telekine Shield"] = "Телекінетичний щит", -- community 'Telekine Shield'
@@ -1079,7 +1091,7 @@ return {
     ["The Emperor's Will"] = "Воля Імператора", -- community 'The Emperor's Will'
     ["The Encroaching Garden"] = "Сад скверни", -- community 'The Encroaching Garden'
     ["The Final Toll"] = "Останній Дзвін", -- community 'The Final Toll'
-    ["The Guard Prevails"] = "Ґвардія переможе", -- community 'The Guard Prevails'
+    ["The Guard Prevails"] = "Ґвардія переможе", -- hand
     ["The Hourglass"] = "Пісочний годинник", -- community 'The Hourglass'
     ["The Master's Retribution"] = "Відплата владики", -- community 'The Master's Retribution'
     ["The Meat Grinder"] = "М'ясорубка", -- community 'The Meat Grinder'
@@ -1089,7 +1101,7 @@ return {
     ["The Psyker's Lair"] = "Лігво Псикани", -- community 'The Psyker's Lair'
     ["The Psykhanium"] = "Псиканіум", -- community 'The Psykhanium'
     ["The Quickening"] = "Прискорення", -- community 'The Quickening'
-    ["The Road to No Man's Land"] = "Шлях до Нічиїх Земель", -- community 'The Road to No Man's Land'
+    ["The Road to No Man's Land"] = "Шлях до Нічиїх Земель", -- hand
     ["The Sopp"] = "Трясовина", -- community 'The Sopp'
     ["The Tancred Bastion"] = "Бастіон танкреда", -- community 'The Tancred Bastion'
     ["The Theatre of Castigation"] = "Театр Покарання", -- community 'The Theatre of Castigation'
@@ -1172,8 +1184,7 @@ return {
     ["View full build"] = "Переглянути повну збірку", -- community 'View full build'
     ["Vigil Station Oblivium"] = "Вартова станція Облівіум", -- community 'Vigil Station Oblivium'
     ["Vigilant Autogun"] = "Автомат вартового", -- community 'Vigilant Autogun'
-    ["Virulent Strain"] = "Смертоносний штам", -- community 'Virulent Strain'
-    ["Viscosity"] = "В'язкість", -- community 'Viscosity'
+    ["Virulent Strain"] = "Смертоносний штам", -- hand
     ["Voice of Command"] = "Голос наказу", -- community 'Voice of Command'
     ["Void Shell"] = "Купол Порожнечі", -- community 'Void Shell'
     ["Voidblast Force Staff"] = "Силовий посох вибуху порожнечі", -- community 'Voidblast Force Staff'
@@ -1186,7 +1197,7 @@ return {
     ["Voltaic Shock Mine"] = "Вольтова шок-міна", -- community 'Voltaic Shock Mine'
     ["Voltaic Snare"] = "Електрична Пастка", -- community 'Voltaic Snare'
     ["Volume"] = "Гучність", -- hand (context: audio slider)
-    ["Vulture's Mark"] = "Мітка стерв’ятника", -- community 'Vulture's Mark'
+    ["Vulture's Mark"] = "Мітка стерв’ятника", -- hand
     ["Walk It Off"] = "Залишитись на ногах", -- community 'Walk It Off'
     ["Warp Battery"] = "Вир-батарея", -- community 'Warp Battery'
     ["Warp Charge"] = "Варп-заряд", -- hand

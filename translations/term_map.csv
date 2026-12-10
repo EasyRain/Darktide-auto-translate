@@ -1495,6 +1495,7 @@ Replenish {toughness_amount:%s} Toughness.,loc_talent_buff_toughness_on_stimm,75
 "Replenishes your Toughness & Staggers all Enemies within {range:%s}m.
 
 Base Cooldown {cooldown:%s}s.",loc_talent_veteran_combat_ability_stagger_nearby_enemies_description,E3FF1400,keys
+Request to join your Strike Team,loc_party_request_to_join_header,99F02393,keys
 Requisition Weapons & Curios,loc_credits_vendor_view_option_buy,0392090A,keys
 Reset to default settings,loc_settings_menu_reset_to_default,7D46CFF7,keys
 Restart required,loc_popup_settings_require_restart_header,ECAE7D6B,keys
@@ -1539,7 +1540,6 @@ Sapper Shovel,loc_weapon_family_combataxe_p3_m1,57378755,keys
 Sapper Shovel,loc_weapon_family_combataxe_p3_m2,38028D86,keys
 Sapper Shovel,loc_weapon_family_combataxe_p3_m3,977C80DD,keys
 Saves,loc_stat_display_saves,41D651CB,keys
-Savvy Operator,loc_achievement_missions_broker_2_objective_1_name,5D87A2C5,uk_cache
 Scab,loc_contract_task_enemy_type_renegade,55BFE926,game_source
 Scab Bomber,loc_breed_display_name_renegade_grenadier,5749EE30,keys
 Scab Bruiser,loc_breed_display_name_renegade_melee,61F0A3A7,keys
@@ -1694,6 +1694,7 @@ Strike,loc_mission_type_05_name,D6A26700,keys
 Strike Down,loc_talent_adamant_melee_attacks_on_staggered_rend,F2249181,keys
 Strike Team,loc_main_menu_warband_count,ACC0F346,keys
 Strike Team,loc_social_menu_roster_view_display_name,827C8E9B,keys
+Strike Team Invitation,loc_social_party_invite_received_header,78258C51,keys
 Strikedown,loc_weapon_keyword_smiter,F9564EDB,keys
 Strongest!,loc_talent_ogryn_carapace_armor_add_stack_on_push,28CDA661,keys
 Stun Grenade,loc_ability_shock_grenade,9BFD0B69,keys
@@ -2072,6 +2073,7 @@ Zealous Dedication,loc_talent_adamant_crit_chance_on_kill,AF841369,keys
 {base_damage:%s} to all Base Damage for {duration:%s}s after Sprinting. Stacks {stacks:%s} times.,loc_talent_veteran_damage_damage_after_sprinting_desc,584B8C6B,keys
 {bullet_amount:%s} bullets loaded from Reserve on Critical Hit.,loc_trait_bespoke_ammo_refill_from_reserve_on_crit_desc,D343E6D7,keys
 {chance%s} chance to throw an additional Grenade (this still only consumes a single Grenade).,loc_talent_veteran_extra_grenade_throw_chance_desc,642FC2BF,keys
+{character_level}  {character_name},loc_social_menu_character_name_format,F94CFD43,keys
 {cleave:%s} Cleave.,loc_talent_cleave_boost_medium_desc,88737F68,keys
 {clip_size:%s} Clip Size.,loc_talent_adamant_clip_size_desc,D24625A9,keys
 {combat_ability_cooldown_regen_modifier:%s} Cooldown Regeneration.,loc_talent_stat_combat_ability_cooldown_regen_modifier,04D3484F,keys

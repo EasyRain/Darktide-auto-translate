@@ -224,6 +224,32 @@ HAND = {
     "The Emperor's Bullet": "Куля Імператора",
     # the glossary stores this name escaped, so the key has to match that spelling
     'Gurry "Brunt" Cernik': "Гаррі «Брант» Чернік",
+    # --- 2026-12-09, community 3.4.2 pruned these broker/stimm keys out of its files. The
+    # glossary terms still resolve in the index, so the Ukrainian would simply vanish from the
+    # table; the wording below is 3.2.3's, which is what 0.4.0 already ships. Delete a row once
+    # the community covers the term again (the report lists what it still finds by hash).
+    "Adrenaline": "Адреналін",
+    "Adrenaline Frenzy": "Адреналіновий шал",
+    "Boom Bringer": "Бабахоносець",
+    "Cartel Special": "Фірмовий від Картелю",
+    "Charged Swings": "Заряджені Удари",
+    "Chem Grenade": "Хімграната",
+    "Chem Toxin": "Хімтоксин",
+    "Chemical Dependency": "Хімозна залежність",
+    "Cooldown": "Перезарядка",
+    "End of the Line": "Кінець колії",
+    "Forge's Bellow": "Рев наковальні",
+    "No Man's Land": "Нічиї Землі",
+    "Potent Tox": "Потужний токсин",
+    "Savvy Operator": "Тямущий оператор",
+    "Stimm Component": "Компонент Стимма",
+    "Stimm Lab": "Лабораторія",
+    "Stimm Supply": "Постачання Стимів",
+    "Targeted Toxin": "Прицільний токсин",
+    "The Guard Prevails": "Ґвардія переможе",
+    "The Road to No Man's Land": "Шлях до Нічиїх Земель",
+    "Virulent Strain": "Смертоносний штам",
+    "Vulture's Mark": "Мітка стерв’ятника",
 }
 
 
