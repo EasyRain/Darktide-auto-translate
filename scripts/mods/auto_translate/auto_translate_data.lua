@@ -374,6 +374,16 @@ return {
                         function_name = "reload_translations",
                     },
                     {
+                        -- Recovery without restarting the game: forget the services this session
+                        -- marked unreachable, re-read the proxy settings and retry the pending
+                        -- translations. Separate from Reload on purpose - Reload re-reads the files,
+                        -- which is not what a player with a newly enabled VPN needs.
+                        setting_id = "refresh_network",
+                        type = "button",
+                        button_text = "refresh_network",
+                        function_name = "refresh_network",
+                    },
+                    {
                         -- The translation files are plain Lua and a hand-written entry is never
                         -- overwritten, so this opens them where they are: to fix a line by hand, or to
                         -- hand the folder to something else.

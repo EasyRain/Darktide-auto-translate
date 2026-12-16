@@ -305,6 +305,20 @@ function M.failure_state()
     return breaker.failures, breaker.paused, breaker.last_reason
 end
 
+-- Which service a failed request belongs to. Used only to pick the notice: a configured service
+-- (official API or custom endpoint) and the keyless free endpoints are different problems, and
+-- the keyless wording tells a keyed player to "enter an API key" they already have.
+local function configured_service(mod)
+    local engine = type(mod) == "table" and type(mod.get) == "function" and mod:get("engine") or nil
+    if engine == "online_api" then
+        return true
+    end
+    local key = type(mod) == "table" and type(mod.get) == "function" and mod:get("online_api_key") or nil
+    return type(key) == "string" and key ~= ""
+end
+
+M.configured_service_for_tests = configured_service
+
 function M.reset(mod)
     if breaker.failures > 0 or breaker.paused then
         if mod then
@@ -330,7 +344,7 @@ function M.note_failure(mod, reason)
     if breaker.failures >= M.MAX_FAILURES then
         breaker.paused = true
         util.warn(mod, "engine paused after %d consecutive failures (last: %s)", breaker.failures, tostring(reason))
-        util.popup(mod, "engine_paused_failures")
+        util.popup(mod, configured_service(mod) and "engine_paused_failures_api" or "engine_paused_failures")
         return true
     end
 

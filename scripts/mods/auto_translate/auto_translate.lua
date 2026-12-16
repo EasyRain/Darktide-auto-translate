@@ -601,6 +601,26 @@ function mod.reload_translations()
     end
 end
 
+-- Mod options: "Refresh network connection"
+--
+-- The recovery path for the case this button was asked for: the game started before the VPN /
+-- proxy was ready (or the proxy was switched off for a moment), three requests failed, and the
+-- services were written off as "unreachable this session". Reload does not forget that verdict,
+-- so the only cure used to be restarting the game. This forgets the verdict, resets the engine
+-- breaker / cooldown / pace and runs the pipeline again with the proxy settings read anew; the
+-- native core re-reads the Windows proxy on every request, so a switch flipped after launch is
+-- seen without a restart. Pending entries keep their translation files; nothing is deleted.
+function mod.refresh_network()
+    online.flush(mod)
+    online.stop(mod)
+    local cleared = online.refresh_network(mod)
+    util.info(mod, "network refreshed: cleared %d session verdict(s); retrying with the current proxy settings", tonumber(cleared) or 0)
+    local ok, err = pcall(run_pipeline, "network refreshed")
+    if not ok then
+        util.warn(mod, "network refresh error: %s", tostring(err))
+    end
+end
+
 -- Mod options: "Test the online engine".
 --
 -- One sample string through the configured service, with the request, the status and the
@@ -925,10 +945,12 @@ mod.on_setting_changed = function(setting_id)
         -- provider would never be asked), and the rate-limit cooldown plus the learned pace (up to
         -- 300 s and a doubled interval inherited from a provider we just left).
         --
-        -- `engine` picks the tier, `api_provider` the service inside it, and `custom_*` re-points the
-        -- generic provider at another endpoint - all three are a different service, not a new key for
-        -- the same one (`online_api_key` keeps its own, narrower reset).
-        if setting_id == "engine" or setting_id == "api_provider" or setting_id:sub(1, 7) == "custom_" then
+        -- `engine` picks the tier, `api_provider` the service inside it, `custom_*` re-points the
+        -- generic provider at another endpoint, and `proxy` / `online_api_key` change the network
+        -- route or the credentials - in every case the verdicts about the old configuration must go,
+        -- or the rebuilt run would refuse to ask a service this session had already written off.
+        if setting_id == "engine" or setting_id == "api_provider" or setting_id == "proxy"
+            or setting_id == "online_api_key" or setting_id:sub(1, 7) == "custom_" then
             online.reconfigure(mod)
         end
 

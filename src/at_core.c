@@ -80,8 +80,10 @@ static wchar_t g_proxy[256] = { 0 };        // explicit override (from the mod/C
 static wchar_t g_proxy_system[256] = { 0 }; // detected from the Windows settings
 static wchar_t g_proxy_bypass[512] = { 0 };
 static int g_proxy_system_enabled = 0;
-static int g_proxy_system_known = 0;
 static char g_proxy_hint[512] = { 0 };
+// Detection now runs on every request instead of once per process, so a worker thread (HTTP or
+// the model downloader) and the Lua thread can both ask for it: serialise the read.
+static SRWLOCK g_proxy_lock = SRWLOCK_INIT;
 
 static void set_error(const char* msg);
 
@@ -154,7 +156,7 @@ static int pick_proxy_from_list(const wchar_t* list, wchar_t* out, int cap)
     return out[0] != 0;
 }
 
-static void detect_system_proxy(void)
+static void detect_system_proxy_locked(void)
 {
     HKEY key = NULL;
     DWORD enable = 0;
@@ -162,10 +164,15 @@ static void detect_system_proxy(void)
     DWORD type;
     wchar_t server[512];
 
-    if (g_proxy_system_known) {
-        return;
-    }
-    g_proxy_system_known = 1;
+    // Re-read on every call, not once per process. The VPN's "system proxy" switch is often
+    // flipped after the game has started (or turned off while a game accelerator takes over),
+    // and a cached answer kept the mod on the old route until the next launch: the exact trap
+    // the hint below describes, just permanent. A registry read is microseconds, and requests
+    // are paced at a second or more.
+    g_proxy_system[0] = 0;
+    g_proxy_system_enabled = 0;
+    g_proxy_bypass[0] = 0;
+    g_proxy_hint[0] = 0;
 
     if (RegOpenKeyExW(HKEY_CURRENT_USER,
                       L"Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings",
@@ -205,25 +212,38 @@ static void detect_system_proxy(void)
         // Configured but switched off - the classic "Clash system proxy is off" trap.
         _snprintf_s(g_proxy_hint, sizeof(g_proxy_hint), _TRUNCATE,
                     "Windows has a proxy configured (%ls) but it is switched off. WinHTTP does not read the "
-                    "Windows proxy setting anyway: either turn the VPN's system proxy on and enter the same "
-                    "address in this mod's 'Proxy' option, or use the VPN's TUN mode.",
+                    "Windows proxy setting by itself: either turn the VPN's system proxy on (then press "
+                    "'Refresh network connection' in the mod), enter the same address in this mod's "
+                    "'Proxy' option, or use the VPN's TUN mode.",
                     g_proxy_system);
     }
+}
+
+// 1 when a proxy will be used; fills `out` with it (wide) and, when given, the bypass list.
+static int proxy_snapshot(wchar_t* out, int cap, wchar_t* bypass, int bypass_cap)
+{
+    int use = 0;
+
+    AcquireSRWLockExclusive(&g_proxy_lock);
+    detect_system_proxy_locked();
+    if (g_proxy[0]) {
+        wcsncpy_s(out, (size_t)cap, g_proxy, _TRUNCATE);
+        use = 1;
+    } else if (g_proxy_system_enabled && g_proxy_system[0]) {
+        wcsncpy_s(out, (size_t)cap, g_proxy_system, _TRUNCATE);
+        use = 1;
+    }
+    if (bypass && bypass_cap > 0) {
+        wcsncpy_s(bypass, (size_t)bypass_cap, g_proxy_bypass, _TRUNCATE);
+    }
+    ReleaseSRWLockExclusive(&g_proxy_lock);
+    return use;
 }
 
 // 1 when a proxy will be used, and fills `out` with it (wide).
 static int effective_proxy(wchar_t* out, int cap)
 {
-    detect_system_proxy();
-    if (g_proxy[0]) {
-        wcsncpy_s(out, (size_t)cap, g_proxy, _TRUNCATE);
-        return 1;
-    }
-    if (g_proxy_system_enabled && g_proxy_system[0]) {
-        wcsncpy_s(out, (size_t)cap, g_proxy_system, _TRUNCATE);
-        return 1;
-    }
-    return 0;
+    return proxy_snapshot(out, cap, NULL, 0);
 }
 
 // The proxy in use, as a wide string, for code that opens its own WinHTTP session (the
@@ -270,12 +290,19 @@ const char* at_proxy_in_use(void)
 
 const char* at_proxy_hint(void)
 {
-    detect_system_proxy();
+    // The snapshot is copied into a thread-local buffer so the pointer handed back stays valid
+    // after the lock is released and while another thread refreshes the detection.
+    static __declspec(thread) char hint[512];
+    AcquireSRWLockExclusive(&g_proxy_lock);
+    detect_system_proxy_locked();
     // moot once a proxy has been set explicitly
     if (g_proxy[0]) {
-        return "";
+        hint[0] = 0;
+    } else {
+        strncpy_s(hint, sizeof(hint), g_proxy_hint, _TRUNCATE);
     }
-    return g_proxy_hint;
+    ReleaseSRWLockExclusive(&g_proxy_lock);
+    return hint;
 }
 
 static void set_error(const char* msg)
@@ -500,11 +527,12 @@ static void do_http(const Job* job, int* out_status, int* out_http_code, char** 
     // works on every supported Windows, unlike the AUTOMATIC_PROXY access type.
     {
         wchar_t proxy[256];
-        if (effective_proxy(proxy, 256)) {
+        wchar_t bypass[512];
+        if (proxy_snapshot(proxy, 256, bypass, 512)) {
             WINHTTP_PROXY_INFO info;
             info.dwAccessType = WINHTTP_ACCESS_TYPE_NAMED_PROXY;
             info.lpszProxy = proxy;
-            info.lpszProxyBypass = g_proxy_bypass[0] ? g_proxy_bypass : NULL;
+            info.lpszProxyBypass = bypass[0] ? bypass : NULL;
             if (!WinHttpSetOption(session, WINHTTP_OPTION_PROXY, &info, sizeof(info))) {
                 g_win_error = GetLastError();
             }

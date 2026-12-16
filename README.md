@@ -94,6 +94,7 @@ sub-widgets of that dropdown: DMF hides all ten under `DeepL` and shows them the
 | Retranslate offline results | Offline model | With an online engine, treats what the model wrote as pending again. |
 | Translation status | Maintenance | Shows the run's state (also the progress line's source). |
 | Reload translation files | Maintenance | Re-scan and re-inject without restarting. |
+| Refresh network connection | Maintenance | Forgets the translation services this session marked unreachable, re-reads the proxy settings and retries pending translations immediately. Use it after switching VPN/proxy on — no game restart needed. Translations are not deleted. |
 | Open translation folder | Maintenance | Opens `translations/<language>/` in Explorer: one plain-Lua file per mod, to fix a line by hand or hand the files to something else. Fix what you like, put the result back and press *Reload translation files*. |
 | Clear local translations | Maintenance | Throws away the translations an engine wrote; they are rebuilt when next needed. Hand written entries and the files holding them are kept — the mod never deletes those, so delete a line in the file yourself (the tooltip says so too). |
 | Test the glossary | Maintenance | Reports how many terms are loaded and which are missing. |
@@ -971,8 +972,13 @@ handles it:
 
 * **A proxy typed in the mod's "Proxy" option wins** (e.g. `127.0.0.1:7890`) — the reliable fix
   for a VPN in TUN mode or with its system proxy switched off.
-* **Otherwise the Windows proxy setting is used automatically** when it is enabled; if Windows
-  has a proxy address configured but switched off, the log says so and names it.
+* **Otherwise the Windows proxy setting is used automatically** when it is enabled. It is re-read
+  on every request, so switching the VPN's system proxy on after the game has started is picked up
+  too; if Windows has a proxy address configured but switched off, the log says so and names it.
+* **After the network comes back, press "Refresh network connection" in Maintenance**: it forgets
+  the services that failed during this session, resets the engine breaker and retries the pending
+  entries — no game restart needed. A run cannot recover by itself from a provider it has written
+  off for the session, which is why this button exists.
 * **Google's `translate.*` hosts are unreachable on many networks** (the TLS handshake is reset
   by network filtering), which is why the free tier starts with `clients5.google.com` and has two
   more hosts behind it.

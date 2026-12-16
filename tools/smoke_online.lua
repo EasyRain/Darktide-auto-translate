@@ -1290,6 +1290,21 @@ check("resolve(nil key, auto, no models) does the same", resolve_with(nil, "auto
 check("resolve(key, explicit free) obeys the choice",
     resolve_with("sk-test", "online_free"), "online_free")
 
+-- Which notice a failure picks: a configured service (API key / custom endpoint) and the keyless
+-- free endpoints are different problems and get different text (2026-12-16).
+local function configured_service_with(settings)
+    local m = { get = function(_, id) return settings[id] end }
+    return engines.configured_service_for_tests(m)
+end
+check("notice: API engine is a configured service", configured_service_with({ engine = "online_api" }), true)
+check("notice: a saved key is the configured-service wording, whichever engine is picked",
+    configured_service_with({ engine = "online_free", online_api_key = "k" }), true)
+check("notice: free engine without a key is the free-tier wording",
+    configured_service_with({ engine = "online_free" }), false)
+check("notice: auto with a key is a configured service",
+    configured_service_with({ engine = "auto", online_api_key = "k" }), true)
+check("notice: auto without a key is the free tier", configured_service_with({ engine = "auto" }), false)
+
 -- The free tier itself: the five keyless endpoints, in the order a run tries them, and no
 -- stale language gap left over (MyMemory was listed as unable to do zh-cn; measured, it
 -- answers in Simplified, so the entry only cost the player a provider).
@@ -2959,6 +2974,41 @@ do
         online.shared_text_for_tests.get("SomeMod", "zh-cn", "Reload Speed").src, "deepl")
     check("switch: (control) and so does the cooldown", online.status().cooldown > 0, true)
     online.rate_limit_for_tests.set_cooldown(0)
+
+    -- The per-session provider verdicts go with the old configuration too. Before this a provider
+    -- dropped at startup stayed dropped for the whole session - even after the proxy was fixed.
+    local disabled, failures = online.provider_health()
+    disabled.bing = "unreachable"
+    failures.bing = 2
+    online.reconfigure(nil)
+    check("switch: a dropped provider is asked again after reconfigure", disabled.bing, nil)
+    check("switch: its failure count is gone too", failures.bing, nil)
+    check("switch: and the engine reset ran again", reset_calls, 2)
+
+    -- "Refresh network connection": clears the verdicts and resets the breaker/cooldown/pace, and
+    -- reports how many verdicts it cleared (the button logs that number).
+    disabled.deepl = "unreachable"
+    failures.deepl = 3
+    local cleared = online.refresh_network(nil)
+    check("network refresh: cleared the session verdicts", cleared, 2)
+    check("network refresh: the provider is asked again", disabled.deepl, nil)
+    check("network refresh: the failure count is gone", failures.deepl, nil)
+    check("network refresh: the engine breaker was reset", reset_calls, 3)
+
+    -- The notice wording follows the configuration: online_api is a configured service, and a saved
+    -- API key counts as configured whichever engine is picked; without either it is the free tier.
+    local function notice_mod(settings)
+        return { get = function(_, id) return settings[id] end }
+    end
+    check("notice pick: API engine", online.service_is_keyed(notice_mod({}), "online_api"), true)
+    check("notice pick: free engine with a key saved still uses the configured-service wording",
+        online.service_is_keyed(notice_mod({ online_api_key = "k" }), "online_free"), true)
+    check("notice pick: free engine without a key",
+        online.service_is_keyed(notice_mod({}), "online_free"), false)
+    check("notice pick: auto with a key",
+        online.service_is_keyed(notice_mod({ online_api_key = "k" }), "auto"), true)
+    check("notice pick: auto without a key",
+        online.service_is_keyed(notice_mod({}), "auto"), false)
 end
 
 -- ---------------------------------------------------------------------------

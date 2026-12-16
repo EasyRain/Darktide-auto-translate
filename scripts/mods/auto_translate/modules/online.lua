@@ -1625,6 +1625,25 @@ function M.provider_health()
     return disabled_providers, provider_failures
 end
 
+-- Drops the per-session verdict that an endpoint could not be reached. Shared by reconfigure
+-- (a new engine, service or proxy is a new network configuration to try) and by the "Refresh
+-- network connection" button; without it a provider dropped at startup stayed dropped until the
+-- game was restarted - even after the VPN had come back.
+-- Kept on M rather than as a file-local: the file already sits at LuaJIT's 200-local ceiling,
+-- and one more local stops it from compiling at all.
+function M.clear_provider_health()
+    local cleared = 0
+    for name in pairs(disabled_providers) do
+        disabled_providers[name] = nil
+        cleared = cleared + 1
+    end
+    for name in pairs(provider_failures) do
+        provider_failures[name] = nil
+        cleared = cleared + 1
+    end
+    return cleared
+end
+
 -- Tells modules/engines.lua which free providers are still alive, so that "auto" stops choosing that
 -- tier once every one of them has been dropped for the session and the offline model takes over.
 -- Declared here, not at the top of the file: `engines` arrives through M.init() and `disabled_providers`
@@ -1732,6 +1751,20 @@ local function usable_providers(list)
     end
     return out
 end
+
+-- Which "everything is unreachable" notice fits the configuration: a configured service (the
+-- official API or a custom endpoint - a custom endpoint can work without a key) or any player who
+-- has filled in an API key is a different case from a player with no key. The old single notice
+-- told a DeepL user with a key to "enter an API key or use the offline model", which described
+-- neither the cause nor the fix.
+function M.service_is_keyed(mod, engine)
+    if engine == "online_api" then
+        return true
+    end
+    local key = type(mod) == "table" and type(mod.get) == "function" and mod:get("online_api_key") or nil
+    return type(key) == "string" and key ~= ""
+end
+
 
 -- Throws away responses left in the core's result queue.
 --
@@ -2446,7 +2479,8 @@ function M.start(mod, report, lang)
             util.warn(mod, "every online provider for '%s' has been unreachable this session", tostring(lang))
         -- A translated reason for the player: the free tier being dead on this network is something
         -- to act on, and the warning above is English and log-only now.
-        util.popup(mod, "providers_unreachable_notice")
+        util.popup(mod, M.service_is_keyed(mod, engine) and "providers_unreachable_api_notice"
+            or "providers_unreachable_notice")
             return false
         end
     end
@@ -2668,9 +2702,20 @@ function M.reconfigure(mod)
     cooldown_until = 0
     tier_retries = 0
     M.reset_pacing()
+    M.clear_provider_health()
     if engines and engines.reset then
         engines.reset(mod)
     end
+end
+
+-- The "Refresh network connection" button: forget what this session concluded about the network
+-- (dropped providers, the engine's failure breaker, cooldown and learned pace) so the next run
+-- asks again with the proxy settings read from scratch. The native core re-reads the Windows
+-- proxy on every request, so no restart is needed after the VPN's switch is flipped.
+function M.refresh_network(mod)
+    local cleared = M.clear_provider_health()
+    M.reconfigure(mod)
+    return cleared
 end
 
 local function store_translation(mod, item, text, src)
@@ -2911,7 +2956,8 @@ local function dispatch(mod)
         for name, why in pairs(disabled_providers) do
             util.info(mod, "dropped %s: %s", tostring(name), tostring(why))
         end
-        util.popup(mod, "run_stopped_notice", q_count())
+        util.popup(mod, M.service_is_keyed(mod, M.state.engine) and "run_stopped_api_notice"
+            or "run_stopped_notice", q_count())
         q_unshift(item)
         finish(mod, "stopped: every provider was unreachable")
         return false
@@ -4436,8 +4482,13 @@ function M.update(mod, dt)
                 local text = win ~= 0 and cstr(core.at_win_error_text(win)) or nil
                 local reason = string.format("network error %d (%s)", result, text or "no detail")
                 -- This is the moment the proxy note is actually worth showing.
-                if (win == 12029 or win == 12007 or win == 12185) and M.proxy_hint ~= "" then
-                    reason = reason .. " - " .. M.proxy_hint
+                if win == 12029 or win == 12007 or win == 12185 then
+                    -- Re-read rather than reuse the copy taken at run start: the VPN's proxy
+                    -- switch may have been flipped while the run was already going.
+                    M.proxy_hint = cstr(core.at_proxy_hint()) or ""
+                    if M.proxy_hint ~= "" then
+                        reason = reason .. " - " .. M.proxy_hint
+                    end
                 end
                 fail_item(mod, req, reason, 0, true)
             end
