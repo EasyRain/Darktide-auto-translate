@@ -273,8 +273,8 @@ check("which is one write", #writes, 1)
 -- know about rather than for an English sentence (the wording lives in HEADER_BODY).
 check_true("the file now carries the current explanation",
     contains(files[file], "manual  = true") and contains(files[file], "src"))
-check_true("written in the file's language", contains(files[file], "翻译记忆"))
-check_true("and not in English", not contains(files[file], "Translation memory"))
+check_true("written in the file's language", contains(files[file], "自动翻译：一个模组、一种语言"))
+check_true("and not in English", not contains(files[file], "Auto Translate: one mod, one language"))
 check_true("with the mod and the language named on the first line",
     files[file]:find("-- Auto Translate · some_mod · 简体中文", 1, true) == 1)
 check_true("and not the old one", not contains(files[file], "an older version wrote"))
