@@ -668,7 +668,7 @@ return {
     },
     custom_auth_description = {
         en = "The header that carries the key. Ships as DeepL's own form, 'Authorization: DeepL-Auth-Key {key}'; other services want 'Authorization: Bearer {key}' or 'x-api-key: {key}'. Leave it empty for a service that takes no header at all (LibreTranslate) - the request template below carries no key either way, because DeepL wants it here.",
-        ["zh-cn"] = "把密钥放在请求头里的那一行。默认是 DeepL 的形式 'Authorization: DeepL-Auth-Key {key}'；其他服务可能要 'Authorization: Bearer {key}' 或 'x-api-key: {key}'。完全不需要请求头的服务（如 LibreTranslate）就清空它——下面的请求体模板本身不含密钥，因为 DeepL 要求密钥放这里。",
+        ["zh-cn"] = "把密钥放在请求头里的那一行。默认是 DeepL 的形式 ‘Authorization: DeepL-Auth-Key {key}’；其他服务可能要 ‘Authorization: Bearer {key}’ 或 ‘x-api-key: {key}’。完全不需要请求头的服务（如 LibreTranslate）就清空它——下面的请求体模板本身不含密钥，因为 DeepL 要求密钥放这里。",
         ["zh-tw"] = "用來攜帶金鑰的標頭。出廠預設為 DeepL 自己的格式 'Authorization: DeepL-Auth-Key {key}'；其他服務可能需要 'Authorization: Bearer {key}' 或 'x-api-key: {key}'。完全不需要標頭的服務（LibreTranslate）請留空——下方的請求範本不論哪種情況都不含金鑰，因為 DeepL 要求把金鑰放在這裡。",
         ["ja"] = "キーを運ぶヘッダーです。初期値は DeepL 独自の形式「Authorization: DeepL-Auth-Key {key}」です。他のサービスでは「Authorization: Bearer {key}」や「x-api-key: {key}」が必要です。ヘッダーをまったく使わないサービス（LibreTranslate）では空にしてください。下のリクエストテンプレートには、いずれの場合もキーは含まれません（DeepL はここにキーを求めるため）。",
         ["ko"] = "키를 담는 헤더입니다. 기본값은 DeepL 방식인 'Authorization: DeepL-Auth-Key {key}'이며, 다른 서비스는 'Authorization: Bearer {key}' 또는 'x-api-key: {key}'를 요구할 수 있습니다. 헤더가 전혀 필요 없는 서비스(LibreTranslate)라면 비워 두세요. 아래의 요청 템플릿에는 어느 쪽이든 키가 들어가지 않습니다. DeepL은 키를 여기에 넣기를 요구하기 때문입니다.",
@@ -738,7 +738,7 @@ return {
     },
     method_get_query_description = {
         en = "GET: the template becomes the query string, appended to the URL (e.g. 'q={text}&source={source}&target={target}'). Text and keys are percent-encoded.",
-        ["zh-cn"] = "GET：模板会作为查询串拼到网址后面（例如 'q={text}&source={source}&target={target}'）。文本与密钥会做百分号编码。",
+        ["zh-cn"] = "GET：模板会作为查询串拼到网址后面（例如 ‘q={text}&source={source}&target={target}’）。文本与密钥会做百分号编码。",
         ["zh-tw"] = "GET：範本會成為查詢字串，附加在 URL 之後（例如 'q={text}&source={source}&target={target}'）。文字與金鑰會經過百分比編碼。",
         ["ja"] = "GET：テンプレートがクエリ文字列となり、URL の末尾に付加されます（例：「q={text}&source={source}&target={target}」）。テキストとキーはパーセントエンコードされます。",
         ["ko"] = "GET: 템플릿이 쿼리 문자열이 되어 URL 뒤에 붙습니다(예: 'q={text}&source={source}&target={target}'). 텍스트와 키는 퍼센트 인코딩됩니다.",
@@ -822,7 +822,7 @@ return {
     },
     custom_langs_description = {
         en = "How your service spells the languages, one 'code=SERVICE_CODE' per entry, separated by ';;' or a literal \n. The mod's codes are the game's (en, zh-cn, zh-tw, pt-br). Ships with DeepL's spelling of all of them (zh-cn=ZH-HANS;; zh-tw=ZH-HANT;; pt-br=PT-BR ...). Careful: the same mapping is used for the source and the target, and DeepL refuses the regional variants as a *source* language - 'en=EN-US' makes every request fail with 'source_lang not supported', so the English entry has to be 'en=EN'. Google wants 'zh-tw=zh-TW', Baidu 'zh-tw=cht'.",
-        ["zh-cn"] = "你的服务怎么写语言，每项 ‘代码=服务代码'，用 ‘;;' 或字面量 \n 分隔。本 mod 用的是游戏的语言码（en、zh-cn、zh-tw、pt-br）。默认已填好 DeepL 的全部写法（zh-cn=ZH-HANS;; zh-tw=ZH-HANT;; pt-br=PT-BR……）。注意：同一份映射既当源语言也当目标语言，而 DeepL 不接受带地区后缀的写法作为**源**语言——写成 ‘en=EN-US' 会让每次请求都以 ‘source_lang not supported' 失败，所以英语必须是 ‘en=EN'。Google 要 ‘zh-tw=zh-TW'，百度要 ‘zh-tw=cht'。",
+        ["zh-cn"] = "你的服务怎么写语言，每项 ‘代码=服务代码’，用 ‘;;’ 或字面量 \n 分隔。本 mod 用的是游戏的语言码（en、zh-cn、zh-tw、pt-br）。默认已填好 DeepL 的全部写法（zh-cn=ZH-HANS;; zh-tw=ZH-HANT;; pt-br=PT-BR……）。注意：同一份映射既当源语言也当目标语言，而 DeepL 不接受带地区后缀的写法作为**源**语言——写成 ‘en=EN-US’ 会让每次请求都以 ‘source_lang not supported’ 失败，所以英语必须是 ‘en=EN’。Google 要 ‘zh-tw=zh-TW’，百度要 ‘zh-tw=cht’。",
         ["zh-tw"] = "你的服務如何拼寫語言，每項為 '代碼=服務代碼'，以 ';;' 或字面上的 \n 分隔。本模組使用的代碼就是遊戲的代碼（en、zh-cn、zh-tw、pt-br）。出廠時已附上 DeepL 對所有語言的拼法（zh-cn=ZH-HANS;; zh-tw=ZH-HANT;; pt-br=PT-BR ...）。請注意：同一份對應同時用於來源語言與目標語言，而 DeepL 不接受帶地區變體的寫法作為*來源*語言——'en=EN-US' 會讓每次請求都以 'source_lang not supported' 失敗，因此英文項目必須是 'en=EN'。Google 要 'zh-tw=zh-TW'，百度要 'zh-tw=cht'。",
         ["ja"] = "サービスが言語をどう表記するかを指定します。1 項目につき「code=SERVICE_CODE」を 1 つ、「;;」または文字列としての \n で区切ります。本モッドのコードはゲームのもの（en、zh-cn、zh-tw、pt-br）です。初期値には DeepL の表記がすべて入っています（zh-cn=ZH-HANS;; zh-tw=ZH-HANT;; pt-br=PT-BR ...）。注意：同じマッピングが原文と訳文の両方に使われ、DeepL は地域変種を*原文*言語として受け付けません。「en=EN-US」とするとすべてのリクエストが「source_lang not supported」で失敗するため、英語は「en=EN」でなければなりません。Google は「zh-tw=zh-TW」、Baidu は「zh-tw=cht」です。",
         ["ko"] = "서비스에서 언어를 어떻게 표기하는지 지정합니다. 항목당 '코드=SERVICE_CODE' 하나씩, ';;' 또는 실제 줄바꿈(\n)으로 구분합니다. 이 모드의 코드는 게임의 언어 코드(en, zh-cn, zh-tw, pt-br)입니다. 기본값에는 DeepL 표기가 모두 들어 있습니다(zh-cn=ZH-HANS;; zh-tw=ZH-HANT;; pt-br=PT-BR ...). 주의: 같은 매핑을 원본 언어와 대상 언어에 함께 사용하며, DeepL은 지역 변형 표기를 *원본* 언어로 거부합니다. 'en=EN-US'라고 쓰면 모든 요청이 'source_lang not supported'로 실패하므로 영어 항목은 반드시 'en=EN'이어야 합니다. Google은 'zh-tw=zh-TW', Baidu는 'zh-tw=cht'를 요구합니다.",
@@ -850,7 +850,7 @@ return {
     },
     custom_headers_description = {
         en = "Any further headers, separated by ';;' or by a literal \n - the box is single line. Example: 'anthropic-version: 2023-06-01;; x-custom: 1'",
-        ["zh-cn"] = "更多请求头，用 ';;' 或字面量 \n 分隔（输入框只有一行）。示例：‘anthropic-version: 2023-06-01;; x-custom: 1'",
+        ["zh-cn"] = "更多请求头，用 ‘;;’ 或字面量 \n 分隔（输入框只有一行）。示例：‘anthropic-version: 2023-06-01;; x-custom: 1’",
         ["zh-tw"] = "其他任何標頭，以 ';;' 或字面上的 \n 分隔——輸入框只有一行。範例：'anthropic-version: 2023-06-01;; x-custom: 1'",
         ["ja"] = "その他のヘッダーです。「;;」または文字列としての \n で区切ります（入力欄は 1 行です）。例：「anthropic-version: 2023-06-01;; x-custom: 1」",
         ["ko"] = "추가로 넣을 헤더입니다. ';;' 또는 실제 줄바꿈(\n)으로 구분합니다(입력 상자는 한 줄입니다). 예: 'anthropic-version: 2023-06-01;; x-custom: 1'",
@@ -906,7 +906,7 @@ return {
     },
     test_custom_api_description = {
         en = "Sends one sample string ('Reload Speed') through the configured service and shows the request, the HTTP status and the reply in the chat. This is the only way to tell a wrong URL from a wrong response path - the fields are many and the failures all look like 'translation failed' otherwise.",
-        ["zh-cn"] = "用当前配置的服务发送一条样例文本（‘Reload Speed'），把请求、HTTP 状态和回复显示到聊天框。这是区分「网址错」和「取值路径错」的唯一办法——字段多，否则所有失败看起来都只是「翻译失败」。",
+        ["zh-cn"] = "用当前配置的服务发送一条样例文本（‘Reload Speed’），把请求、HTTP 状态和回复显示到聊天框。这是区分「网址错」和「取值路径错」的唯一办法——字段多，否则所有失败看起来都只是「翻译失败」。",
         ["zh-tw"] = "透過目前設定的服務傳送一條範例字串（'Reload Speed'），並在聊天視窗中顯示請求、HTTP 狀態與回應。這是分辨「URL 錯誤」與「回應路徑錯誤」的唯一方法——欄位很多，否則所有失敗看起來都只是「翻譯失敗」。",
         ["ja"] = "設定したサービスにサンプル文字列（「Reload Speed」）を 1 つ送信し、リクエスト、HTTP ステータス、レスポンスをチャットに表示します。URL の誤りとレスポンスパスの誤りを区別できる唯一の手段です。項目が多く、そうしなければ失敗はすべて「翻訳に失敗」に見えてしまいます。",
         ["ko"] = "설정된 서비스로 샘플 문자열('재장전 속도') 하나를 보내고, 요청과 HTTP 상태, 응답을 채팅에 표시합니다. URL이 잘못된 것인지 응답 경로가 잘못된 것인지 구분할 수 있는 유일한 방법입니다. 항목이 많아 그렇지 않으면 모든 실패가 '번역 실패'로만 보입니다.",
