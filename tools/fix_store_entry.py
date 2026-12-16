@@ -70,6 +70,43 @@ FIXES = [
     ("zh-cn", "ability_timer", "mod_name", "技能计时器", "ability is 技能 in the game's own UI", True),
     ("zh-cn", "ability_timer", "mod_description", "在 HUD 上显示战斗技能剩余持续时间的倒计时。",
      "the machine's version had the words in the wrong order", True),
+
+    # ---- ChestPreview (new mod, 2026-12-16): full polish pass ----
+    # The first translation had "Chest Preview" as 胸部预览, "Items" as 项目, and "Small and large
+    # ammo pickups." as the nonsense 大小弹药号拾音器; the stimms tooltip even carried a trailing
+    # "Simplified Chinese (Mainland)". All 23 entries were read through, corrected against the
+    # game's own terms (Ammo Crate 弹药箱, Medical Crate 医疗箱, Stimm 兴奋剂) and marked hand written.
+    ("zh-cn", "ChestPreview", "items", "物品", "Items is the item list, not a project", True),
+    ("zh-cn", "ChestPreview", "marker_scale", "图标大小（%%）", "kept; checked the %% escape", True),
+    ("zh-cn", "ChestPreview", "marker_scale_tooltip", "图标及其下方标记的大小。",
+     "reads more naturally than '图标的大小及其下方的标记'", True),
+    ("zh-cn", "ChestPreview", "max_distance", "图标显示距离（米）", "what the setting actually limits", True),
+    ("zh-cn", "ChestPreview", "max_distance_tooltip", "宝箱在多远距离外仍会显示图标。数值越大，显示的距离越远。",
+     "tighter wording for the distance explanation", True),
+    ("zh-cn", "ChestPreview", "mod_description",
+     "预览关闭的宝箱会开出什么：在宝箱上方显示一排物品图标，每个图标带有表示确定程度的标记。",
+     "describes the preview instead of the awkward '展示了…会显示什么'", True),
+    ("zh-cn", "ChestPreview", "mod_name", "宝箱预览", "Chest Preview is a chest preview, not a chest", True),
+    ("zh-cn", "ChestPreview", "show_ammo", "弹药", "already correct; reviewed", True),
+    ("zh-cn", "ChestPreview", "show_ammo_crates", "弹药箱", "the game's Ammo Crate is 弹药箱", True),
+    ("zh-cn", "ChestPreview", "show_ammo_crates_tooltip", "弹药箱。", "same term as the label", True),
+    ("zh-cn", "ChestPreview", "show_ammo_tooltip", "小型与大型弹药补给。",
+     "was '大小弹药号拾音器'", True),
+    ("zh-cn", "ChestPreview", "show_corruption", "腐化注射器", "already correct; reviewed", True),
+    ("zh-cn", "ChestPreview", "show_corruption_tooltip", "可清除腐化的医疗兴奋剂。",
+     "medical stimms, not '医疗刺激装置'", True),
+    ("zh-cn", "ChestPreview", "show_diamantine", "金刚砂", "the game's term; reviewed", True),
+    ("zh-cn", "ChestPreview", "show_diamantine_tooltip", "小型与大型金刚砂。",
+     "was '大小金刚砂'", True),
+    ("zh-cn", "ChestPreview", "show_grenades", "手雷", "the game's term; reviewed", True),
+    ("zh-cn", "ChestPreview", "show_grenades_tooltip", "手雷补给。", "was '手雷补充装'", True),
+    ("zh-cn", "ChestPreview", "show_medical", "医疗箱", "the game's Medical Crate term; reviewed", True),
+    ("zh-cn", "ChestPreview", "show_medical_tooltip", "医疗箱。", "already correct; reviewed", True),
+    ("zh-cn", "ChestPreview", "show_plasteel", "塑钢", "the game's term; reviewed", True),
+    ("zh-cn", "ChestPreview", "show_plasteel_tooltip", "小型与大型塑钢。", "was '大小塑钢'", True),
+    ("zh-cn", "ChestPreview", "show_stimms", "兴奋剂", "the game's Stimm term, not the transliteration 斯蒂姆斯", True),
+    ("zh-cn", "ChestPreview", "show_stimms_tooltip", "专注、力量与速度兴奋剂。",
+     "stimm types; drops the trailing 'Simplified Chinese (Mainland)' artifact", True),
 ]
 
 # Whole files read through and found good: mark them manual = true so the mod strips their markers.
