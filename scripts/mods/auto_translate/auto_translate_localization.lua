@@ -15,7 +15,7 @@ return {
     },
     mod_description = {
         en = "Translates installed mods' texts in memory. Nothing is written to the original mods.",
-        ["zh-cn"] = "在内存中翻译已装模组的文本，不会修改原模组文件。",
+        ["zh-cn"] = "在内存中翻译已安装模组的文本，不会修改原模组文件。",
         ["zh-tw"] = "在記憶體中翻譯已安裝模組的文字，不會寫入原始模組。",
         ["ja"] = "インストール済みモッドのテキストをメモリ上で翻訳します。元のモッドには一切書き込みません。",
         ["ko"] = "설치된 모드의 텍스트를 메모리에서 번역합니다. 원본 모드에는 아무것도 기록되지 않습니다.",
@@ -398,7 +398,7 @@ return {
     -- Placeholder order is always %d first, then %s.
     translation_done = {
         en = "Auto Translate: translated %d text(s) into '%s'. If a mod name or a settings label was among them, close and reopen this screen to see it.",
-        ["zh-cn"] = "Auto Translate：已翻译 %d 条文本（%s）。若其中有模组名称或设置项文字，关闭再打开本界面即可看到。",
+        ["zh-cn"] = "Auto Translate：已翻译 %d 条文本（%s）。若其中有模组名称或设置项文字，关闭再打开菜单界面即可看到。",
         ["zh-tw"] = "Auto Translate：已將 %d 條文字翻譯成「%s」。若其中有模組名稱或設定項文字，請關閉再重新開啟本畫面即可看到。",
         ["ja"] = "Auto Translate：%d 件のテキストを「%s」に翻訳しました。その中にモッド名や設定項目のラベルが含まれる場合は、この画面を閉じて開き直すと表示されます。",
         ["ko"] = "Auto Translate: 텍스트 %d개를 '%s' 언어로 번역했습니다. 그중에 모드 이름이나 설정 항목 텍스트가 있었다면 이 화면을 닫았다 다시 열면 표시됩니다.",
@@ -468,7 +468,7 @@ return {
     },
     api_provider_description = {
         en = "Which translation service the 'Online API' engine talks to. DeepL has a free tier (500,000 characters per month) and is reachable directly on most networks - if yours cannot reach it, set the proxy below. Custom is any translation service you describe yourself (a self-hosted engine, another provider, a service behind your own gateway): URL, key, request template and where the reply keeps the translation are all settings - and they ship pre-filled with DeepL's parameters, so switching to Custom against DeepL needs nothing but the key. DeepL and Azure Translator are the two with a usable free tier: Azure gives 2,000,000 characters a month, DeepL 500,000. Google Cloud Translation gives 500,000 a month but needs a Cloud project with a card on file. A custom endpoint needs nothing but what you paste into it. Baidu's free tier runs from 50,000 to 2,000,000 characters a month depending on the verification level, and the lower tiers reach fewer languages.",
-        ["zh-cn"] = "「在线（正式 API）」引擎要连哪家翻译服务。DeepL 有免费额度（每月 50 万字符），在多数网络下可直连——如果你的网络连不上，在下面设置代理。自定义＝你自己描述的任意翻译服务（自建引擎、其他供应商、走自己网关的服务）：网址、密钥、请求模板、响应里译文的位置都由你填写——而且默认已预填 DeepL 的参数，所以用「自定义」接 DeepL 只需填密钥。 DeepL 与 Azure Translator 的免费额度最实用：Azure 每月 200 万字符，DeepL 每月 50 万。Google Cloud Translation 每月 50 万字符，但需要 Cloud 项目并绑卡。自定义端点只需要你填进去的东西。百度的免费额度按认证等级从每月 5 万到 200 万字符不等，且较低等级支持的语种更少。",
+        ["zh-cn"] = "「在线（正式 API）」引擎要连哪家翻译服务。默认为 DeepL 服务，它有免费额度（每月 50 万字符），在多数网络下可直连——如果你的网络连不上，在下面设置代理。自定义：你自己描述的任意翻译服务（自建引擎、其他供应商、走自己网关的服务），网址、密钥、请求模板、响应里译文的位置都由你填写——而且默认已预填 DeepL 的参数，所以用「自定义」接 DeepL 只需填密钥。 DeepL 与 Azure Translator 的免费额度最实用：Azure 每月 200 万字符，DeepL 每月 50 万。Google Cloud Translation 每月 50 万字符，但需要 Cloud 项目并绑卡。自定义端点只需要你填进去的东西。百度的免费额度按认证等级从每月 5 万到 200 万字符不等，且较低等级支持的语种更少。",
         ["zh-tw"] = "「線上 API」引擎要連線哪一家翻譯服務。DeepL 有免費方案（每月 500,000 字元），在多數網路上可直接連線——若你的網路連不上，請在下方設定代理。Custom 是你自行描述的任意翻譯服務（自架引擎、其他服務商、位於你自己閘道後方的服務）：URL、金鑰、請求範本，以及回應中譯文所在的位置，全都是設定項——而且出廠時已預先填入 DeepL 的參數，因此改用 Custom 連接 DeepL 只需要填金鑰。 DeepL 與 Azure Translator 的免費額度最實用：Azure 每月 200 萬字元，DeepL 每月 50 萬。Google Cloud Translation 每月 50 萬字元，但需要 Cloud 專案並綁卡。自訂端點只需要你填進去的東西。 百度的免費額度依認證等級從每月 5 萬到 200 萬字元不等，且較低等級支援的語種更少。",
         ja = "「オンライン（正式 API）」エンジンが接続する翻訳サービスを選びます。DeepL には無料枠（月 50 万文字）があり、ほとんどのネットワークから直接接続できます。接続できない場合は下のプロキシを設定してください。Custom は自分で記述する任意の翻訳サービス（自前のエンジン、他のプロバイダー、自分のゲートウェイ経由のサービス）です。URL、キー、リクエストテンプレート、応答内で訳文がある場所はすべて設定項目で、DeepL のパラメータがあらかじめ入力されています。そのため Custom で DeepL を使う場合、必要なのはキーだけです。 無料枠が実用的なのは DeepL と Azure Translator です（Azure は月 200 万文字、DeepL は月 50 万文字）。Google Cloud Translation は月 50 万文字ですが、Cloud プロジェクトとカード登録が必要です。カスタムエンドポイントは入力した内容だけで動きます。 Baidu の無料枠は認証レベルにより月 5 万〜200 万文字で、下位のレベルほど対応言語が少なくなります。",
         ko = "'온라인 API' 엔진이 어느 번역 서비스에 연결할지 정합니다. DeepL은 무료 요금제(월 50만 자)가 있고 대부분의 네트워크에서 바로 연결됩니다. 연결할 수 없다면 아래에서 프록시를 설정하세요. Custom은 직접 정의하는 모든 번역 서비스입니다(자체 호스팅 엔진, 다른 공급자, 자체 게이트웨이 뒤의 서비스). URL, 키, 요청 템플릿, 응답에서 번역문이 있는 위치가 모두 설정 항목이며, DeepL의 매개변수가 미리 채워져 있으므로 DeepL에 Custom을 쓰려면 키만 넣으면 됩니다. 무료 한도가 실용적인 것은 DeepL과 Azure Translator입니다(Azure는 월 200만 자, DeepL은 월 50만 자). Google Cloud Translation은 월 50만 자지만 Cloud 프로젝트와 카드 등록이 필요합니다. 사용자 지정 엔드포인트는 입력한 것만 있으면 됩니다. 바이두의 무료 한도는 인증 등급에 따라 월 5만~200만 자이며, 낮은 등급은 지원 언어도 적습니다.",
@@ -612,7 +612,7 @@ return {
     },
     custom_url_description = {
         en = "The full URL of the translation service. Ships as DeepL's endpoint, https://api-free.deepl.com/v2/translate; Google v2 is https://translation.googleapis.com/language/translate/v2, LibreTranslate is http://localhost:5000/translate, or point it at your own server. Used only by the 'Custom' service. Every field in this section ships pre-filled with DeepL's parameters, so it is a working DeepL configuration as it stands - paste the key and it runs - and the reference to edit in place for anything else.",
-        ["zh-cn"] = "翻译服务的完整网址。默认已填 DeepL 的接口 https://api-free.deepl.com/v2/translate；Google v2 是 https://translation.googleapis.com/language/translate/v2，LibreTranslate 是 http://localhost:5000/translate，也可以指向你自己的服务。仅在「自定义」服务下使用。本分区所有字段都预填了 DeepL 的参数，因此它本身就是一份可用的 DeepL 配置——填上密钥即可用——同时也可作为改用其他服务时的参照，直接在框里改。",
+        ["zh-cn"] = "翻译服务的完整网址。默认已填 DeepL 的接口 https://api-free.deepl.com/v2/translate；Google v2 是 https://translation.googleapis.com/language/translate/v2；LibreTranslate 是 http://localhost:5000/translate，也可以指向你自己的服务。仅在「自定义」服务下使用。本分区所有字段都预填了 DeepL 的参数，因此它本身就是一份可用的 DeepL 配置——填上密钥即可用——同时也可作为改用其他服务时的参照，直接在框里改。",
         ["zh-tw"] = "翻譯服務的完整 URL。出廠預設為 DeepL 的端點 https://api-free.deepl.com/v2/translate；Google v2 是 https://translation.googleapis.com/language/translate/v2，LibreTranslate 是 http://localhost:5000/translate，也可以指向你自己的伺服器。僅供「Custom」服務使用。本區段每個欄位出廠時都已預先填入 DeepL 的參數，因此它本身就是一份可用的 DeepL 設定——貼上金鑰即可運作——同時也是改用其他服務時可直接就地修改的參考。",
         ["ja"] = "翻訳サービスの完全な URL です。初期値は DeepL のエンドポイント https://api-free.deepl.com/v2/translate で、Google v2 は https://translation.googleapis.com/language/translate/v2、LibreTranslate は http://localhost:5000/translate です。自分のサーバーを指定してもかまいません。「Custom」サービスでのみ使用します。このセクションの各項目には DeepL のパラメータが初期入力されているため、そのまま動作する DeepL の設定です。キーを貼り付ければ動きます。他のサービスに変える場合にその場で書き換えるための参照にもなります。",
         ["ko"] = "번역 서비스의 전체 URL입니다. 기본값은 DeepL의 엔드포인트 https://api-free.deepl.com/v2/translate 이며, Google v2는 https://translation.googleapis.com/language/translate/v2, LibreTranslate는 http://localhost:5000/translate 이고, 자체 서버를 지정할 수도 있습니다. 'Custom' 서비스에서만 사용됩니다. 이 섹션의 모든 필드에는 DeepL의 매개변수가 미리 채워져 있어 그대로도 동작하는 DeepL 설정입니다. 키를 붙여 넣으면 바로 작동하며, 다른 서비스를 쓸 때는 이 값을 참고해 그 자리에서 수정하면 됩니다.",
@@ -822,7 +822,7 @@ return {
     },
     custom_langs_description = {
         en = "How your service spells the languages, one 'code=SERVICE_CODE' per entry, separated by ';;' or a literal \n. The mod's codes are the game's (en, zh-cn, zh-tw, pt-br). Ships with DeepL's spelling of all of them (zh-cn=ZH-HANS;; zh-tw=ZH-HANT;; pt-br=PT-BR ...). Careful: the same mapping is used for the source and the target, and DeepL refuses the regional variants as a *source* language - 'en=EN-US' makes every request fail with 'source_lang not supported', so the English entry has to be 'en=EN'. Google wants 'zh-tw=zh-TW', Baidu 'zh-tw=cht'.",
-        ["zh-cn"] = "你的服务怎么写语言，每项 '代码=服务代码'，用 ';;' 或字面量 \n 分隔。本 mod 用的是游戏的语言码（en、zh-cn、zh-tw、pt-br）。默认已填好 DeepL 的全部写法（zh-cn=ZH-HANS;; zh-tw=ZH-HANT;; pt-br=PT-BR……）。注意：同一份映射既当源语言也当目标语言，而 DeepL 不接受带地区后缀的写法作为**源**语言——写成 'en=EN-US' 会让每次请求都以 'source_lang not supported' 失败，所以英语必须是 'en=EN'。Google 要 'zh-tw=zh-TW'，百度要 'zh-tw=cht'。",
+        ["zh-cn"] = "你的服务怎么写语言，每项 ‘代码=服务代码'，用 ‘;;' 或字面量 \n 分隔。本 mod 用的是游戏的语言码（en、zh-cn、zh-tw、pt-br）。默认已填好 DeepL 的全部写法（zh-cn=ZH-HANS;; zh-tw=ZH-HANT;; pt-br=PT-BR……）。注意：同一份映射既当源语言也当目标语言，而 DeepL 不接受带地区后缀的写法作为**源**语言——写成 ‘en=EN-US' 会让每次请求都以 ‘source_lang not supported' 失败，所以英语必须是 ‘en=EN'。Google 要 ‘zh-tw=zh-TW'，百度要 ‘zh-tw=cht'。",
         ["zh-tw"] = "你的服務如何拼寫語言，每項為 '代碼=服務代碼'，以 ';;' 或字面上的 \n 分隔。本模組使用的代碼就是遊戲的代碼（en、zh-cn、zh-tw、pt-br）。出廠時已附上 DeepL 對所有語言的拼法（zh-cn=ZH-HANS;; zh-tw=ZH-HANT;; pt-br=PT-BR ...）。請注意：同一份對應同時用於來源語言與目標語言，而 DeepL 不接受帶地區變體的寫法作為*來源*語言——'en=EN-US' 會讓每次請求都以 'source_lang not supported' 失敗，因此英文項目必須是 'en=EN'。Google 要 'zh-tw=zh-TW'，百度要 'zh-tw=cht'。",
         ["ja"] = "サービスが言語をどう表記するかを指定します。1 項目につき「code=SERVICE_CODE」を 1 つ、「;;」または文字列としての \n で区切ります。本モッドのコードはゲームのもの（en、zh-cn、zh-tw、pt-br）です。初期値には DeepL の表記がすべて入っています（zh-cn=ZH-HANS;; zh-tw=ZH-HANT;; pt-br=PT-BR ...）。注意：同じマッピングが原文と訳文の両方に使われ、DeepL は地域変種を*原文*言語として受け付けません。「en=EN-US」とするとすべてのリクエストが「source_lang not supported」で失敗するため、英語は「en=EN」でなければなりません。Google は「zh-tw=zh-TW」、Baidu は「zh-tw=cht」です。",
         ["ko"] = "서비스에서 언어를 어떻게 표기하는지 지정합니다. 항목당 '코드=SERVICE_CODE' 하나씩, ';;' 또는 실제 줄바꿈(\n)으로 구분합니다. 이 모드의 코드는 게임의 언어 코드(en, zh-cn, zh-tw, pt-br)입니다. 기본값에는 DeepL 표기가 모두 들어 있습니다(zh-cn=ZH-HANS;; zh-tw=ZH-HANT;; pt-br=PT-BR ...). 주의: 같은 매핑을 원본 언어와 대상 언어에 함께 사용하며, DeepL은 지역 변형 표기를 *원본* 언어로 거부합니다. 'en=EN-US'라고 쓰면 모든 요청이 'source_lang not supported'로 실패하므로 영어 항목은 반드시 'en=EN'이어야 합니다. Google은 'zh-tw=zh-TW', Baidu는 'zh-tw=cht'를 요구합니다.",
@@ -850,7 +850,7 @@ return {
     },
     custom_headers_description = {
         en = "Any further headers, separated by ';;' or by a literal \n - the box is single line. Example: 'anthropic-version: 2023-06-01;; x-custom: 1'",
-        ["zh-cn"] = "更多请求头，用 ';;' 或字面量 \n 分隔（输入框只有一行）。示例：'anthropic-version: 2023-06-01;; x-custom: 1'",
+        ["zh-cn"] = "更多请求头，用 ';;' 或字面量 \n 分隔（输入框只有一行）。示例：‘anthropic-version: 2023-06-01;; x-custom: 1'",
         ["zh-tw"] = "其他任何標頭，以 ';;' 或字面上的 \n 分隔——輸入框只有一行。範例：'anthropic-version: 2023-06-01;; x-custom: 1'",
         ["ja"] = "その他のヘッダーです。「;;」または文字列としての \n で区切ります（入力欄は 1 行です）。例：「anthropic-version: 2023-06-01;; x-custom: 1」",
         ["ko"] = "추가로 넣을 헤더입니다. ';;' 또는 실제 줄바꿈(\n)으로 구분합니다(입력 상자는 한 줄입니다). 예: 'anthropic-version: 2023-06-01;; x-custom: 1'",
@@ -906,7 +906,7 @@ return {
     },
     test_custom_api_description = {
         en = "Sends one sample string ('Reload Speed') through the configured service and shows the request, the HTTP status and the reply in the chat. This is the only way to tell a wrong URL from a wrong response path - the fields are many and the failures all look like 'translation failed' otherwise.",
-        ["zh-cn"] = "用当前配置的服务发送一条样例文本（'Reload Speed'），把请求、HTTP 状态和回复显示到聊天框。这是区分「网址错」和「取值路径错」的唯一办法——字段多，否则所有失败看起来都只是「翻译失败」。",
+        ["zh-cn"] = "用当前配置的服务发送一条样例文本（‘Reload Speed'），把请求、HTTP 状态和回复显示到聊天框。这是区分「网址错」和「取值路径错」的唯一办法——字段多，否则所有失败看起来都只是「翻译失败」。",
         ["zh-tw"] = "透過目前設定的服務傳送一條範例字串（'Reload Speed'），並在聊天視窗中顯示請求、HTTP 狀態與回應。這是分辨「URL 錯誤」與「回應路徑錯誤」的唯一方法——欄位很多，否則所有失敗看起來都只是「翻譯失敗」。",
         ["ja"] = "設定したサービスにサンプル文字列（「Reload Speed」）を 1 つ送信し、リクエスト、HTTP ステータス、レスポンスをチャットに表示します。URL の誤りとレスポンスパスの誤りを区別できる唯一の手段です。項目が多く、そうしなければ失敗はすべて「翻訳に失敗」に見えてしまいます。",
         ["ko"] = "설정된 서비스로 샘플 문자열('재장전 속도') 하나를 보내고, 요청과 HTTP 상태, 응답을 채팅에 표시합니다. URL이 잘못된 것인지 응답 경로가 잘못된 것인지 구분할 수 있는 유일한 방법입니다. 항목이 많아 그렇지 않으면 모든 실패가 '번역 실패'로만 보입니다.",
@@ -1402,7 +1402,7 @@ return {
     -- long to read.
     engine_description = {
         en = "Which engine translates new text.\nAutomatic: the API when a key is set, otherwise the free public endpoints, otherwise the offline model.\nOnline API: best quality. Needs a key, or a custom endpoint.\nOnline (free endpoints): no key, nothing to download - but rate limited, often blocked by the network, and clearly weaker than the official API.\nLocal model 1.3B: the offline fallback, ~1.4 GB. The weakest option: in a measured run most answers were unusable or had to be refused.",
-        ["zh-cn"] = "选择用于翻译新文本的引擎。\n自动：填了密钥就用正式 API，否则用免费公共接口，再否则用离线模型。\n在线（正式 API）：质量最好。需要密钥，或配置自定义接口。\n在线（免费公共接口）：不用密钥、不用下载，但有速率限制、容易被网络屏蔽，明显弱于正式 API。\n本地模型 1.3B：离线保底，约 1.4 GB。所有选项里最差：实测一轮里大部分译文不可用或直接被拒。",
+        ["zh-cn"] = "选择用于翻译新文本的引擎。\n自动：填了密钥就用正式 API，否则用免费公共接口，最后则用离线模型。\n在线（正式 API）：质量最好。需要密钥，或配置自定义接口。\n在线（免费公共接口）：不用密钥、不用下载，但有速率限制、容易被网络屏蔽，明显弱于正式 API。\n本地模型 1.3B：离线保底，约 1.4 GB。所有选项里最差：实测一轮里大部分译文不可用或直接被拒。",
         ["zh-tw"] = "選擇用於翻譯新文字的引擎。\n自動：有設定金鑰時使用 API，否則使用免費公共端點，再否則使用離線模型。\n線上 API：品質最佳。需要金鑰，或設定 Custom 端點。\n線上（免費公共端點）：不需金鑰、不必下載，但有速率限制、容易被網路阻擋，明顯弱於正式 API。\n本機模型 1.3B：離線備援，約 1.4 GB。所有選項中最差：實測一輪中大部分譯文不可用或直接被拒。",
         ["ja"] = "新しいテキストを翻訳するエンジンを選びます。\n自動：キーがあれば API、なければ無料の公開エンドポイント、それもなければオフラインモデル。\nオンライン（正式 API）：品質が最も高い。キー、またはカスタムエンドポイントが必要です。\nオンライン（無料エンドポイント）：キーもダウンロードも不要ですが、レート制限があり、ネットワークで遮断されやすく、正式 API より明らかに劣ります。\nローカルモデル 1.3B：オフラインの代替手段。約 1.4 GB。選択肢の中で最も劣ります。実測では多くの訳文が使えないか拒否されました。",
         ["ko"] = "새 텍스트를 번역할 엔진을 정합니다.\n자동: 키가 있으면 API, 없으면 무료 공개 엔드포인트, 그것도 없으면 오프라인 모델.\n온라인(공식 API): 품질이 가장 좋습니다. 키 또는 Custom 엔드포인트가 필요합니다.\n온라인(무료 엔드포인트): 키도 다운로드도 필요 없지만 속도 제한이 있고 네트워크에서 차단되기 쉬우며, 공식 API보다 확실히 떨어집니다.\n로컬 모델 1.3B: 오프라인 대체 수단, 약 1.4 GB. 선택지 중 가장 나쁩니다. 실측에서 대부분의 번역이 사용할 수 없거나 거부되었습니다.",
@@ -1489,7 +1489,7 @@ return {
     },
     model_threads_description = {
         en = "How many CPU cores one offline translation may use. Measured on a 32-thread machine, one 102-character string: 8 cores 340 ms, 16 cores ~400 ms, 4 cores ~410 ms, all cores ~1000 ms - using every core is the slowest choice and takes the machine away from the game. The default is half the cores, capped at 8. Changing this needs a restart (the thread count is fixed when the model is loaded).",
-        ["zh-cn"] = "一次离线翻译最多能用几个 CPU 核心。在 32 线程机器上实测一条 102 字符句子：8 核 340 ms、16 核约 400 ms、4 核约 410 ms、全部核心约 1000 ms——吃满所有核心是最慢的，而且会把整台机器从游戏手里拿走。默认取核心数的一半、上限 8。修改后需要重启游戏（线程数在模型加载时就固定了）。",
+        ["zh-cn"] = "一次离线翻译最多能用几个 CPU 核心。在 32 线程机器上实测一条 102 字符句子：8 核 340 ms、16 核约 400 ms、4 核约 410 ms、全部核心约 1000 ms——吃满所有核心是最慢的，而且会把整台机器占用从游戏手里拿走。默认取核心数的一半、上限 8。修改后需要重启游戏（线程数在模型加载时就固定了）。",
         ["zh-tw"] = "一次離線翻譯最多可以使用多少個 CPU 核心。在 32 執行緒的機器上實測一條 102 字元的字串：8 核心 340 ms、16 核心約 400 ms、4 核心約 410 ms、全部核心約 1000 ms——用上所有核心是最慢的選擇，還會把整台機器從遊戲手上搶走。預設值是核心數的一半，上限為 8。變更此設定需要重新啟動遊戲（執行緒數在模型載入時就固定了）。",
         ["ja"] = "オフライン翻訳 1 回に使用できる CPU コア数です。32 スレッドのマシンで 102 文字の文字列 1 件を計測した結果：8 コア 340 ms、16 コア 約 400 ms、4 コア 約 410 ms、全コア 約 1000 ms。すべてのコアを使うのが最も遅く、しかもマシンをゲームから奪ってしまいます。デフォルトはコア数の半分（上限 8）です。変更には再起動が必要です（スレッド数はモデルの読み込み時に固定されます）。",
         ["ko"] = "오프라인 번역 한 건이 사용할 수 있는 CPU 코어 수입니다. 32스레드 환경에서 102자 문자열 하나를 측정한 결과: 8코어 340 ms, 16코어 약 400 ms, 4코어 약 410 ms, 전체 코어 약 1000 ms였습니다. 모든 코어를 쓰는 것이 가장 느리고 게임에서 컴퓨터 자원을 빼앗습니다. 기본값은 코어 수의 절반이며 최대 8입니다. 이 값을 바꾸려면 재시작이 필요합니다(스레드 수는 모델을 로드할 때 고정됩니다).",
@@ -1615,7 +1615,7 @@ return {
     },
     proxy_description = {
         en = "Leave empty to use the Windows proxy setting automatically. Fill in host:port (e.g. 127.0.0.1:7890) if your VPN runs in TUN mode or its system proxy is off - WinHTTP does not read the Windows proxy setting by itself.",
-        ["zh-cn"] = "留空＝自动使用 Windows 的代理设置。若你的加速器是 TUN 模式、或系统代理开关是关的，请填 host:port（如 127.0.0.1:7890）——WinHTTP 自己不会读 Windows 的代理设置。",
+        ["zh-cn"] = "留空：自动使用 Windows 的代理设置。若你的加速器是 TUN 模式、或系统代理开关是关的，请填 host:port（如 127.0.0.1:7890）——WinHTTP 自己不会读 Windows 的代理设置。",
         ["zh-tw"] = "留空即自動使用 Windows 的代理設定。如果你的 VPN 以 TUN 模式運作，或它的系統代理是關閉的，請填入 host:port（例如 127.0.0.1:7890）——WinHTTP 本身不會讀取 Windows 的代理設定。",
         ["ja"] = "空にすると Windows のプロキシ設定が自動的に使われます。VPN が TUN モードで動作している場合や、そのシステムプロキシがオフの場合は host:port（例：127.0.0.1:7890）を入力してください。WinHTTP は Windows のプロキシ設定を自動では読み込みません。",
         ["ko"] = "비워 두면 Windows 프록시 설정을 자동으로 사용합니다. VPN이 TUN 모드이거나 시스템 프록시가 꺼져 있으면 host:port를 입력하세요(예: 127.0.0.1:7890). WinHTTP는 Windows 프록시 설정을 스스로 읽지 않습니다.",
@@ -1840,7 +1840,7 @@ return {
     },
     model_mirror_description = {
         en = "Download from hf-mirror.com instead of huggingface.co. The mirror is meant for networks that cannot reach huggingface.co (or reach it very slowly). It is fetched DIRECTLY: it serves the regions it is intended for, so routing it through a proxy whose exit is somewhere else is the one reliable way to break it - while huggingface.co is fetched through the proxy set above. If the chosen host cannot be reached the other one is tried once, so a wrong choice costs seconds rather than the download.",
-        ["zh-cn"] = "从 hf-mirror.com 而不是 huggingface.co 下载。镜像站面向连不上（或很慢）huggingface.co 的网络。**镜像站走直连**：它只服务它面向的地区，用落地在其他地区的代理反而一定会失败；而 huggingface.co 走上面设置的代理。所选主机连不上时会自动改用另一个重试一次，所以选错只浪费几秒，不会毁掉整次下载。",
+        ["zh-cn"] = "从 hf-mirror.com 而不是 huggingface.co 下载。镜像站面向连不上（或很慢）huggingface.co 的网络。**镜像站走直连**：它只服务它面向的地区，用落地在其他地区的代理反而一定会失败；而 huggingface.co 走上面设置的代理。所选主机连不上时会自动改用另一个重试一次，所以选错只浪费几秒，不会导致下载卡死。",
         ["zh-tw"] = "改從 hf-mirror.com 而不是 huggingface.co 下載。鏡像站是為連不上（或連線極慢）huggingface.co 的網路而設。它採直接連線：它只服務它鎖定的地區，因此讓它經過一個出口在其他地區的代理，正是唯一能穩定弄壞它的做法——而 huggingface.co 則會透過上方設定的代理取得。若所選主機無法連線，會再嘗試另一個一次，所以選錯只會浪費幾秒，而不會毀掉整次下載。",
         ["ja"] = "huggingface.co の代わりに hf-mirror.com からダウンロードします。このミラーは huggingface.co に到達できない（または非常に遅い）ネットワーク向けです。ミラーへは直接接続します。ミラーは想定された地域にのみサービスを提供するため、出口が別の地域にあるプロキシ経由にすると確実に失敗します。一方、huggingface.co へは上で設定したプロキシ経由で接続します。選択したホストに接続できない場合はもう一方を一度だけ試すため、選択を誤っても失うのは数秒で、ダウンロード全体が台無しになることはありません。",
         ["ko"] = "huggingface.co 대신 hf-mirror.com에서 다운로드합니다. 이 미러는 huggingface.co에 연결할 수 없거나 매우 느린 네트워크를 위한 것입니다. 미러는 직접 연결로 가져옵니다. 미러는 자신이 대상으로 하는 지역에만 서비스하므로, 출구가 다른 지역에 있는 프록시를 거치면 확실히 실패합니다. 반면 huggingface.co는 위에서 설정한 프록시를 거쳐 가져옵니다. 선택한 호스트에 연결할 수 없으면 다른 호스트로 한 번 더 시도하므로, 잘못 선택해도 다운로드를 망치지 않고 몇 초만 손해입니다.",
@@ -2023,7 +2023,7 @@ return {
     },
     translate_colours_description = {
         en = "Off by default. Several mods list the game's whole colour palette, and swatch names such as 'Citadel Rakarth Flesh' are Citadel paint names that players look up in English - translating them literally makes them harder to match. They are also most of the work: 1300 of 1356 keys on a live install. The same goes for font lists: mods wrap each font name as {#font(id)}Proxima Nova Bold{#reset()}, which is a font name rather than prose. On, both are translated. Any string that contains colour or font markup is left in English too, because that markup is what a service mangles.",
-        ["zh-cn"] = "默认关闭。多个模组会列出游戏的全部调色板，而「Citadel Rakarth Flesh」这类色卡名是 Citadel 画料名，玩家本来就按英文对照，直译反而不便查找。它们也占了工作量的绝大部分：实测 1356 条里有 1300 条是颜色名。字体列表同理——模组会把字体名包成 {#font(id)}Proxima Nova Bold{#reset()}，那是字体名而不是正文。打开后两者都会被翻译。 任何含颜色或字体标记的文本也会保留英文，因为这类标记正是服务方容易弄坏的部分。",
+        ["zh-cn"] = "默认关闭。多个模组会列出游戏的全部调色板，而「Citadel Rakarth Flesh」这类色卡名是 Citadel 画料名，玩家里通常直接按英文对照，直译反而不便查找。它们也占了工作量的绝大部分：实测 1356 条里有 1300 条是颜色名。字体列表同理——模组会把字体名包成 {#font(id)}Proxima Nova Bold{#reset()}，那是字体名而不是正文。打开后两者都会被翻译。 关闭时任何含颜色或字体标记的文本也会保留英文，因为这类标记正是服务方容易弄坏的部分。",
         ["zh-tw"] = "預設為關閉。有數個模組會列出遊戲的整套調色盤，而像 'Citadel Rakarth Flesh' 這類色卡名稱是 Citadel 顏料名稱，玩家本來就會用英文查詢——直譯反而更難對照。這些名稱也佔了工作量的大部分：在實際安裝中，1356 個鍵裡有 1300 個是顏色名稱。字型列表也一樣——模組會把每個字型名稱包成 {#font(id)}Proxima Nova Bold{#reset()}，那是字型名稱而不是正文。開啟後兩者都會翻譯。 任何含顏色或字體標記的文字也會保留英文，因為這類標記正是服務方容易弄壞的部分。",
         ["ja"] = "デフォルトはオフです。いくつかのモッドはゲームのカラーパレット全体を一覧表示しますが、「Citadel Rakarth Flesh」のような色見本の名前は Citadel の塗料名で、プレイヤーは英語で調べます。直訳すると照合しにくくなります。また、作業量の大部分を占めます。実際の環境では 1356 件中 1300 件がこれらです。フォント一覧も同様です。モッドは各フォント名を {#font(id)}Proxima Nova Bold{#reset()} のように包みますが、これは本文ではなくフォント名です。オンにすると両方とも翻訳されます。 色やフォントのマークアップを含む文字列も英語のままにします。こうしたマークアップはサービスが壊しやすいためです。",
         ["ko"] = "기본값은 꺼짐입니다. 여러 모드가 게임의 전체 색상 팔레트를 나열하는데, 'Citadel Rakarth Flesh' 같은 색상 이름은 Citadel 물감 이름이라 플레이어가 영어로 찾아보기 때문입니다. 직역하면 오히려 찾기 어려워집니다. 또한 작업량의 대부분을 차지합니다. 실제 설치 환경에서 1356개 키 중 1300개가 색상 이름입니다. 폰트 목록도 마찬가지입니다. 모드는 각 폰트 이름을 {#font(id)}Proxima Nova Bold{#reset()} 로 감싸는데, 이는 본문이 아니라 폰트 이름입니다. 켜면 둘 다 번역됩니다. 색상이나 글꼴 마크업이 포함된 문자열도 영어로 남깁니다. 이런 마크업은 서비스가 망가뜨리기 쉬운 부분입니다.",
@@ -2420,7 +2420,7 @@ return {
     },
     reload_translations_description = {
         en = "Re-scans the installed mods, applies the translation files again and restarts the translation queue. Mod names and settings text are rebuilt when you close and reopen this screen (DMF caches them while the game starts); text a mod looks up while playing applies immediately.",
-        ["zh-cn"] = "重新扫描已装模组、再次应用译文并重启翻译队列。模组名称与设置项文字需要关闭再打开本界面才会重建（DMF 在启动时就把它们固化成字符串了）；模组在游玩过程中查询的文本则会立即生效。",
+        ["zh-cn"] = "重新扫描已装模组、再次应用译文并重启翻译队列。模组名称与设置项文字需要关闭再打开菜单界面才会重建（DMF 在启动时就把它们固化成字符串了）；模组在游玩过程中查询的文本则会立即生效。",
         ["zh-tw"] = "重新掃描已安裝的模組、再次套用譯文檔案，並重新啟動翻譯佇列。模組名稱與設定項文字要關閉再重新開啟本畫面才會重建（DMF 在遊戲啟動時就把它們固定成字串了）；模組在遊玩過程中查詢的文字則會立即生效。",
         ["ja"] = "インストール済みのモッドを再スキャンし、翻訳ファイルを再適用して翻訳キューを再起動します。モッド名と設定項目のテキストは、この画面を閉じて開き直したときに再構築されます（DMF はゲームの起動時にそれらをキャッシュします）。モッドがプレイ中に参照するテキストは即座に反映されます。",
         ["ko"] = "설치된 모드를 다시 스캔하고, 번역 파일을 다시 적용하며, 번역 대기열을 재시작합니다. 모드 이름과 설정 항목 텍스트는 이 화면을 닫았다 다시 열 때 다시 만들어집니다(DMF가 게임 시작 시 캐시합니다). 게임 중에 모드가 조회하는 텍스트는 즉시 적용됩니다.",
@@ -2462,7 +2462,7 @@ return {
     },
     refresh_network_description = {
         en = "Forgets the translation services this session marked as unreachable, re-reads the proxy settings and retries the pending translations right away. Use it after your VPN or proxy is back on; no game restart is needed. Translations are not deleted.",
-        ["zh-cn"] = "清掉本次游戏会话里被判为连不上的翻译服务、重新读取代理设置，并立刻重试待译条目。开好 VPN 或代理后点它即可，不用重启游戏；不会删除任何译文。",
+        ["zh-cn"] = "清掉本次游戏会话里被判为连不上的翻译服务，并重新读取代理设置，并立刻重试待译条目。开好 VPN 或代理后点它即可，不用重启游戏；不会删除任何译文。",
         ["zh-tw"] = "清掉本次遊戲工作階段中判定為連不上的翻譯服務、重新讀取代理設定，並立刻重試待翻譯的項目。開好 VPN 或代理後點它即可，不必重新啟動遊戲；不會刪除任何譯文。",
         ja = "このセッションで接続不可と判定された翻訳サービスを忘れ、プロキシ設定を読み直して未翻訳の項目をすぐに再試行します。VPN／プロキシをオンにした後に押してください（ゲームの再起動は不要です）。訳文は削除されません。",
         ko = "이번 세션에서 연결 불가로 표시된 번역 서비스를 지우고, 프록시 설정을 다시 읽어 미번역 항목을 즉시 다시 시도합니다. VPN이나 프록시를 켠 뒤 누르세요(게임을 다시 시작할 필요 없음). 번역은 삭제되지 않습니다.",
@@ -2491,7 +2491,7 @@ return {
     },
     clear_cache_description = {
         en = "Deletes the translations an engine wrote; they are translated again when they are next needed. Entries you edited by hand are kept - the mod never deletes those, so remove one in the file (Open translation folder) if you want it gone.",
-        ["zh-cn"] = "删除由引擎写入的译文，需要时会重新翻译。你手动修改过的条目会被保留——mod 从不删除它们，确实想删就用「打开译文文件夹」到文件里自行删除。",
+        ["zh-cn"] = "删除由引擎写入的译文，需要时会重新翻译。你手动修改过的条目会被保留——mod 从不删除它们，确实想删就用「打开译文文件夹」到文件里自行删除，注意：此项不可撤销。",
         ["zh-tw"] = "刪除由引擎寫入的譯文，需要時會重新翻譯。你手動修改過的條目會被保留——mod 從不刪除它們，確實想刪就用「開啟譯文資料夾」到檔案裡自行刪除。",
         ["ja"] = "エンジンが書いた訳文を消去します（次に必要になったときに再翻訳されます）。手で直した項目は保持されます - mod はそれらを削除しないので、消したい場合は「翻訳フォルダーを開く」からファイル内で削除してください。",
         ["ko"] = "엔진이 작성한 번역을 지웁니다(다음에 필요할 때 다시 번역됩니다). 직접 고친 항목은 유지됩니다 - mod는 이를 삭제하지 않으므로, 지우려면 '번역 폴더 열기'에서 파일에서 직접 삭제하세요.",
@@ -2519,7 +2519,7 @@ return {
     },
     clear_orphans_description = {
         en = "Deletes entries whose string the mod no longer has - the scan counts them and says so in the log first. Hand written entries go too: a translation for a string that is gone can never be shown again. Files of mods that are not installed are left alone. This cannot be undone.",
-        ["zh-cn"] = "删除「该 mod 已经没有的字符串」对应的条目 —— 扫描会先把数量写进日志。人工条目也会一起删：字符串已经不存在，译文再也不会显示。已卸载 mod 的文件不动。此项不可撤销。",
+        ["zh-cn"] = "删除「该 mod 已经没有的字符串」对应的条目 —— 扫描会先把数量写进日志。人工条目也会一起删：字符串已经不存在，译文再也不会显示。已卸载 mod 的文件不动。注意：此项不可撤销。",
         ["zh-tw"] = "刪除「該 mod 已經沒有的字串」對應的條目 —— 掃描會先把數量寫進日誌。人工條目也會一起刪：字串已經不存在，譯文再也不會顯示。已解除安裝 mod 的檔案不動。此項無法復原。",
         ["ja"] = "MOD が持たなくなった文字列の項目を削除します（スキャンが先に件数をログに出します）。手書きの項目も対象です - 文字列自体が無いため、その訳文が表示されることはもうありません。未インストールの MOD のファイルは触りません。元に戻せません。",
         ["ko"] = "모드에 더 이상 없는 문자열의 항목을 삭제합니다(스캔이 먼저 개수를 로그에 남깁니다). 직접 작성한 항목도 함께 삭제됩니다 - 문자열이 없으므로 그 번역은 다시 표시될 수 없습니다. 설치되지 않은 모드의 파일은 건드리지 않습니다. 되돌릴 수 없습니다.",
