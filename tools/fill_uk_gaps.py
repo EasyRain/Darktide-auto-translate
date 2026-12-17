@@ -323,6 +323,10 @@ KEEP_OURS = {
     # The community renamed the two Ogryn enemies in 3.2.2: their compound is Скаб-Крушитель and
     # their shout for the Crusher is Трощитель!, so our values follow that direction.
     "Scab Mauler": ("Скаб-Крушитель", "follows the community's 3.2.2 rename"),
+    # The community's row for this talent carries the description of another talent instead (with
+    # two format placeholders); it was harmless while the term was not in the table. Keep the
+    # talent's own name.
+    "Purifying Flame": ("Очисне полум'я", "community value is a different talent's description"),
 }
 
 
