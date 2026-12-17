@@ -14,11 +14,17 @@ en,key,hash,source
 -- class ability description --,loc_glossary_term_class_ability_desc,2FD2F08D,keys
 A Critical Hit increases the base Damage of your next Attack by {melee:%s} (Melee) or {ranged:%s} (Ranged).,loc_talent_psyker_crits_empower_next_attack_description,6A8AC6B0,keys
 A Critical Hit makes you count as Dodging against Ranged Attacks for {duration:%s}s.,loc_talent_psyker_dodge_after_crits_description,654D056C,keys
+A Tertium Welcome,loc_talent_broker_passive_first_target_damage,48E421BF,keys
+A Tertium Welcome,loc_talent_broker_passive_repeated_melee_hits_increases_damage,13391B4B,keys
 A successful Dodge grants {damage:%s} Damage Reduction for {duration:%s}s.,loc_talent_reduced_damage_after_dodge_description,D65317F7,keys
 Abilities,loc_class_abilities_title,5D27C41F,keys
 Abilities Used,loc_stat_display_abilities_used,28AB5CB3,keys
 Ability,loc_glossary_term_class_ability,EDE72D3E,keys
 Ability Modifier,loc_glossary_talent_ability_modifier,C34A5633,keys
+Ablative Armour,loc_talent_adamant_riot_pads,CC4F6CEE,keys
+Ablative Motion Routines,loc_talent_cryptic_mobile_defense,55F092C8,keys
+Ablative Wards,loc_talent_cryptic_corruption_resistance_doom,9093D8EA,keys
+Abolish Blasphemers,loc_talent_zealot_damage_vs_elites,964482CE,keys
 Account Wallet,loc_main_menu_account_wallet_title,DCCA8A9E,keys
 Accusing Oratory,loc_dauntless_passive_double_tag_taunt_name,13F3D4F8,keys
 Act of Faith,loc_term_glossary_dauntless_act_of_faith,A8C4BB42,keys
@@ -34,23 +40,33 @@ Activating {talent_name:%s} Replenishes {toughness:%s} Toughness for each Stack.
 Activating {talent_name:%s} at Max Stacks restores {cooldown:%s} Combat Ability Cooldown.,loc_talent_adamant_exterminator_ability_cooldown_desc,3C473F5C,keys
 Activating {talent_name:%s} replenishes {toughness:%s} Toughness.,loc_talent_adamant_bullet_rain_toughness_desc,8CA7016D,keys
 Acts of Faith,loc_term_glossary_dauntless_act_of_faith_plural,A11B3BAD,keys
+Acute Focus,loc_talent_adamant_wield_speed_on_melee_kill,827D052C,keys
 Adamant Will,loc_talent_adamant_forceful_stamina_block_and_push_alt,D182E514,keys
 Adaptable Soldier,loc_dauntless_passive_hybrid_damage_name,4183E411,keys
+Adaptive Combat Calibration,loc_talent_cryptic_cleave_and_impact,6AE25BC5,keys
+Adaptive Combat Engram,loc_talent_cryptic_dr_on_toughness_break,971612D9,keys
 "Adds {min_stack_count:%s}-{max_stack_count:%s} stacks of 2.5% Brittleness to hit enemies, based on charge level.",loc_trait_bespoke_rend_armor_on_charged_shots_desc,363A7233,keys
 Admonishing Sermon,loc_dauntless_ability_buff_drone_suppression_name,1429C6EB,keys
 Admonition Champion,loc_breed_display_name_cultist_captain,00065DB0,keys
 Adrenaline,loc_term_glossary_adrenaline,C4F3B84D,game_source
+Adrenaline Assassin,loc_talent_broker_keystone_adrenaline_junkie_sub_1,F9457720,keys
 Adrenaline Frenzy,loc_talent_broker_keystone_adrenaline_junkie,016DDA96,keys
+Adrenaline Smiter,loc_talent_broker_keystone_adrenaline_junkie_sub_2,11BCD450,keys
+Adrenaline Unbound,loc_talent_broker_keystone_adrenaline_junkie_sub_5,C11B1C30,keys
 Advanced Combat Doctrines,loc_talent_cryptic_precision_stance,C4F43796,keys
+Advanced Power Management,loc_talent_cryptic_power_generation_toughness,EF81A91F,keys
 Advanced Weapon Training,loc_dauntless_passive_weapon_handling_improvements_name,F18B7343,keys
 "Affects Recoil, Spread and Sway after firing the weapon.",loc_stats_display_stability_stat_desc,E45EA7D1,keys
 "Affects Stamina efficiency, as well as the length and speed of dashes.",loc_stats_display_defense_stat_desc,31E02F3D,keys
+Against the Odds,loc_talent_zealot_offensive_vs_many,E699905E,keys
 Agile,loc_trait_bespoke_dodge_count_reset_on_weakspot_hit,C9F41884,keys
 Agile Engagement,loc_talent_veteran_kill_grants_damage_to_other_slot,5C365733,keys
 Aim Down Sights,loc_ranged_attack_secondary_ads,21274199,game_source
 Alice Hallowette,loc_npc_full_name_purser_a,4016F5AC,keys
 "All Attacks have {smite_chance:%s} chance on Hit to {talent_name:%s} the target. This cannot occur while at critical Peril, and has a Cooldown of {time:%s}s.",loc_talent_psyker_smite_on_hit_desc,F3B40F4B,keys
 All or Nothing,loc_trait_bespoke_power_bonus_scaled_on_stamina,C92A8C2A,keys
+All the Ammo,loc_talent_ogryn_increased_clip_size,3F2ABF5D,keys
+Alley Rat,loc_talent_broker_passive_longer_dodges,F8484BF1,keys
 Allies affected also have {tdr:%s} Toughness Damage Reduction and {revive_speed:%s} Revive Speed.,loc_talent_adamant_drone_buff_talent_desc,3C253167,keys
 Allies in Coherency Replenish {toughness:%s} of any Toughness that you Replenish.,loc_talent_veteran_allies_share_toughness_description,3200E897,keys
 Allies in Coherency gain {crit_chance:%s} of the Critical Hit Chance granted by {talent_name:%s}.,loc_talent_zealot_shared_fanatic_rage_desc,6BC43D87,keys
@@ -58,13 +74,19 @@ Allies in Coherency gain {crit_chance:%s} of the Critical Hit Chance granted by 
 Alt,loc_keyboard_input_alt,E2DC2FBB,keys
 Always Prepared,loc_talent_veteran_weapon_switch_replenish_ammo,5FFFFAEB,keys
 Ambuscade,loc_talent_zealot_increased_flanking_damage,5116647A,keys
+Ambusher,loc_ability_zealot_pious_stabguy_tier_3_ability_3,03D0BE61,keys
 Ammo,loc_stats_display_ammo_stat,3C457F93,keys
 Ammo Belt,loc_talent_adamant_ammo_belt,3D362BB3,keys
 Ammo Crate,loc_pickup_pocketable_ammo_crate_01,0450D46C,keys
 "Ammo Crates also restore Grenades.
 Medi-Packs Heal {damage_heal:%s} faster, cleanse Corruption & Replenish {toughness:%s} Toughness per second.",loc_talent_veteran_better_deployables_description,2E81989A,keys
+Ammo Jack,loc_talent_broker_passive_extended_mag,5FC69F62,keys
+Ammo Reserve Boost,loc_talent_max_ammo_low,C5E60865,keys
 Ammo Stash,loc_talent_ogryn_increased_ammo,4D649644,keys
 Ammo grants Ranged Damage,loc_dauntless_passive_ammo_gives_ranged_damage_name,87498CA3,keys
+Ammo-Cell Augury,loc_talent_cryptic_ammo_reserve,848FE38C,keys
+Ammunition Deposit,loc_talent_cryptic_ammo_aura,A45966FB,keys
+Ammunition-Restoration Pod,loc_talent_cryptic_passive_ammo_replenishment,DC9BF3B0,keys
 Anarchist,loc_talent_broker_aura_anarchist,9337FDEF,keys
 Anoint in Blood,loc_talent_zealot_ranged_damage_increased_to_close,E5A06EB7,keys
 Anointed,loc_item_weapon_rarity_3,66C095E3,keys
@@ -82,6 +104,7 @@ Arbitrator,loc_class_adamant_title,F75C7696,keys
 Arbitrator Armour,loc_talent_adamant_armor,05EF79D6,keys
 Arc,loc_weapon_keyword_arc_weapon,62A1F542,keys
 Arc Efficiency,loc_stats_display_arc_stat,32E685D5,keys
+Arc Grenades,loc_talent_cryptic_arc_grenades,CFAB3F3D,keys
 Arc Maul,loc_weapon_family_powermaul_p3_m1,C726A592,keys
 Arc Rifle,loc_weapon_family_arc_rifle_p1_m1,2C376240,keys
 Archivum Sycorax,loc_mission_name_cm_archives,642A0595,keys
@@ -91,17 +114,20 @@ Armourbane,loc_trait_bespoke_rend_armor_on_charged_shots,C3565B9B,keys
 Armoured Groaner,loc_chaos_armored_infected_breed_name,8721904C,keys
 Armoured Pox Hound,loc_breed_display_name_chaos_armored_hound,6ED87050,keys
 Armoury Exchange,loc_vendor_view_title,304F08D9,keys
+Artificer Servo-Skull,loc_talent_cryptic_servo_skull_improved,A3E27BE3,keys
 Artillery Locator Beacon,loc_expeditions_pickup_description_artillery_strike,E9DC70F2,keys
 Ascension Riser,loc_interactable_valve_ascension_riser,7F139D7A,uk_cache
 Ascension Riser 31,loc_mission_name_dm_rise,51FD0A36,keys
 Assail,loc_ability_psyker_blitz_throwing_knives,9CD7D808,keys
 Assassin,loc_weapon_keyword_ninja_fencer,C51E902A,keys
 Assassination,loc_mission_type_02_name,6C3F1D39,keys
+Assassination Protocols,loc_talent_cryptic_ranged_vs_bfg,575CEA5A,keys
 Assault,loc_circumstance_assault_title,B35F8184,keys
 Assault Chainaxe,loc_weapon_family_chainaxe_p1_m1,CA7DA17A,keys
 Assault Chainaxe,loc_weapon_family_chainaxe_p1_m2,DB9F4F19,keys
 Assault Chainsword,loc_weapon_family_chainsword_p1_m1,FD52F2A6,keys
 Assault Chainsword,loc_weapon_family_chainsword_p1_m2,1E34B208,keys
+Assign Act of Faith,loc_talent_dauntless_slot_title,ECDCD2C6,keys
 Assignment Rank,loc_havoc_onboarding_order_title,0C9AABBD,game_source
 Atonement,loc_circumstance_saints_core_default_title,D9677BBD,keys
 Atonement (Hunting Grounds),loc_circumstance_saints_core_hunting_grounds_title,3E116F4E,keys
@@ -112,6 +138,7 @@ Atonement (Ventilation Purge),loc_circumstance_saints_core_ventilation_title,5E7
 Attacks Blocked,loc_stat_display_attacks_blocked,6CDEF844,keys
 Attacks Dodged,loc_stat_display_attacks_dodged,F18C0297,keys
 Attention Seeker,loc_talent_ranged_enemies_taunt,0BD15ECE,keys
+Augmented Power-Cycle,loc_talent_cryptic_increased_passive_cooldown_regen,2995A918,keys
 Aura,loc_glossary_term_aura,6C7317E3,keys
 Auric,loc_group_finder_difficulty_auric,E758679F,keys
 Auto-Broadcaster,loc_dauntless_ability_buff_drone_name,8BDCB2CC,keys
@@ -121,15 +148,21 @@ Auto-Chastised - Minimum Stack,loc_dauntless_keystone_magic_shield_always_at_min
 Auto-Chastised - Regeneration,loc_dauntless_keystone_magic_shield_ability_regen_speed_after_no_ability_usage_name,DA338A1C,keys
 Auto-Chastised - Rending,loc_dauntless_keystone_magic_shield_gives_rending_per_stack_name,98A4A2C8,keys
 Auto-Chastised - Upgrade,loc_dauntless_keystone_magic_shield_increased_damage_absorbtion_name,DB4CCFE0,keys
+Auto-Repair Doctrines,loc_talent_cryptic_toughness_per_charge,1AF984D6,keys
+Axial Slash,loc_talent_cryptic_chordclaw_horizontal_swipe,F6FE2E81,keys
 Back,loc_class_selection_button_back,1E5B8461,keys
 Back,loc_settings_menu_close_menu,EED1B733,keys
 Back,loc_view_back,43E3B3D5,keys
+Back Scratcher,loc_talent_broker_passive_backstabs_grant_crit_chance,5A6BD169,keys
 Backstab Kills restore {ability_cooldown:%s} Ability Cooldown.,loc_talent_zealot_backstab_kills_restore_cd_description,9A58ED97,keys
 Backstabber,loc_talent_zealot_increased_backstab_damage,5730DC87,keys
 Banishing Light,loc_talent_zealot_channel_staggers,8E8044DB,keys
 Barber-Chirurgeon,loc_body_shop_view_display_name,887A7048,keys
 Bash,loc_weapon_special_weapon_bash,08239F1E,game_source
+Bash and Blast,loc_talent_ogryn_melee_improves_ranged,3A7FE3C8,keys
 Batter,loc_talent_ogryn_bleed_on_multiple_hit,E541397F,keys
+Battering Momentum,loc_talent_broker_passive_cleave_on_cleave,66764AEC,keys
+Battering Strikes,loc_talent_broker_passive_melee_cleave_on_melee_kill,496AC07D,keys
 Battle Maul & Slab Shield,loc_weapon_family_ogryn_powermaul_slabshield_p1_m1,006B316E,keys
 Battle Maul & Slab Shield,loc_weapon_family_ogryn_powermaul_slabshield_p1_m2,489ED685,keys
 Battle Meditation,loc_talent_psyker_base_2,91B8623F,keys
@@ -138,16 +171,23 @@ Battlefield Meditation,loc_dauntless_keystone_spell_slinger_tranquility_mode_nam
 Beacon of Purity,loc_talent_zealot_corruption_healing_coherency_improved,F1AC826D,keys
 Beacon of Virtue,loc_dauntless_passive_coherency_radius_increase_name,30FABC96,keys
 Beast of Nurgle,loc_breed_display_name_chaos_beast_of_nurgle,C6D45D9E,keys
+Beat Them Back,loc_talent_ogryn_melee_damage_after_heavy_name,438287C2,keys
 Beatific Ballistics,loc_dauntless_passive_ranged_holy_debuff_name,7A204A8C,keys
 Becalming Eruption,loc_talent_psyker_shout_reduces_warp_charge_generation,CC0D1EC0,keys
 Become uninterruptible while charging Heavy Melee Attacks.,loc_talent_ogryn_windup_is_uninterruptible_desc,C34383B1,keys
+Behind the Lines,loc_talent_zealot_suppress_on_backstab_kill,5E4F6E53,keys
 "Bell, Book and Candle",loc_talent_zealot_3_tier_4_ability_2,F813280D,keys
 Benediction,loc_talent_zealot_aura_efficiency,FC382324,keys
 Big Boom,loc_talent_ogryn_increase_explosion_radius,515CF8BE,keys
 Big Box of Hurt,loc_ability_ogryn_grenade_box,848C694F,keys
 Big Friendly Rock,loc_ability_ogryn_friend_rock,FF2A25BD,keys
+Big Guns Never Tire,loc_talent_ogryn_increased_suppression,C6E981D1,keys
 Big Lungs,loc_talent_ogryn_taunt_radius_increase,4D9AFB30,keys
+Bigger Blast,loc_talent_veteran_increased_explosion_radius,8F6B0EA7,keys
+Bigger Box of Hurt,loc_talent_ogryn_big_box_of_hurt_more_bombs,826BE9F9,keys
+Binary Ballistics Protocol,loc_talent_cryptic_elite_kills_toughness,73CDEC4E,keys
 Bio-Lodestone,loc_talent_psyker_increase_empower_chain_lighting_chance,05299D2A,keys
+Blackout,loc_talent_broker_blitz_flash_grenade_improved,3176E093,keys
 Blades of Faith,loc_ability_zealot_throwing_knifes,7BB3E9EB,keys
 Blast Damage,loc_stats_display_explosion_damage_stat,724F9625,keys
 Blast Radius,loc_stats_display_explosion_stat,8B1A89F1,keys
@@ -163,11 +203,13 @@ Bleed for the Emperor,loc_talent_zealot_3_tier_3_ability_2,8391B055,keys
 Blessed Armament,loc_talent_adamant_stance_ranged_kills_transfer_ammo,90BEEAF5,keys
 Blessed Constitution,loc_dauntless_passive_wound_bonus_name,020E943D,keys
 Blessed Salve,loc_dauntless_ability_syringe_cleanse_name,94EDEDBE,keys
+Blessed Stimms,loc_talent_broker_passive_stimm_cleanse_on_kill,DF6DA11D,keys
 Blessed Swiftness,loc_dauntless_passive_increased_melee_attack_speed_name,F518B654,keys
 Blessed are His Warriors,loc_dauntless_passive_monster_faith_name,48F50AAA,keys
 Blessings of the Saint,loc_dauntless_ability_prayer_healing_name,85BAC8F4,keys
 Blighted Hordes,loc_circumstance_endless_hordes_grudge_default_title,2BAA601E,keys
 Blighted Hordes,loc_live_event_endless_hordes_grudge_name,0D739AB8,keys
+Blinded by Blood,loc_talent_zealot_bled_enemies_take_more_damage,79B878E0,keys
 Blinder,loc_talent_broker_blitz_flash_grenade,6FA18120,keys
 Blitz,loc_tactical_overlay_build_blitz,4BED9EEA,keys
 Blitz,loc_talents_category_tactical,9E6AD2C4,keys
@@ -183,6 +225,8 @@ Blocking grants Toughness,loc_dauntless_passive_toughness_on_block_while_low_tou
 Blocking or Pushing Enemies Taunts them for {duration:%s}s.,loc_talent_ranged_enemies_taunt_description,A01A7F7F,keys
 Blood Redemption,loc_talent_zealot_toughness_on_melee_kill,AAA46810,keys
 Bloodlust,loc_talent_adamant_stance_bloodlust,F426A613,keys
+Bloody Trace,loc_talent_zealot_bleed_generates_throwing_knife,76F823BC,keys
+Boiling Blood,loc_talent_broker_ability_punk_rage_sub_4,F8C9FAD1,keys
 Bolstered Shield,loc_talent_psyker_force_field_charges,DCC7895A,keys
 Bolt Pistol,loc_weapon_family_boltpistol_p1_m1,5AAA647A,keys
 Bolt Pistol,loc_weapon_family_boltpistol_p1_m2,4EB1D2D5,keys
@@ -192,6 +236,7 @@ Bone Saw,loc_weapon_family_saw_p1_m1,AEB0DBDC,keys
 Bonebreaker,loc_talent_ogryn_2_base_1,CBBEFF3B,keys
 Bonebreaker's Aura,loc_talent_damage_aura,3E5B6E34,keys
 Bonus to Quelling the wielder's Peril or Venting the Weapon's Overcharge (as appropriate).,loc_stats_display_vent_speed_desc,1B9E76EA,keys
+Booby Trap,loc_talent_broker_ability_stimm_field_sub_2,33D4173C,keys
 Boom Bringer,loc_talent_broker_blitz_missile_launcher,A29EE6E4,keys
 Born Leader,loc_talent_veteran_allies_share_toughness,8F81679C,keys
 Born in Blood,loc_trait_bespoke_toughness_on_close_range_kills,22EA2FAB,keys
@@ -218,8 +263,10 @@ Brutes and Blasts (Ventilation Purge),loc_circumstance_abhuman_explosions_ventil
 Brutes and Blasts plus Hunting Grounds,loc_circumstance_abhuman_explosions_hunting_grounds_title,54350035,keys
 Brutes and Blasts plus Shock Troop Gauntlet,loc_circumstance_abhuman_explosions_waves_of_specials_title,DEEEF5FB,keys
 Brutish Momentum,loc_talent_ogryn_heavy_hitter_light_attacks_refresh,9A3DB1D2,keys
+Brutish Strength,loc_talent_ogryn_pushing_applies_brittlenes,353EEB71,keys
 Bull Rush,loc_ability_ogryn_charge,80D4E4D1,keys
 Bullet Bravado,loc_talent_ogryn_special_ammo_toughness,BE8BB1A2,keys
+Bulletstorm,loc_talent_ogryn_blo_ally_ranged_buffs,668AF910,keys
 Bully Club,loc_weapon_family_ogryn_club_p2_m1,4D85870C,keys
 Bully Club,loc_weapon_family_ogryn_club_p2_m2,55372FFF,keys
 Bully Club,loc_weapon_family_ogryn_club_p2_m3,81F6E631,keys
@@ -229,16 +276,22 @@ Burning Fury,loc_dauntless_passive_first_target_hit_gets_burn_name,63D4E20D,keys
 Burning Light,loc_dauntless_keystone_radiance_burn_name,F3330C95,keys
 Burning Ranged II,loc_dauntless_passive_shooting_burning_enemy_gives_burn_name,BFE7E8BE,keys
 Burst Limiter Override,loc_talent_ogryn_chance_to_not_consume_ammo,2E5D14E3,keys
+Burst of Energy,loc_talent_broker_passive_stun_immunity_on_toughness_broken,42123092,keys
 Burst-fire,loc_weapon_keyword_burst,A44BF1F0,keys
 By Crack of Bone,loc_talent_psyker_melee_weaving,09E1A8BC,keys
 Cadet,loc_havoc_militarium_rank_02,63CBA7B6,keys
+Calculated Priority,loc_talent_cryptic_precision_stance_damage_on_elite_kill,1194BE75,keys
+Calling for a Time Out,loc_talent_broker_passive_reduced_toughness_damage_during_reload,DCBAE74B,keys
 Camouflage,loc_talent_veteran_snipers_focus_stacks_on_still,670A7F36,keys
 Can Opener,loc_trait_bespoke_armor_rending_bayonette,9011C283,keys
 Can store up to {soul_amount:%s} Warp Charges.,loc_talent_psyker_increased_souls_desc,E69BF6D1,keys
+Can't Hit Me...Again,loc_talent_ogryn_ranged_damage_immunity,27D5A227,keys
 Cancel,loc_popup_button_cancel,14D07AE7,keys
 Cancel,loc_popup_button_cancel_settings_reset_default,3895D787,keys
 Canine Morale,loc_talent_adamant_pinning_dog_kills_buff_allies,4FBC08D1,keys
 Capacitance,loc_talent_cryptic_power_keyword,ECC15A9F,keys
+Capacitor Reclamation Loop,loc_talent_cryptic_multi_hits_grant_power,6F438130,keys
+Capacitory Limit Override,loc_talent_cryptic_power_generation_capacitance_bonuses,906DCD58,keys
 Captain,loc_npc_full_name_enemy_captain_officer_a,03310CA9,game_source
 Carapace Armoured,loc_weapon_stats_display_super_armor,33E005B0,keys
 Carnival Nights,loc_circumstance_player_journey_08_title,165509FC,keys
@@ -258,11 +311,15 @@ Catechism of Repulsion,loc_dauntless_keystone_auto_chastise_toughness_name,8B012
 Catechism of Rivening,loc_dauntless_keystone_auto_chastise_rending_name,FDEB0223,keys
 Cause an Explosion at your Cyber-Mastiff's Location. Staggering and Electrocuting nearby Enemies. {max_charges:%s} Charges. {cooldown:%s}s Cooldown.,loc_talent_ability_detonate_description,29C13C22,keys
 Celerity Stimm,loc_pickup_syringe_pocketable_04,353BECFE,keys
+Cerebral Lacerations,loc_talent_biomancer_smite_increases_non_warp_damage,6995B546,keys
 Chance of landing a Critical Hit and how much Damage it will do.,loc_stats_display_crit_stat_desc,FD10F5AC,keys
 Change Operative,loc_exit_to_main_menu_display_name,901687D8,keys
 Channeled Force,loc_talent_psyker_force_staff_bonus,4DF98799,keys
 Channeling {stacks:%s} pulses grants {damage:%s} Damage to you and Allies in Coherency. Lasts {duration:%s}s.,loc_talent_zealot_zealot_channel_grants_offensive_buff_desc,EB4C6FAC,keys
 Channeling {stacks:%s} pulses grants {toughness:%s} Toughness Damage Reduction to you and Allies in Coherency. Lasts {duration:%s}s.,loc_talent_zealot_zealot_channel_grants_defensive_buff_desc,1E913F03,keys
+Channelled Aggression,loc_talent_broker_ability_punk_rage_sub_1,F1FA0859,keys
+Channelled Devastation,loc_talent_broker_passive_crit_grants_damage,B59BC562,keys
+Channelled Motive Force,loc_talent_cryptic_stamina_increases_damage,A201B166,keys
 Chaos Spawn,loc_breed_display_name_chaos_spawn,0F92C566,keys
 Charge Rate,loc_stats_display_charge_speed,D8388E8F,keys
 "Charge forward with great force, knocking back Enemies and Staggering them. Gain {attack_speed:%s} Attack Speed and {move_speed:%s} Movement Speed for {duration:%s}s. Charge is stopped on collision with Monstrosities.
@@ -280,6 +337,7 @@ Charge up your Psychic Power and release it to deal high Damage to a Single Enem
 
 This is an augmented version of {talent_old:%s} dealing {damage:%s} Damage.",loc_talent_psyker_brain_burst_improved_description,681E4980,keys
 Charged Attack,loc_weapon_keyword_charged_attack,F5CD1F4B,keys
+Charged Field,loc_talent_psyker_force_field_grants_movement_and_toughness_dr,4FA679F7,keys
 Charged Strike,loc_talent_psyker_chain_lightning_heavy_attacks,B2C5EB1F,keys
 Charged Swings,loc_weapon_keyword_heavy_windup,C2CC634E,keys
 Charged Up,loc_talent_psyker_increased_empowered_chain_lightning_stacks,AE374526,keys
@@ -290,7 +348,10 @@ Chasm Station HL-16-11,loc_mission_name_km_station,4457A602,keys
 Chasm Terminus,loc_zone_name_transit_short,8BE6B526,keys
 Chastise the Wicked,loc_talent_zealot_2_combat,B89423E1,keys
 Chastising Neural Whip,loc_dauntless_ability_whip_holy_debuff_name,AB2FAA43,keys
+Cheap Shots,loc_talent_broker_passive_damage_vs_heavy_staggered,1D40FEC5,keys
 Chem,loc_weapon_keyword_chem,3D6EB897,keys
+Chem Enhanced,loc_talent_broker_keystone_chemical_dependency_sub_1,6D979983,keys
+Chem Fortified,loc_talent_broker_keystone_chemical_dependency_sub_2,A78F9241,keys
 Chem Grenade,loc_talent_broker_blitz_tox_grenade,5ECC7244,keys
 Chem Toxin,loc_term_glossary_broker_toxin,5EA7EDC3,game_source
 Chemical Dependency,loc_talent_broker_keystone_chemical_dependency,3C3F00CA,keys
@@ -304,6 +365,7 @@ Cirumstance More Hordes header,loc_circumstance_more_hordes_title,5FBE2012,keys
 Cirumstance more Monsters,loc_circumstance_more_monsters_title,D7B5DF71,keys
 Clandestium Gloriana,loc_mission_name_core_research,B50F8218,keys
 Cleansing Prayer,loc_talent_zealot_3_passive_4,B1CEB124,keys
+Clearing a Path,loc_talent_adamant_pinning_dog_cleave_bonus,05FB4889,keys
 Cleave Boost,loc_talent_cleave_boost_medium,5583CB92,keys
 Cleave Damage,loc_stats_display_cleave_damage_stat,312A9C07,keys
 Cleave Efficiency,loc_stats_display_cleave_damage_and_targets_stat,CE6196B7,keys
@@ -319,6 +381,7 @@ Close Quarters Killzone,loc_talent_veteran_ability_assault,75036F13,keys
 "Close Range, High Damage, Charge",loc_archetype_specialization_zealot_maniac_description_short,CB08D1EF,keys
 Close and Kill,loc_talent_veteran_movement_speed_coherency,1DD7C30C,keys
 Cloud Radius,loc_stats_display_flame_size_stat,C61865D6,keys
+Coated Weaponry,loc_talent_broker_passive_melee_attacks_apply_toxin,EED42F4B,keys
 Collateral,loc_stats_display_control_stat_ranged,CF0543E2,keys
 Collect {count:%d} {kind:%s},loc_contracts_task_label_collect_resources,91410FB3,keys
 Combat Ability Cooldown reduced by {duration:%s}s on Specialist Enemy Kill.,loc_talent_veteran_elite_kills_reduce_cooldown_desc,B66928BA,keys
@@ -331,6 +394,7 @@ Combat Shotgun,loc_weapon_family_shotgun_p1_m1,D0BDE35C,keys
 Combat Shotgun,loc_weapon_family_shotgun_p1_m2,653C203F,keys
 Combat Shotgun,loc_weapon_family_shotgun_p1_m3,5D6766F7,keys
 Combat Stimm,loc_pickup_syringe_pocketable_03,75F91CC9,keys
+Combat Talents,loc_talent_menu_tutorial_header_4,F1307393,keys
 Commendation from Condemnation,loc_talent_adamant_charge_toughness_name,1F97A4E8,keys
 Commissar Dukane,loc_npc_full_name_commissar_a,43F35D8D,keys
 Commissary,loc_cosmetics_vendor_view_title,6DC8553A,keys
@@ -344,14 +408,17 @@ Complete a Havoc Assignment,loc_havoc_reward_objective_order,E478DABD,keys
 Complete {count:%d} missions,loc_contracts_task_label_complete_missions,26FCB34A,keys
 Complete {count:%d} missions with no player deaths,loc_contracts_task_label_complete_mission_no_death,74D16BAC,keys
 Composure Through Training,loc_talent_dauntless_passive_toughness_on_block,950B10BB,keys
+Concentrate,loc_talent_ogryn_drain_stamina_for_handling,D4A809FA,keys
 Concentration Stimm,loc_pickup_syringe_pocketable_02,752E775C,keys
 Concussive,loc_talent_adamant_melee_weakspot_hits_count_as_stagger,CC861343,keys
+Concussive Blast,loc_talent_ability_adamant_grenade_damage_increase,10BA099F,keys
 Conditioning,loc_talent_veteran_weapon_switch_stamina_reduction,FAD1D72B,keys
 Conduit of His Will,loc_dauntless_passive_aoe_push_and_attack_speed_on_resource_consumption_name,61CF9A54,keys
 Confident Strike,loc_trait_bespoke_toughness_recovery_on_chained_attacks,A38B21E9,keys
 Confirm,loc_popup_button_confirm,EB64E96B,keys
 Confirm,loc_popup_button_settings_reset_default,3E538D39,keys
 Confirmed Kill,loc_talent_veteran_toughness_on_elite_kill,2DDBFE9B,keys
+Conjoin Fates,loc_talent_psyker_mark_increased_mark_targets,9207FF08,keys
 Connect with other players,loc_social_view_display_name_description,5F34C35F,keys
 Conscript,loc_havoc_militarium_rank_01,5D793DC6,keys
 Consignment Yard HL-17-36,loc_mission_name_fm_cargo,BCFEB333,keys
@@ -363,12 +430,16 @@ Corrupted Communications Devices,loc_objective_side_mission_communications_hack,
 Corruption,loc_corruption_tutorial,25AE8EF7,game_source
 Counter-Fire,loc_talent_veteran_combat_ability_ranged_enemies_outlines,7B0F97A3,keys
 Covering Fire,loc_talent_veteran_replenish_toughness_and_boost_allies,8C3AE6D0,keys
+Covert Operative,loc_talent_veteran_2_tier_1_name_3,0576E6DE,keys
 Coward Culling,loc_talent_ogryn_damage_vs_suppressed,C8846F9A,keys
 "Cower, Miscreants!",loc_talent_adamant_damage_vs_suppressed,966E20B7,keys
+Crack Shot,loc_talent_broker_passive_ranged_apply_brittleness,72AAC73B,keys
+Craftsman,loc_talent_broker_passive_blitz_charge_on_kill,9C35D139,keys
 Cragtown,loc_depths_chasm_short,7FB1E4D2,keys
 Cranial Corruption,loc_havoc_enemies_parasite_headshot_name,F4410696,keys
 Credits,loc_credits_view_title,9DE5D2E8,keys
 Creeping Flames,loc_talent_psyker_warpfire_on_shout,E809F338,keys
+Crippling Blow,loc_talent_zealot_melee_crits_reduce_damage_dealt,98C617DA,keys
 Critical,loc_weapon_details_crit,2F6C0A0B,game_source
 Critical Bonus,loc_stats_display_crit_stat,E8EB5F4A,keys
 Critical Chance Boost,loc_talent_crit_chance_low,3EC7F5EF,keys
@@ -379,6 +450,7 @@ Critical Hits ignore Hit Mass bonus from Armour. {crit_damage} Melee Critical Hi
 Also grants {movement_speed:%s} increased Movement Speed for {seconds:%s}s. Stacks {stacks:%s} times.",loc_talent_psyker_crits_regen_tougness_and_movement_speed_description,253C947D,keys
 Critical Hits spend Ammo from your Reserve instead of your current fuel tank.,loc_trait_bespoke_ammo_spent_from_reserve_on_crit_desc,E0EB4441,keys
 Critical Hits with Las-weapons consume no Ammo.,loc_talent_veteran_no_ammo_consumption_on_lasweapon_crit_desc,DB8F86C6,keys
+Critical Power Overload,loc_talent_cryptic_overload_keystone_bigger_explosion,BEE5E91F,keys
 Critical hit chance scales by your current heat level up to {crit_chance:%s}. Also increases critical ranged attacks damage by {ranged_crit_damage:%s}.,loc_trait_bespoke_crit_chance_scaled_on_heat_desc,D4CD4A65,keys
 Crits grant Strength,loc_dauntless_passive_strength_on_critical_hit_name,B6668EAC,keys
 Crowbar,loc_weapon_family_crowbar_p1_m1,60196627,keys
@@ -424,14 +496,20 @@ Base Cooldown: {cooldown:%s}s.",loc_talent_zealot_2_combat_description_new,0C722
 
 Base Cooldown: {cooldown:%s}s.",loc_talent_zealot_2_combat_description_new_desc,0C843693,keys
 "Dash forward, Replenishing {toughness:%d} Toughness. Your next Melee Hit gains {damage:%d} Damage and is a guaranteed Critical Hit.",loc_talent_zealot_2_combat_description,78F80234,keys
+Data Sensor Protocol,loc_talent_cryptic_allies_broken,2DADA14C,keys
 Dawn Mission,loc_expeditions_modifier_simple_theme_dawn,BA804705,keys
+Dazed Dosage,loc_talent_broker_passive_stun_on_max_toxin_stacks,59DB6A18,keys
 Deactivate,loc_talent_menu_tooltip_button_hint_remove_level_first,273C5DD9,keys
+Deadly Perimeter,loc_talent_ability_adamant_grenade_radius_increase,364A4CE4,keys
+Deadshot,loc_talent_ranger_ads_drains_stamina_boost,7BF3FC74,keys
 Deadside Run,loc_mission_name_exp_wastes,EAF5BF2A,keys
 Deafening Oratory,loc_dauntless_keystone_spell_slinger_shout_on_trigger_name,07DE9C72,keys
 Deal up to {max_damage:%s} Damage (increases as your Peril increases).,loc_talent_psyker_damage_based_on_warp_charge_desc,BFD23655,keys
 Deal up to {max_damage:%s} Ranged Base Damage. Bonus is reduced the nearer the target. ,loc_talent_veteran_increased_damage_based_on_range_desc,E92E3FAB,keys
+Death Comes Frequently,loc_talent_zealot_resist_death_lower_cooldown,712192FE,keys
 Decreased Block Cost,loc_dauntless_passive_melee_damage_on_block_name,E6E00E8F,keys
 Decreases Ability Cooldown for you and Allies in Coherency by {cooldown:%s} on Elite or Specialist Kill.,loc_talent_psyker_elite_kills_give_combat_ability_cd_coherency_desc,10DB9900,keys
+Dedicated Practice,loc_talent_ogryn_wield_speed_increase,B44EE911,keys
 Default,loc_setting_mix_preset_flat,2B601D19,game_source
 Defences,loc_stats_display_defense_stat,21C53CB6,keys
 Delayed Detonation,loc_weapon_keyword_delayed_detonation,1F8855D5,keys
@@ -463,6 +541,7 @@ Desperado,loc_talent_broker_ability_focus,E77F3E99,keys
 Desperado,loc_talent_veteran_increased_melee_crit_chance_and_melee_finesse,CD3136FE,keys
 Desperation,loc_talent_zealot_increased_damage_on_low_stamina,00B548F8,keys
 Determined,loc_talent_veteran_supression_immunity,829E5480,keys
+Devastating Blows,loc_talent_ogryn_stagger_cleave_on_third_name,0B002D87,keys
 Devotional Bibelot,loc_saints_relic_pickup_small,B46321E0,keys
 Diamantine,loc_currency_name_diamantine,49C74921,game_source
 Diligent Patrol,loc_achievement_missions_adamant_2_objective_1_name,C27B4B37,uk_cache
@@ -482,11 +561,13 @@ Dodge Distance,loc_weapon_stats_display_dodge_distance,A51FC9DE,keys
 Dodges,loc_player_stats_element_stat_title_dodges,EC1BE8BB,uk_cache
 "Dodging, Sprinting or Sliding to avoid ranged attacks grants {stamina:%d} Stamina.",loc_talent_ranger_stamina_on_ranged_dodge_desc,1E697596,keys
 Dominate,loc_talent_ogryn_rending_on_elite_kills,111D199C,keys
+Don't Feel a Thing,loc_talent_ogryn_passive_heavy_hitter_tdr,75B8B424,keys
 Door,loc_interactable_door,019349C6,keys
 Double Tap Tag,loc_setting_com_wheel_double_tap,C1591611,keys
 Double-Barrelled Shotgun,loc_weapon_family_shotgun_p2_m1,3DE7E7A7,keys
 Double-Barrelled Shotgun,loc_weapon_family_shotgun_p2_m3,CA916B42,keys
 Down Arrow,loc_keyboard_input_arrow_down,26847FE4,keys
+Downward Strike,loc_talent_adamant_uninterruptible_heavies,C84A927F,keys
 Dreg Bruiser,loc_breed_display_name_cultist_melee,48ACF4DA,keys
 Dreg Gunner,loc_breed_display_name_cultist_gunner,5572A5FD,keys
 Dreg Rager,loc_breed_display_name_cultist_berzerker,4387921B,keys
@@ -525,15 +606,18 @@ Effluent Processing Hub,loc_lair_full,284ABD80,keys
 Effluent Run-Off Delta-63,loc_nurgle_infested_sewers_full,0C19B8D9,keys
 Effluent Run-Off Gamma-12,loc_cartel_sewers_full,B6FFE77D,keys
 Effort Brings Reward,loc_dauntless_passive_spent_stamina_replenish_toughness_name,8F12BBAB,keys
+Electro-Strike Conduit,loc_talent_cryptic_melee_crits_electrocute_first,0BA02E89,keys
 Electrokinetic Force Staff,loc_weapon_family_forcestaff_p3_m1,86C06997,keys
 Elite Resistance,loc_circumstance_min_resistance_max_challenge_title,0944383F,keys
 Elites Killed,loc_stat_display_elites_killed,3B75C3DE,keys
 Emboldened by Persecution,loc_dauntless_passive_ranged_kills_restore_toughness_over_time_name,3D227EC6,keys
 Empathic Evasion,loc_talent_psyker_dodge_after_crits,390D90D6,keys
 Empowered Psionics,loc_talent_psyker_empowered_ability,9BAC9DAB,keys
+Empowered by Death,loc_talent_zealot_kills_increase_damage_of_next_melee,87DC5305,keys
 Empowered by Rage,loc_dauntless_ability_whip_climbing_return_name,0124050C,keys
 Empowered by the Divine ,loc_dauntless_passive_strength_on_ability_used_name,22B5751E,keys
 Empowerment Through Repetition,loc_dauntless_keystone_spell_slinger_empowered_modes_name,2765826F,keys
+Empyrean Empowerment,loc_talent_psyker_souls_increase_damage,3383E4B5,keys
 Empyric Resolve,loc_talent_psyker_warp_glass_cannon,81E0C6D7,keys
 Empyric Shock,loc_talent_psyker_force_staff_quick_attack_bonus,94DC0150,keys
 Enclavum Baross,loc_mission_name_fm_resurgence,0B5BEA2F,keys
@@ -544,6 +628,7 @@ Endless Hordes (Power Supply Interruption),loc_circumstance_endless_hordes_darkn
 Endless Hordes (Pox Gas),loc_circumstance_endless_hordes_gas_title,634EB61B,keys
 Endless Hordes (Shock Troop Gauntlet),loc_circumstance_endless_hordes_waves_of_specials_title,A84C6D3C,keys
 Endless Hordes (Ventilation Purge),loc_circumstance_endless_hordes_ventilation_title,DF135645,keys
+Endurance,loc_ability_psyker_overcharge_reduced_toughness_damage_taken,5E6D45AA,keys
 Enduring Faith,loc_talent_zealot_toughness_melee_effectiveness,8EF2C52D,keys
 Enemies Staggered,loc_stat_display_enemies_staggered,E3CFF36F,keys
 "Enemies Within, Enemies Without",loc_talent_zealot_toughness_regen_in_melee,3991C347,keys
@@ -553,12 +638,16 @@ Enemies knocked away by your Cyber Mastiff's Pounce have {stacks:%s} Stack(s) of
 "Enemy Melee Attacks cannot Stun you. On taking Damage, gain {movement_speed:%s} Movement Speed for {time:%s}s. ",loc_talent_zealot_movement_speed_on_damaged_desc,BDAF3EA6,keys
 Energy Leakage,loc_power_bonus_scaled_on_heat,B56E85E7,keys
 Enervating Threshold,loc_talent_psyker_force_field_stun_increased,122CFC3A,keys
+Enfeeble,loc_talent_psyker_chain_lightning_improved_target_buff,030A19D8,keys
 Enfeebling Sermon,loc_dauntless_ability_buff_drone_brittleness_name,265AB454,keys
 Enforcer's Siege,loc_circumstance_player_journey_04_title,CBE086D1,keys
 Engage,loc_talent_adamant_charge_longer_distance,1C63E9C7,keys
+Engarde,loc_talent_broker_passive_strength_vs_aggroed,814034D1,keys
 Enginseer KX-8,loc_npc_full_name_enginseer_a,7EFB3F40,keys
 English,loc_group_finder_language_english,71623B95,uk_cache
 Enhanced Actuators,loc_weapon_keyword_heavy_special_windup,5FB820C6,keys
+Enhanced Arc Grenades,loc_talent_cryptic_arc_grenades_weapon_malfunction,9658F591,keys
+Enhanced Capacitance Protocols,loc_talent_cryptic_dissector_ability,0F7AA923,keys
 Enhanced Desperado,loc_talent_broker_ability_focus_improved,DF173866,keys
 Enhanced Neural Whip,loc_dauntless_ability_whip_upgraded_name,9345CFB6,keys
 Enhanced Target Priority,loc_talent_veteran_combat_ability_coherency_outlines,E386D7F9,keys
@@ -582,12 +671,16 @@ Killing enemies extends the duration based on the threat level of the enemy.
 Upon exiting {talent_name:%s}, you become Exhausted for {exhaust_duration:%s}s, gaining {exhaust_damage_taken:%s} Damage Taken and {exhaust_stamina_regeneration:%s} Stamina Regeneration Speed for the duration.
 
 Base Cooldown: {cooldown:%s}s.",loc_talent_broker_ability_punk_rage_desc,C1BA71AB,keys
+Entropic Transfer,loc_talent_cryptic_electrocution_toughness,18815327,keys
 Equip,loc_weapon_inventory_equip_button,A08C95D6,keys
+Equip Cartel Special,loc_talent_broker_stimm_activation_talent,6158914F,keys
 Error,loc_popup_header_error,9444A32D,game_source
 Esc,loc_keyboard_input_esc,640C1554,keys
 Espionage,loc_mission_type_06_name,2473E06D,keys
 Essence Harvest,loc_talent_psyker_toughness_regen_on_soul,15A3A4D2,keys
+Eternal,loc_talent_zealot_quickness_increased_duration,6F4E2BEF,keys
 Ethereal Shards,loc_talent_psyker_throwing_knives_pierce,D81EA964,keys
+Evasive Servo Recovery,loc_talent_cryptic_successful_dodge_stamina,3B7E8ADA,keys
 Everlasting Flame,loc_trait_bespoke_ammo_spent_from_reserve_on_crit,FC0E6843,keys
 "Every second, Enemies within {radius:%s}m have a chance of being Marked. Killing a Marked Enemy Replenishes {toughness:%s} Toughness, grants {move_speed:%s} Movement Speed for {move_speed_duration:%s}s, and adds a Precision Bonus for {bonus_duration}s.
 
@@ -617,11 +710,15 @@ Explosive Uprising plus Pox Gas,loc_circumstance_barrel_grounds_gas_title,22490C
 Extended Auto-Broadcaster,loc_dauntless_ability_buff_drone_improved_life_time_name,C16DCF9B,keys
 Exterminator Shotgun,loc_weapon_family_shotgun_p4_m1,C2E884D3,keys
 Exterminator Shotgun,loc_weapon_family_shotgun_p4_m2,9A7F6CC2,keys
+Extra Pouches,loc_talent_broker_passive_increased_blitz_ammo,A26229AA,keys
 Faith,loc_term_glossary_dauntless_faith,31360A74,keys
 Faith's Fortitude,loc_talent_zealot_3_tier_1_ability_3,6F7A7374,keys
 Faithful Frenzy,loc_talent_zealot_attack_speed,292B37D4,keys
 Faithful Reloader,loc_dauntless_passive_damage_and_restore_ammo_on_ability_use_name,2D722E0C,keys
 False Truths,loc_circumstance_player_journey_03_title,68A277FF,keys
+Fanatic Frenzy,loc_talent_zealot_multihits_restore_stamina,400F387C,keys
+Fast Acting Stimms,loc_talent_broker_ability_stimm_field_sub_1,52CAFAC2,keys
+Fast and Deadly,loc_talent_broker_keystone_adrenaline_junkie_sub_7,A9CEBF59,keys
 Fatal Condemnation,loc_dauntless_passive_double_tag_oath_name,612BD638,keys
 Fatal Damage instead grants you Invulnerability for {active_duration:%s}s. Occurs every {cooldown_duration:%s}s.,loc_talent_zealot_resist_death_desc,B133611B,keys
 Favourite,loc_inventory_menu_favorite_item,8B11D853,keys
@@ -629,39 +726,55 @@ Fear The God-Emperor,loc_dauntless_ability_banner_vs_monsters_name,7730F265,keys
 Fear of Justice,loc_talent_adamant_drone_debuff_talent,B22811F4,keys
 Feel No Pain,loc_talent_ogryn_carapace_armor,9B72C015,keys
 Field Improvisation,loc_talent_veteran_better_deployables,3C20F6F5,keys
+Fiery Aegis,loc_talent_psyker_soulblaze_reduces_damage_taken,57CC99EF,keys
 Final Warning,loc_talent_adamant_ranged_damage_on_melee_stagger,EAFA6FC0,keys
 Finesse,loc_stats_display_finesse_stat,26DBAB24,keys
 Finesse Clip,loc_dauntless_passive_kills_increase_finesse_damage_until_empty_mag_name,767A7917,keys
+Fire Away,loc_talent_ogryn_explosions_burn_name,9C8E3F4E,keys
 Fire Grenade,loc_ability_fire_grenade,D7C40072,uk_cache
 Fire Team,loc_talent_veteran_damage_coherency,75BD6576,keys
+Fire and Fury,loc_talent_zealot_resist_death_fire,AF670DEA,keys
 Fire-Support Signal Marker,loc_expeditions_pickup_valkyrie_hover_grenade,38ED473C,keys
 Firebrand,loc_character_early_life_dauntless_06_name,F8C5F5D4,keys
 First Curio,loc_inventory_title_slot_attachment_1,C1C86A90,keys
 First Target,loc_stats_display_first_target_stat,EC11B583,keys
 Flak Armoured,loc_weapon_stats_display_armored,152B70B2,keys
 Flamers,loc_breed_flamer_generic_name,5AE2BC9C,keys
+Flaming Bulwark,loc_talent_psyker_blocking_soulblaze,2D5D0FCC,keys
 Fleet of Foot,loc_dauntless_passive_ranged_defense_while_sprinting_name,03CBA341,keys
 Fleeting Fire,loc_talent_veteran_weapon_switch_reload_speed,785CF496,keys
+Flensing Protocols,loc_talent_cryptic_dissector,1A83E6D0,keys
 Flight Lieutenant Masozi,loc_npc_full_name_pilot_a,A0F74205,keys
+Float Like a Butterfly,loc_talent_broker_passive_ninja_grants_crit_chance,8D3C884D,keys
 Flurry,loc_weapon_keyword_fast_attack,5083DEF7,keys
+Flurry of Blades,loc_talent_zealot_backstabs_increase_backstab_damage,27D1AB1F,keys
+Flux Conduit Build-Up,loc_talent_cryptic_crits_grant_power,977E362D,keys
 Focus Target Max Stacks increased to {max_stacks:%s}.,loc_talent_veteran_improved_tag_more_damage_description,DD75ED2B,keys
 Focus Target!,loc_talent_veteran_improved_tag,91015968,keys
+Focused Fighter,loc_talent_ogryn_melee_attacks_give_mtdr_name,25803371,keys
 Focused Fire,loc_talent_veteran_improved_tag_more_damage,6DE468B6,keys
+Focused Resolve,loc_talent_broker_ability_focus_sub_3,26E4C99D,keys
+Focused Warp,loc_talent_psyker_increased_warp_damage,32FD96AA,keys
 Focusing Mantra,loc_dauntless_passive_alternative_damage_boost_name,C4CE40F9,keys
+Foe-Render Creed,loc_talent_cryptic_aura_weapon_improved,87E80221,keys
 For each Enemy hit by {talent_name:%s} you gain a Stack of Trample. Trample increases Base Damage by {damage:%s} for {duration:%s}s. Max Stacks {stack:%s}.,loc_talent_ogryn_ability_charge_trample_desc,FD34BB5C,keys
 "For each Enemy you hit during the same Heavy Melee Attack, gain {damage:%s} Damage on your next Melee Attack.",loc_talent_ogryn_damage_per_enemy_hit_previous_desc,22742B74,keys
 For the Emperor,loc_body_tattoo_04,266C22E8,uk_cache
 For the Emperor!,loc_talent_veteran_combat_ability_melee_and_ranged_damage_to_coherency,3D870772,keys
+For the Lil'Uns,loc_talent_ogryn_protect_allies_name,9FD98F36,keys
+Force Distribution Actuators,loc_talent_cryptic_push_stagger_stamina,EC311974,keys
 Force Swords,loc_class_selection_unique_weapon_psyker_melee_1,528485A6,uk_cache
 Force Weapon,loc_weapon_keyword_warp_weapon,AFCFACC2,keys
 Force of Will,loc_talent_adamant_staggers_replenish_toughness,FB06B425,keys
 Forceful,loc_talent_adamant_forceful,C9C8172F,keys
 Forge's Bellow,loc_talent_broker_ability_punk_rage_sub_3,FC8121DD,game_source
 Fortitude in Fellowship,loc_talent_zealot_increased_coherency_regen,3443581D,keys
+Found Some More,loc_talent_ogryn_free_reload_after_ability,E56EEEF1,keys
 Frag Bomb,loc_ability_ogryn_grenade_demolition,7212DEB4,keys
 Frag Grenade,loc_ability_frag_grenade,86BB6780,keys
 Fragmentation grenade that explodes after a short fuse timer.,loc_ability_frag_grenade_description,B3FB3C94,keys
 French,loc_group_finder_language_french,37B7E5F6,uk_cache
+Frenzied Blows,loc_talent_ogryn_stacking_attack_speed_name,FAE480DF,keys
 Frenzy,loc_hordes_buff_explode_enemies_on_critical_kill_title,21B35F7D,uk_cache
 Full build,loc_alias_talent_builder_view_popup_title_summary,EC9B6972,keys
 Fully Charged Heavy Attacks ignore Enemy Hit Mass and have {damage:%s} Damage.,loc_trait_bespoke_pass_past_armor_and_damage_on_heavy_attack_desc,CA7DD319,keys
@@ -688,12 +801,17 @@ Gain {movement_speed:%s} Movement Speed and {damage:%s} Damage for {time:%s}s af
 "Gain {stack:%s} stack(s) of Focus every {time:%s}s when standing still, or walking when crouched.",loc_talent_veteran_snipers_focus_stacks_on_still_description,03BF1D49,keys
 Gain {stacks:%s} Stacks of Momentum on a successful Dodge.,loc_talent_zealot_quickness_dodge_stacks_desc,6A266B91,keys
 Gain {tdr_per_stack:%s} Toughness Damage Reduction per Stack. {tdr:%s} Toughness Damage Reduction during {talent_name:%s}.,loc_talent_adamant_bullet_rain_tdr_desc,11318A41,keys
+Galvanic Marking Array,loc_talent_cryptic_elite_kills_damage,AC680FE6,keys
 Galvanic Rifle,loc_weapon_family_galvanic_rifle_p1_m1,2F33461C,keys
+Galvanized Coating,loc_talent_cryptic_stun_dr_power,E854BA74,keys
+Gang Tough,loc_talent_broker_passive_punk_grit,5DF2A81F,keys
 German,loc_group_finder_language_german,00227744,uk_cache
 Get Back in the Fight!,loc_talent_veteran_movement_speed_on_toughness_broken,0B9CFE0D,keys
 Get Stuck In,loc_talent_ogryn_bull_rush_movement_speed,58C6EA3B,keys
+Get started,loc_talent_menu_tutorial_final_button_label,C0D75D6F,keys
 Gets Hot!,loc_trait_bespoke_crit_chance_scaled_on_heat,0ECF6094,keys
 Ghost,loc_trait_bespoke_count_as_dodge_vs_ranged_on_weakspot,B358BC4E,keys
+Ghost of the Hive,loc_talent_broker_ability_focus_noclip,6886D44C,keys
 Gives your Melee Attacks {impact:%s} Impact strength & {attack_speed:%s} Attack Speed for {duration:%s}s after emptying your Ranged Weapon.,loc_talent_zealot_improved_melee_after_no_ammo_desc,AC15A5E4,keys
 Gives {rending_multiplier:%s} Rending to all weapons.,loc_talent_veteran_rending_bonus_desc,E703007A,keys
 Gloryhunter,loc_trait_bespoke_toughness_on_elite_kills,E31C381B,keys
@@ -701,10 +819,15 @@ Go Again!,loc_talent_ogryn_taunt_stagger_cd,BA791594,keys
 Go Get 'Em!,loc_talent_adamant_cyber_mastiff_ranged,21C58137,keys
 God Emperor Guide Me,loc_dauntless_keystone_radiance_impact_cleave_name,10C3371D,keys
 God Emperor's Beacon,loc_dauntless_keystone_radiance_name,F7ACD77B,keys
+Godwynson,loc_talent_veteran_bolter_proficency,69015997,keys
 Good Balance,loc_talent_reduced_damage_after_dodge,027AAFC6,keys
+Good Kill-Dog,loc_talent_adamant_dog_kills_replenish_toughness,1143DA85,keys
 Good Shootin',loc_talent_ogryn_critical_leadbelcher,35E6DC94,keys
+Goring Blows,loc_talent_zealot_crits_rend,0D0DE436,keys
+Got Your Back,loc_talent_zealot_melee_kills_restore_toughness_to_target,28DB6608,keys
 Grants Slowdown Immunity.,loc_talent_keyword_slowdown_immune,5936AF23,keys
 Grants Stun Immunity.,loc_talent_keyword_stun_immune,A6FE7BF4,keys
+Great Cleaver,loc_talent_ogryn_passive_heavy_hitter_cleave,AF115733,keys
 Grenade Tinkerer,loc_talent_veteran_improved_grenades,3D2C9347,keys
 Grenadier,loc_talent_veteran_extra_grenade,034B1131,keys
 Grenadier Gauntlet,loc_weapon_family_ogryn_gauntlet_p1_m1,96A1522F,keys
@@ -714,9 +837,13 @@ Grimoire,loc_pickup_side_mission_pocketable_01,89166CD5,keys
 Grimoires,loc_contract_task_pickup_type_grimoire,E04A2B6F,game_source
 Groaner,loc_breed_display_name_chaos_newly_infected,4287A113,keys
 Guaranteed chance to gain {talent_name:%s} on Elite Kills.,loc_talent_psyker_empowered_ability_on_elite_kills_description,23C36E9E,keys
+Guardsman,loc_talent_veteran_base_ranged_damage,0C3FE87C,keys
 Gunners,loc_breed_gunner_generic_name,D10A1483,keys
 Gunslinger,loc_talent_broker_aura_gunslinger,24295B77,keys
+Gunslinger Improved,loc_talent_broker_aura_gunslinger_improved,9826063E,keys
+Gunsmith,loc_talent_cryptic_reload_speed_based_on_charge,D211BAF4,keys
 "Gurry ""Brunt"" Cernik",loc_npc_full_name_quarter_master_a,ED79B609,keys
+Gutter-Forged,loc_talent_adamant_gutter_forged,0BFEB6D9,keys
 Hab Dreyko,loc_mission_name_cm_habs,FCD67A58,keys
 Hadron Omega-7-7,loc_npc_full_name_tech_priest_a,9C91ADC7,keys
 Hail of Fire,loc_talent_ogryn_special_ammo_armor_pen,4AB8B42E,keys
@@ -732,7 +859,10 @@ Havoc,loc_havoc_name,DCD29469,keys
 Havoc Rewards,loc_havoc_reset_rewards,7460A8C3,game_source
 Head,loc_inventory_title_slot_gear_head,2537F42F,keys
 Heal {corruption:%s} Corruption from the current Wound for you and Allies in Coherency every {interval:%s}s.,loc_talent_zealot_corruption_healing_coherency_improved_desc,AFC49DC9,keys
+Health Boost,loc_talent_health_low,3BD3E8D5,keys
+Health Boost,loc_talent_health_medium,BCB22384,keys
 Heat Management,loc_stats_display_heat_management_powersword_2h,D3055A43,keys
+Heat of Battle,loc_talent_ogryn_blo_wield_speed,FA4B3C95,keys
 Heavy Attack,loc_weapon_action_title_heavy,2CE0F80D,keys
 Heavy Attacks while {punk_rage:%s} is active have {rending:%s} Rending.,loc_talent_broker_ability_punk_rage_sub_1_desc_02,472CC8E5,keys
 Heavy Eviscerator,loc_weapon_family_chainsword_2h_p1_m1,0B424A80,keys
@@ -740,6 +870,8 @@ Heavy Eviscerator,loc_weapon_family_chainsword_2h_p1_m2,A79B247B,keys
 Heavy Hitter,loc_talent_ogryn_passive_heavy_hitter,E189A8B0,keys
 Heavy Laspistol,loc_weapon_family_laspistol_p1_m1,9E02540D,keys
 Heavy Laspistol,loc_weapon_family_laspistol_p1_m3,1CBA3F36,keys
+Heavy Melee Damage Boost,loc_talent_melee_heavy_damage_low,41832D02,keys
+Heavy Melee Damage Boost,loc_talent_melee_heavy_damage_medium,0C9970FD,keys
 Heavy Stubber,loc_weapon_family_ogryn_heavystubber_p2_m1,F4AA7CF1,keys
 Heavy Stubber,loc_weapon_family_ogryn_heavystubber_p2_m2,282E4135,keys
 Heavy Stubber,loc_weapon_family_ogryn_heavystubber_p2_m3,78B9803E,keys
@@ -799,6 +931,7 @@ Hi-intensity Tainted Airwaves (Power Supply Interruption),loc_circumstance_commu
 Hi-intensity Tainted Airwaves (Ventilation Purge),loc_circumstance_communication_hack_06_title,9F7B6F9A,keys
 Hi-intensity Tainted Airwaves plus Pox Gas,loc_circumstance_communication_hack_05_title,65ED1974,keys
 Hide,loc_player_stats_element_interaction_hide,811E330E,uk_cache
+Hide in Plain Sight,loc_talent_veteran_reduced_threat_when_still,E3BE622C,keys
 High,loc_contracts_contract_complexity_hard,449DA481,keys
 High Capacity,loc_weapon_keyword_high_ammo_count,000EC61D,keys
 High Damage,loc_weapon_keyword_high_damage,7D5657D2,keys
@@ -808,6 +941,7 @@ High Damage,loc_weapon_keyword_high_damage,7D5657D2,keys
 High-Intensity (Stolen Rations),loc_circumstance_stolen_rations_core_increased_resistance_title,6AABF83D,keys
 High-Intensity Endless Hordes,loc_circumstance_endless_hordes_increased_resistance_title,EE069372,keys
 High-Intensity Shock Troop Gauntlet (Stolen Rations),loc_circumstance_stolen_rations_core_waves_of_specials_title,824CA077,keys
+Higher Purpose,loc_talent_cryptic_dissector_power,90D98E74,keys
 Hit & Run,loc_trait_bespoke_count_as_dodge_vs_ranged_on_close_kill,C20A63BA,keys
 Hitting an Elite or Specialist Enemy with Smite applies {stacks:%s} Stack(s) of Soulblaze to nearby Enemies.,loc_talent_psyker_elite_kills_add_warpfire_desc,7A715E22,keys
 Hitting an enemy while in secondary mode gives them {stacks:%s} stacks of {rending:%s} Brittleness. Debuff lasts for {time:%s} seconds and can have a maximum of {max_stacks:%s} stacks.,loc_trait_bespoke_armor_rending_bayonette_crowbar_desc,2BF30B00,keys
@@ -816,6 +950,7 @@ Hitting an enemy with the special attack gives them {stacks:%s} stacks of {rendi
 "Hitting at least {multiple_hit:%s} enemies with an attack, restores {toughness:%s} toughness.",loc_trait_bespoke_toughness_recovery_on_multiple_hits_desc,D6E3E99B,keys
 Hitting {hits:%s} or more enemies with an Attack grants you {tdr:%s} Toughness Damage Reduction for {duration:%s}s.,loc_talent_adamant_hitting_multiple_gives_tdr_desc,2E6F11EC,keys
 Hitting {multi_hit:%s} or more Enemies with a single Attack grants {reload_speed:%s} reload speed for {duration:%s}s.,loc_talent_ogryn_reload_speed_on_multiple_hits_desc,1580DFFA,keys
+Hive City Brawler,loc_talent_broker_passive_dr_damage_tradeoff_on_stamina,514F1D9D,keys
 Hive Scum,loc_class_broker_name,DAE684F3,keys
 Hive Scum,loc_class_broker_title,BFF838C6,keys
 Hive Urchin,loc_character_early_life_dauntless_07_name,13B0B4A9,keys
@@ -823,10 +958,13 @@ Hold the Line,loc_talent_adamant_staggers_reduce_damage_taken,7186F17F,keys
 Holy Artifact,loc_saints_relic_pickup_medium,6B4EB515,keys
 Holy Cause,loc_talent_zealot_zealot_channel_grants_defensive_buff,6A8B51AA,keys
 Holy Revenant,loc_talent_zealot_heal_during_resist_death,3A3AFBF8,keys
+Holy Tools,loc_talent_zealot_weapon_special_damage,AF1EE73D,keys
+Honed Dissector,loc_talent_cryptic_dissector_max_stacks,A5E601C2,keys
 Honour Among Thieves,loc_circumstance_story_spillway_03_title,E41221F3,keys
 How fast the Charge Attack charges.,loc_stats_display_charge_speed_desc,5AEB38DE,keys
 How much Damage done to the first Enemy Hit when hitting multiple Enemies in one swing.,loc_stats_display_first_target_stat_desc,08D2F790,keys
 How much Damage the weapon inflicts.,loc_stats_display_damage_stat_desc,5B01AA07,keys
+Hubris,loc_talent_zealot_weakspot_damage_reduction,D2297AA1,keys
 Humble Beginnings,loc_character_create_title_early_life_dauntless,9AED2462,keys
 Hunted (Inferno),loc_circumstance_torment_embers_title,1057B1CF,keys
 Hunted (Power Supply Interruption),loc_circumstance_torment_default_title,94BE8CC9,keys
@@ -836,16 +974,24 @@ Hunting Grounds,loc_circumstance_hunting_grounds_title,4232F7D2,keys
 Hunting Grounds (Power Supply Interruption),loc_circumstance_darkness_hunting_grounds_title,A1AE5FE5,keys
 Hunting Grounds (Stolen Rations),loc_circumstance_stolen_rations_core_hunting_grounds_title,E9AFA025,keys
 Huntsman's Shotgun,loc_weapon_family_shotgun_p3_m1,CCE3CFBE,keys
+Hybrid Combat Covenant,loc_talent_cryptic_hybrid_damage,4F8C78FB,keys
+Hydraulic Impact,loc_talent_cryptic_better_heavies,245222E1,keys
 Hydro Barrier IX,loc_cartel_outpost_transition_full,A0A7EC33,keys
+Hyper Focus,loc_talent_broker_keystone_adrenaline_junkie_sub_8,4E621917,keys
+Hyper-Critical,loc_talent_broker_passive_melee_crit_instakill,F0E426C8,keys
+Hyper-Violence,loc_talent_broker_passive_melee_damage_carry_over,14CF33E0,keys
 I Shall Not Fall,loc_talent_zealot_martyrdom_grants_toughness,92244E63,keys
 Icon of Purity,loc_dauntless_ability_banner_name,C93027A3,keys
 "If an Enemy you have Tagged dies, grant {damage:%s} Damage for each stack of Focus Target applied, to you and Allies in Coherency. Lasts {duration:%s}s.",loc_talent_veteran_improved_tag_dead_coherency_bonus_description,DF1F9C55,keys
 "If an Enemy you have Tagged dies, replenish {toughness:%s} Toughness and {stamina:%s} Stamina for each stack of Focus Target applied, to you and Allies in Coherency.",loc_talent_veteran_improved_tag_dead_bonus_description,57DA5A14,keys
 Immaculate <<reserved for expansion of tiers>>,loc_item_weapon_rarity_8,6EA70A2B,keys
+Immaterial Focus,loc_talent_psyker_damage_resistance_stun_immunity,B08DFE13,keys
 Immolation Grenade,loc_talent_ability_fire_grenade,2064814C,keys
 Immune to Ranged Attacks for {time:%s}s on Close Range Kill.,loc_trait_bespoke_count_as_dodge_vs_ranged_on_close_kill_desc,FBBA5587,keys
 Immune to Ranged Attacks for {time:%s}s on Weak Spot Hit.,loc_trait_bespoke_count_as_dodge_vs_ranged_on_weakspot_desc,C9140FB8,keys
 Impact Boost,loc_talent_impact_boost_medium,007795F8,keys
+Impactful,loc_talent_ogryn_passive_heavy_hitter_stagger,7D3C1644,keys
+Impassible,loc_talent_zealot_block_dodging,B10C22EA,keys
 Implacable,loc_talent_ogryn_windup_reduces_damage_taken,944C3BAA,keys
 Imposing Force,loc_talent_adamant_damage_reduction_after_elite_kill,79940084,keys
 "Improve your chosen Grenade.
@@ -854,12 +1000,14 @@ Imposing Force,loc_talent_adamant_damage_reduction_after_elite_kill,79940084,key
 {frag_grenade:%s}: {frag_damage:%s} Damage & Radius.
 {smoke_grenade:%s}: {smoke:%s} Duration.",loc_talent_veteran_improved_grenades_desc,60708F06,keys
 In Fire Reborn,loc_talent_psyker_warpfire_generates_souls,842629BA,keys
+In Your Face,loc_talent_broker_passive_close_ranged_damage,F80EF4B2,keys
 Increase Effective Dodges by {dodge:%s} and time considered Dodging by {dodge_duration:%s}.,loc_talent_adamant_dodge_improvement_desc,4DE76F4A,keys
 Increase Effective Dodges by {extra_consecutive_dodges:%s} and time considered Dodging by {dodge_linger_time:%s}.,loc_talent_psyker_improved_dodge_description,B7DFF1D2,keys
 Increase Maximum stacks of Focus from {stacks:%s} to {new_stacks:%s}.,loc_talent_veteran_snipers_focus_increased_stacks_description,C41D398B,keys
 Increase explosion radius by {explosion_radius:%s}.,loc_talent_ogryn_increase_explosion_radius_desc,15F7867D,keys
 Increase the duration of {talent_name:%s} from {duration_previous:%s}s to {duration_after:%s}s.,loc_talent_psyker_mark_increased_duration_description,CACFBE0C,keys
 Increase your ammo reserve by {max_ammo:%s}.,loc_talent_ogryn_increased_ammo_desc,1A862478,keys
+Increased Influence,loc_talent_psyker_mark_increased_range,C5E04C23,keys
 Increased Max Health,loc_dauntless_passive_increased_max_health_name,92A10E12,keys
 Increased Ranged Crit Chance,loc_dauntless_passive_increased_ranged_crit_chance_name,AF038D89,keys
 Increased Reload Speed,loc_dauntless_passive_increased_reload_speed_name,7E6C070B,keys
@@ -906,25 +1054,36 @@ Inspect Operative,loc_lobby_entry_inspect,E500DF2A,keys
 Inspiring Aura,loc_dauntless_passive_allies_get_toughness_replenishment_and_corruption_resistance_name,19667CBD,keys
 Inspiring Barrage,loc_trait_bespoke_toughness_on_continuous_fire,EE616BA9,keys
 Inspiring Barrage,loc_trait_bespoke_toughness_on_continuous_fire_alternative,02D303B6,keys
+Inspiring Excoriation,loc_talent_maniac_ability_grants_toughness_to_allies,45E53DE0,keys
 Inspiring Piety,loc_dauntless_passive_ally_ranged_on_ability_name,BF15FF24,keys
+Inspiring Presence,loc_talent_coherency_regen_low,CDD11060,keys
 Inspiring Recitation,loc_talent_adamant_drone_buff_talent,86EF2385,keys
 Instantly activate {talent_name:%s} on Combat Ability.,loc_talent_adamant_bullet_rain_ability_desc,65A6E8C7,keys
+Integrated Refraction Emitter,loc_talent_cryptic_grenade_ability_force_field,1B8E6A78,keys
 Interrogator Rannick,loc_npc_full_name_interrogator_a,2EB73760,keys
 Intimidating Presence,loc_talent_ogryn_2_base_4,C99667F7,keys
+Into the Shadows,loc_talent_zealot_reduced_threat_after_backstab_kill,C6DABB8A,keys
 Investigation,loc_mission_type_03_name,3E703A1E,keys
 Invigorated,loc_talent_veteran_weapon_switch_replenish_stamina,4DE41062,keys
 Invigorating Lashes,loc_dauntless_ability_whip_replenish_toughness_name,9943FD54,keys
+Invigorating Overload,loc_talent_cryptic_overload_keystone_toughness_stamina,CBFE10B4,keys
 Invigorating Revelation,loc_talent_zealot_leaving_stealth_restores_toughness,5BE8C25C,keys
 Inviolable Onslaught,loc_dauntless_passive_windup_is_uninterruptible_name,ED24690D,keys
 Invocation of Death,loc_talent_maniac_cooldown_on_melee_crits,C907A59F,keys
 Iron Will,loc_talent_veteran_block_break_gives_tdr,0F2286E9,keys
+Ironskin,loc_talent_melee_toughness_damage_reduction_medium,71878798,keys
 Italian,loc_group_finder_language_italian,1085CA80,uk_cache
 Japanese,loc_group_finder_language_japanese,E75BAD88,uk_cache
+Jittery,loc_talent_broker_passive_improved_dodges_at_full_stamina,27778997,keys
 Judicial Force,loc_talent_adamant_forceful_melee,83209589,keys
 Judicious Efficiency,loc_talent_adamant_elite_special_kills_reload_speed,183BA616,keys
 Just Getting Started!,loc_talent_ogryn_heavy_hitter_max_stacks_improves_attack_speed,377E881A,keys
+Just a Dream,loc_talent_psyker_damage_to_peril_conversion,68ABED2F,keys
+Justice,loc_talent_adamant_pinning_dog_kills_cdr,D645C07F,keys
 Justified Measures,loc_talent_adamant_stacking_damage,4F0962E9,keys
+Keep Shooting,loc_talent_ogryn_reload_speed_on_empty_name,9A341931,keys
 Keep Their Heads Down!,loc_talent_veteran_increase_suppression,ED2D7C87,keys
+Keep them Back,loc_talent_adamant_cyber_mastiff_melee,D15F5C15,keys
 Keeping Protocol,loc_talent_execution_order_perma_buff,7222D71D,keys
 Keystone,loc_glossary_talent_keystone,343FF503,keys
 Keystone Modifier,loc_glossary_talent_keystone_modifier,B4BFC4A4,keys
@@ -968,12 +1127,15 @@ Empowered {blitz_three:%s}:
 Base Damage increase from {throwing_knives_old_damage:%s} to {throwing_knives_new_damage:%s}.
 Does not consume any charges.",loc_talent_psyker_empowered_ability_description,8B4A7EA9,keys
 Kinetic Deflection,loc_talent_psyker_block_costs_warp_charge,BB19C517,keys
+Kinetic Energy Distributors,loc_talent_cryptic_toughness_on_damage_taken,8DB3FDFA,keys
 Kinetic Flayer,loc_talent_psyker_smite_on_hit,14D069C4,keys
 Kinetic Presence,loc_talent_psyker_base_3,AA5CDD41,keys
+Kinetic Repulsion,loc_talent_cryptic_force_field_health_damage_limit,FC74E086,keys
 Kinetic Resonance,loc_talent_psyker_ability_increase_brain_burst_speed,FC3ADD45,keys
 Korean,loc_group_finder_language_korean,42F11F2D,uk_cache
 Krak Grenade,loc_talent_ability_krak_grenade,7CDE0528,keys
 Landing {weakspot_hits:%s} Weakspot Hits grants your next Ranged Attack a guaranteed Critical.,loc_talent_psyker_weakspot_grants_crit_description,01587DCD,keys
+Last Stand Relay,loc_talent_cryptic_crit_chance_based_on_charge,54AA6F0E,keys
 Latrine Shovel,loc_weapon_family_ogryn_club_p1_m1,CCC105B4,keys
 Latrine Shovel,loc_weapon_family_ogryn_club_p1_m2,CD58194B,keys
 Latrine Shovel,loc_weapon_family_ogryn_club_p1_m3,FEBE89C4,keys
@@ -987,17 +1149,23 @@ Lethal Proximity,loc_dauntless_passive_damage_vs_close_targets_name,48F22D18,key
 Light 'em Up,loc_talent_ogryn_special_ammo_fire_shots,482F870D,keys
 Light Attack,loc_weapon_action_title_light,B3627B05,keys
 Lightning Speed,loc_talent_psyker_melee_attack_speed,A84B3095,keys
+Lightning Storm,loc_talent_psyker_increased_chain_lightning_size,D65907BF,keys
+Like the Wind,loc_talent_broker_passive_improved_sprint_dodge,9AC70C19,keys
 Limit the maximum Health Damage Taken from an Attack to {limit:%s}.,loc_talent_adamant_limit_dmg_taken_from_hits_desc,A25AB598,keys
 Limited Time Acquisitions,loc_mark_vendor_view_title_temporary,227C18C7,keys
 Lingering Influence,loc_talent_psyker_mark_increased_duration,E4C25BBA,keys
 Loadout,loc_inventory_view_display_name,FA670CF5,keys
 "Locate and disable the tainted enemy communications devices.
 ",loc_objective_side_mission_communications_hack_desc,FDC316C8,keys
+Lock and Load,loc_talent_veteran_2_tier_2_name_2,58740664,keys
 Locked,loc_talent_mechanic_locked,1726F511,keys
 Lone Wolf,loc_talent_adamant_disable_companion,FAD692C8,keys
 Loner,loc_talent_zealot_always_in_coherency,A9232E84,keys
+Long Lasting,loc_talent_broker_passive_stimm_increased_duration,E452D69C,keys
 Long Range Assassin,loc_talent_veteran_snipers_focus_increased_stacks,20154BAC,keys
+Long Volley,loc_talent_ogryn_far_damage_name,CE4F332B,keys
 Longshot,loc_talent_veteran_increased_damage_based_on_range,22E59F4F,keys
+Loose Formation,loc_talent_broker_passive_increased_aura_size,FBC6BE15,keys
 Lords and Lies,loc_circumstance_story_spillway_02_title,1971B817,keys
 Low,loc_contracts_contract_complexity_easy,D2A08262,keys
 Low Profile,loc_talent_veteran_reduced_threat_after_combat_ability,6A142C22,keys
@@ -1014,6 +1182,8 @@ Lower Body,loc_inventory_title_slot_gear_lowerbody,3299FFF2,keys
 Lower Body,loc_item_type_gear_lowerbody,438BA6DD,keys
 Loyal Protector,loc_ability_ogryn_taunt_shout,58A5830B,keys
 Loyal Protector,loc_talent_ogryn_2_base_2,30675D74,keys
+Lucky Streak,loc_talent_broker_passive_non_crits_increase_crit,3C716908,keys
+Lucky Streak,loc_talent_ogryn_crit_damage_increase,EC3AF270,keys
 Lynchpin,loc_talent_ogryn_coherency_toughness_increase,E121AAFB,keys
 M1,loc_weapon_mark_shotgun_p5_m1,71D7E25F,keys
 MK IIIa,loc_weapon_mark_lasgun_p2_m1,E181430F,keys
@@ -1043,6 +1213,7 @@ Maelstrom Mission J-I-II-IV,loc_circumstance_flash_mission_18_title,BF7A7373,key
 Maelstrom Mission J-I-II-VI,loc_circumstance_flash_mission_19_title,DFFB1A0F,keys
 Maelstrom Mission X-XI-XII-G-H,loc_circumstance_flash_mission_14_title,7F0769C7,keys
 Maelstrom Mission XIII,loc_circumstance_six_one_flash_mission_01_title,BE3BD6F9,keys
+Mag-Locked,loc_talent_adamant_mag_strips,E8D4FF22,keys
 Magistrati Oubliette TM8-707,loc_mission_name_km_enforcer,28F48760,keys
 Malefic Momentum,loc_talent_psyker_kills_stack_other_weapon_damage,23BF2118,keys
 Malice,loc_achievement_difficulty_03,4DA8DCEC,keys
@@ -1060,10 +1231,12 @@ Martyrdom,loc_talent_zealot_2_base_1,B6381770,keys
 Martyrdom,loc_talent_zealot_martyrdom,15D87F95,keys
 Mass Revive,loc_dauntless_passive_assist_nearby_players_on_assist_player_name,F5C47C3A,keys
 Massacre,loc_talent_ogryn_crit_chance_on_kill,B46DB274,keys
+Master of Arms,loc_talent_adamant_weapon_handling,EF151097,keys
 Master-Crafted Shroudfield,loc_talent_zealot_increased_stealth_duration,AD0E421F,keys
 Matchmaking,loc_hud_presence_matchmaking,ED953E7C,keys
 Max Power Reached,loc_crafting_error_max_power,C993A329,keys
 Max Rarity reached.,loc_crafting_error_no_consecrate,1104C0C8,keys
+Maxed Out Chems,loc_talent_broker_keystone_chemical_dependency_sub_3,FDF59FED,keys
 Maximum Firepower,loc_talent_ogryn_leadbelcher_grant_cooldown_reduction,6E911941,keys
 Maximum Precision Bonus stacks are increased from {stacks_previous:%s} to {stacks_after:%s}.,loc_talent_psyker_mark_increased_max_stacks_description,781EAC6D,keys
 "Measure of Movement Speed, Sprint Speed, and Dodge distance bonus while the weapon is active.",loc_stats_display_mobility_stat_desc,2914746B,keys
@@ -1072,8 +1245,10 @@ Measure of the Damage and Stagger inflicted on enemies,loc_stats_display_power_s
 Measure of the explosion Damage.,loc_stats_display_explosion_damage_stat_desc,8050E26B,keys
 Measure of the explosion Radius.,loc_stats_display_explosion_stat_desc,86A8721C,keys
 Measure of the time it takes to Reload.,loc_stats_display_reload_speed_stat_desc,87757B51,keys
+Meatshield,loc_talent_ranged_toughness_damage_reduction_medium,7D2FB4BF,keys
 Mechanicus Power Sword,loc_weapon_family_powersword_p3_m1,8F21598E,keys
 Med Stimm,loc_pickup_pocketable_01,D66BF8A2,keys
+Medicae Servo-Skull,loc_talent_cryptic_servo_skull_inject_ally,9182C0FE,keys
 Medicae Station,loc_health_station,0D7F3E92,uk_cache
 Medicae Stations,loc_health_station_tutorial,2C3A624A,keys
 Medical Crate,loc_pickup_pocketable_medical_crate_01,EC7BCC9B,keys
@@ -1098,6 +1273,7 @@ Melee Weakspot hits make the enemy count as Staggered for {duration:%s}s.,loc_ta
 Melee Weapons,loc_glossary_term_melee_weapons,AB476A10,game_source
 Meltagun,loc_weapon_family_meltagun_p1_m1,5B1B4591,keys
 Mercantile HL-70-04,loc_mission_name_fm_armoury,7DD4086E,keys
+Mercy Kill,loc_talent_veteran_damage_increase_crit_chance,5CC9A40A,keys
 Metalfab 36,loc_zone_name_tank_foundry_short,B654A07F,keys
 Mettle,loc_talent_psyker_crits_regen_tougness_and_movement_speed,56D92A9D,keys
 Midnight Raid,loc_circumstance_player_journey_09_title,724E6519,keys
@@ -1250,6 +1426,7 @@ Moderate Salvage,loc_expeditions_pickup_currency_quality_medium,0AA5027E,keys
 Modified Grenade,loc_expeditions_pickup_description_big_grenade,48DDF7A4,keys
 Modifiers,loc_item_information_stats_title_modifiers,C1020946,game_source
 Moebian 21st,loc_havoc_armored_infected_name,268056A6,keys
+Moebian Conductor,loc_talent_cryptic_damage_on_ability,7A67E0CF,keys
 Moebian VIth Outpost,loc_cartel_outpost_full,FE3647CA,keys
 Moebian VIth Outpost,loc_cartel_outpost_short,46BDC4D0,keys
 Momentum,loc_trait_bespoke_toughness_recovery_on_multiple_hits,E4CB3EFD,keys
@@ -1257,7 +1434,9 @@ Monstrosities Damage Dealt,loc_stat_display_boss_damage_dealt,40DFFB34,keys
 Monstrosity Hunter,loc_talent_adamant_monster_hunter,BD4A689A,keys
 More Burst Limiter Overrides!,loc_talent_ogryn_increased_leadbelcher_chance,FE93DBDF,keys
 Mortis Trials,loc_horde_title,822EFA13,keys
+Motive Engine,loc_talent_cryptic_passive_cooldown_regen,F57F4B1C,keys
 Movement Speed Boost,loc_talent_movement_speed_low,F33149A6,keys
+Moving Target,loc_talent_broker_passive_increased_ranged_dodges,0158F675,keys
 "Moving grants you Momentum (Stacks {max_stacks:%s} times).
 
 When you Hit an Enemy, spend all Momentum, gaining {melee_attack_speed:%s} Melee Attack Speed, {ranged_attack_speed:%s} Ranged Attack Speed, and {damage_modifier:%s} Damage per Stack. Lasts {duration:%s}s.",loc_talent_zealot_quickness_desc,634BDCC4,keys
@@ -1287,7 +1466,10 @@ Needle Pistol,loc_weapon_family_needlepistol_p1_m1,7C20BA03,keys
 Needle Pistol,loc_weapon_family_needlepistol_p1_m2,5C6D670C,keys
 Neural Whip,loc_dauntless_ability_whip_name,B5AB0B9A,keys
 New Weekly Contracts are available,loc_notification_new_contract,89FFE8A2,keys
+Next Level,loc_talent_mechanic_next_level,A38157EB,keys
+Nice Try,loc_talent_broker_passive_parries_grant_crit_chance,7452D657,keys
 Night Mission,loc_expeditions_modifier_simple_theme_darkness,86780B64,keys
+Nimble,loc_talent_broker_passive_improved_dodges,322D89E8,keys
 No Escape,loc_talent_adamant_elite_special_kills_offensive_boost,6F331228,keys
 "No Guts, No Glory",loc_trait_bespoke_toughness_regen_on_punching_elites,5DA2FC91,keys
 No Lenience,loc_talent_adamant_exterminator_stack_during_activation,E3AA4980,keys
@@ -1296,6 +1478,8 @@ No Mercy for the Traitor!,loc_talent_zealot_3_passive_1,830D54B0,keys
 No Pushover,loc_talent_ogryn_blocking_reduces_push_cost,4594653E,keys
 No Respite,loc_trait_bespoke_stagger_count_bonus_damage,0D7DA51D,keys
 No Stopping Me!,loc_talent_ogryn_windup_is_uninterruptible,C63C5E99,keys
+No Survivors,loc_talent_ogryn_frag_bomb_bleed_name,38E306B2,keys
+No Sweat,loc_talent_ogryn_block_cost_reduction,3CEC94B3,keys
 Noble Prerogative,loc_circumstance_story_spillway_01_title,1BBC3D64,keys
 Non-Warp Ranged Critical Hits Quell {percent:%s} Peril.,loc_talent_psyker_ranged_crits_vent_desc,70CB8763,keys
 Non-Weakspot Hits grant {strength:%s} Weakspot Strength on next Weakspot Hit. {max_stacks:%s} Max Stacks.,loc_talent_adamant_stacking_weakspot_strength_desc,DA09F0CC,keys
@@ -1318,6 +1502,7 @@ Offline,loc_social_menu_player_online_status_offline,DE54B7D9,keys
 Ogryn,loc_class_ogryn_name,DEB216F4,keys
 Ogryn,loc_class_ogryn_title,E6BE00D6,keys
 Ogryn: Skullbreaker,loc_class_ogryn-skullbreaker_title,E6C4EAB7,keys
+Omnissian Recharge Litany,loc_talent_cryptic_multi_hits_restore_toughness,BDD7631C,keys
 On,loc_setting_checkbox_on,38E037BB,keys
 On,loc_settings_menu_on,2BBABB2A,keys
 "On Ability use, for {duration%s}s any Weakspot hits gain {power%s} Strength.
@@ -1333,6 +1518,7 @@ On My Target,loc_dauntless_passive_double_tag_co_strikes_name,1C49EB7D,keys
 "On Perfect Block, gain {damage:%s} Damage and {attack_speed:%s} Attack Speed for {duration:%s}s.",loc_talent_adamant_perfect_block_damage_boost_desc,D1AFE711,keys
 On Your Toes,loc_talent_veteran_weapon_switch_replenish_toughness,4D8F7E13,keys
 "On taking Damage, heal {damage_reduction:%s} of that Damage. Occurs over {time:%s}s.",loc_talent_zealot_heal_damage_taken_desc,C39C8D71,keys
+On the Brink,loc_talent_zealot_corruption_resistance_stacking,26F3F7C2,keys
 One Motion,loc_talent_veteran_reduce_swap_time,834FFCCA,keys
 One with the Warp,loc_talent_psyker_toughness_damage_reduction_from_warp_charge,96A29F5E,keys
 Only In Death Does Duty End,loc_talent_veteran_combat_ability_revives,9533A7E9,keys
@@ -1343,6 +1529,7 @@ Operations,loc_zone_name_operations_short,3844B5A4,keys
 Operative,loc_character_view_display_name,C220CC49,keys
 Operative Modifier,loc_glossary_talent_stat,68AFB5D3,keys
 Operative Selection,loc_hud_presence_main_menu,4A3AFA1F,keys
+Operative Talents,loc_talent_menu_tutorial_header_1,7B73C6BE,keys
 Opportunist,loc_trait_bespoke_armor_penetration_against_staggered,738F6C19,keys
 Options,loc_options_view_display_name,9AEA3B99,keys
 Ordained Ammunition,loc_dauntless_passive_increased_clip_size_name,6F9B6A25,keys
@@ -1350,12 +1537,16 @@ Other,loc_settings_menu_group_other_settings,44CDF9DC,keys
 Other Talents,loc_tactical_overlay_build_talents_other,0B50AE5B,game_source
 Out for Blood,loc_circumstance_player_journey_010_title,668AA946,keys
 Out for Blood,loc_talent_veteran_all_kills_replenish_toughness,E1EC88BF,keys
+Out of Pocket,loc_talent_zealot_reload_from_backstab,DE287263,keys
 Outgunned,loc_circumstance_plasma_smugglers_default_title,A1C2E3F7,keys
 Outgunned (Power Supply Interruption),loc_circumstance_plasma_smugglers_darkness_title,D6857244,keys
 Outgunned (Pox Gas),loc_circumstance_plasma_smugglers_toxic_gas_title,68C56480,keys
 Outgunned (Ventilation Purge),loc_circumstance_plasma_smugglers_ventilation_title,89267A56,keys
 Outgunned + Hunting Packs,loc_circumstance_plasma_smugglers_hunting_grounds_title,45B49204,keys
 Outgunned plus Hi-Intensity Shock Troop Gauntlet,loc_circumstance_plasma_smugglers_waves_of_specials_title,6FAEA192,keys
+Overcharge Transfer Lattice,loc_talent_cryptic_electrocution_defense,2E776114,keys
+Overcharged Arc Grenades,loc_talent_cryptic_arc_grenades_brittleness,514F9BC7,keys
+Overcharged Refraction Emitter,loc_talent_cryptic_force_field_duration_increase,1736BEA5,keys
 Overload,loc_explosion_on_overheat_lockout,1809B21C,uk_cache
 "Overloading through Perils of the Warp no longer knocks you down, but you still take the appropriate Corruption Damage.",loc_talent_psyker_alternative_peril_explosion_desc,893E4FE4,keys
 Overpowering Souls,loc_talent_psyker_empowered_ability_on_elite_kills,FAEA4485,keys
@@ -1371,6 +1562,7 @@ Passive,loc_glossary_talent_default,5677C2BD,keys
 Path of the Penitent,loc_dauntless_keystone_increased_ability_resource_regen_name,BD824F61,keys
 Path of the Preceptor,loc_dauntless_keystone_kills_restore_ability_resource_name,5DA70C67,keys
 Path of the Reliquarius,loc_dauntless_keystone_increased_ability_resource_name,724AEBD5,keys
+Patient Hunter,loc_talent_broker_keystone_vultures_mark_increased_duration,2C5BC480,keys
 Payback Time,loc_talent_ogryn_revenge_damage,B8069177,keys
 Penances,loc_achievements_view_display_name,339E0BBC,keys
 Penetrating Flame,loc_trait_bespoke_armor_rending_from_dot_burning,E02D8784,keys
@@ -1384,13 +1576,18 @@ Perfectionism,loc_talent_psyker_mark_increased_max_stacks,AF94AB08,keys
 Perfectionist,loc_talent_zealot_stealth_increased_damage,997E4534,keys
 Perform Special Attack,loc_weapon_special_objective,4CD61E8B,keys
 Peril,loc_ranged_warp_charge,9EDE28D4,keys
+Peril Equilibrium,loc_talent_psyker_weapon_attacks_peril_equilibrium,63ED565B,keys
 Peril Resistance,loc_talent_warp_charge_low,896FCEDE,keys
 Perilous Assault,loc_talent_psyker_force_staff_melee_attack_bonus,156DECB9,keys
 Perilous Combustion,loc_talent_psyker_elite_kills_add_warpfire,EFE217B7,keys
+Perils of the Warp,loc_talent_psyker_peril_passive,DAFBC14A,keys
 Perk,loc_item_type_perk,14451170,keys
 Phosphor Blast Pistol,loc_weapon_family_phosphor_pistol_p1_m1,82C751CF,keys
+Pick Your Targets,loc_talent_broker_ability_focus_sub_2,AF69E03A,keys
 Pick up {count:%d} {kind:%s},loc_contracts_task_label_collect_pickups,CF1BA080,keys
+Pickpocket,loc_talent_broker_passive_low_ammo_regen,F774BA92,keys
 Piercing Shots,loc_weapon_keyword_piercing_shots,85745E22,keys
+Piercing Sight,loc_talent_cryptic_precision_stance_crit_cleave,64749E8F,keys
 Pilgrimage,loc_character_early_life_dauntless_05_name,9DAC667C,keys
 Pin-Point Lash,loc_dauntless_ability_whip_focused_attacks_name,9BA91B8C,keys
 Pious Cut-Throat,loc_talent_zealot_backstab_kills_restore_cd,5BF093A5,keys
@@ -1410,6 +1607,7 @@ Plasma Gun,loc_weapon_family_plasmagun_p1_m2,5C41DC62,keys
 Plasma Guns,loc_class_selection_unique_weapon_veteran_ranged_1,95C33D4B,uk_cache
 Plasteel,loc_currency_name_plasteel,3D1781D7,game_source
 Plasteel Plates,loc_talent_adamant_plasteel_plates,EF3C0C4A,keys
+Pocket Toxin,loc_talent_broker_passive_blitz_inflicts_toxin,9F79E627,keys
 Point-Blank Barrage,loc_talent_ogryn_combat_ability_special_ammo,7E117AB1,keys
 Polish,loc_group_finder_language_polish,9F428461,uk_cache
 Portuguese,loc_group_finder_language_portuguese,A4BD5C4C,uk_cache
@@ -1420,12 +1618,17 @@ Power Falchion,loc_weapon_family_powersword_p2_m2,65427784,keys
 Power Matrix HL-17-36,loc_mission_name_lm_cooling,2B87A092,keys
 Power Maul,loc_weapon_family_ogryn_powermaul_p1_m1,FB9CA538,keys
 Power Output,loc_stats_display_power_output,E7D487A8,keys
+Power Overflow,loc_talent_cryptic_shared_toughness,43BEC6AB,keys
+Power Overload,loc_talent_cryptic_overload_keystone,C79E512B,keys
+Power Redistribution Uplink,loc_talent_cryptic_crits_grant_tdr,1E644149,keys
 Power Supply Interruption,loc_circumstance_darkness_title,155B89AF,keys
 Power Surge,loc_trait_bespoke_explosion_on_activated_attacks_on_armor,A96DBB8F,keys
 Power Switch,loc_interactable_power,AB8E92FA,uk_cache
 Power Sword,loc_weapon_family_powersword_p1_m1,15031F9D,keys
 Power Sword,loc_weapon_family_powersword_p1_m2,011852C3,keys
 Power Weapon,loc_weapon_keyword_power_weapon,FF787963,keys
+Powerdrive,loc_talent_cryptic_overload_keystone_abilities,BB01BBB3,keys
+Powered Assault,loc_talent_veteran_power_proficency,F0EC5DB0,keys
 Pox Burster,loc_achievements_117,88D4999A,uk_cache
 Pox Gas,loc_circumstance_toxic_gas_title,3EBD979F,keys
 Pox Gas (Tox Bomber),loc_circumstance_toxic_gas_cultist_grenadier_title,C7FD40DB,keys
@@ -1434,9 +1637,14 @@ Poxburster,loc_breed_display_name_chaos_poxwalker_bomber,AF175846,keys
 Poxwalker,loc_breed_display_name_chaos_poxwalker,B3631240,keys
 Poxwalker Spewer,loc_breed_display_name_poxwalker_spewer,16495DFE,keys
 Poxwalkers,loc_credits_view_poxwalkers_title,353BA961,game_source
+Practiced Deployment,loc_talent_broker_ability_stimm_field_sub_3,E8AC27B2,keys
+Practiced Efficiency,loc_talent_veteran_survivalist_passive,55EA75F0,keys
 Preacher,loc_archetype_specialization_zealot_maniac,854B23DD,keys
+Precinct Champion,loc_talent_adamant_restore_toughness_to_allies_on_combat_ability,5126447D,keys
 Precise,loc_weapon_keyword_accurate,96E6A606,keys
+Precision Combat Augurs,loc_talent_cryptic_next_hit_damage_on_dodge,CF9AE6F0,keys
 Precision Strikes,loc_talent_veteran_increased_weakspot_damage,C82BFB26,keys
+Precision Violence,loc_talent_broker_passive_restore_toughness_on_weakspot_kill,F58949F3,keys
 Precognition,loc_ability_psyker_overcharge_weakspot,17699256,keys
 Prescience,loc_ability_psyker_gunslinger_aura,23F5F870,keys
 Press the Advantage,loc_dauntless_passive_rending_on_weakspot_hit_name,27DCCEA0,keys
@@ -1446,18 +1654,24 @@ Previous Missions,loc_social_menu_roster_players_from_previous_missions,0BE74B2D
 Primary Act of Faith,loc_term_glossary_dauntless_ability_primary,A49864AC,keys
 Primary Action,loc_weapon_action_title_primary,8900F6B8,keys
 Primary Weapon,loc_inventory_title_slot_primary,727EC67D,keys
+Prime Target,loc_talent_zealot_elite_kills_empowers,B976E500,keys
 Priority Endowment,loc_talent_adamant_clip_size,DA3B1720,keys
+Priority Targets,loc_talent_adamant_exterminator_stamina_ammo,B423A4F8,keys
 Pristine Data Reliquary,loc_expeditions_pickup_loot_luggable_quality_high,3BFBEFDE,keys
+Probing Strikes,loc_talent_cryptic_chordclaw_quick_stab_combo,65665761,keys
 Probitor 1st Class,loc_havoc_militarium_rank_06,710644D7,keys
 Probitor 2nd Class,loc_havoc_militarium_rank_05,B52D10A4,keys
 Profane,loc_item_weapon_rarity_1,361D21C8,keys
 Progression,loc_class_progression_title,386D063D,keys
+Progressive Plating Matrix,loc_talent_cryptic_stacking_tdr,3D848475,keys
 "Projectiles from {talent_name:%s} now pierce additional targets.
 ",loc_talent_psyker_throwing_knives_pierce_description,392C597F,keys
 Promethium Barrel,loc_expeditions_pickup_explosive_luggable_01,87B08454,keys
 Prosecution Blow,loc_talent_adamant_crits_rend,E58EF98A,keys
 Protection Through Persecution,loc_dauntless_passive_ranged_specials_and_elite_kills_give_tdr_name,18881268,keys
 Protective Mantra,loc_dauntless_passive_power_level_and_damage_reduction_on_corruption_heal_name,57A96861,keys
+Protectorate Protocol,loc_talent_cryptic_disabled_allies_defense,45C3DE20,keys
+Providence,loc_talent_zealot_revive_speed,0E3F36DC,keys
 Psychic Leeching,loc_talent_psyker_empowered_chain_lightnings_replenish_toughness_to_allies,756C452B,keys
 Psychic Vampire,loc_talent_psyker_souls_on_kill_coop,302ABAE8,keys
 Psyker,loc_class_psyker_name,9EF033B3,keys
@@ -1465,10 +1679,16 @@ Psyker,loc_class_psyker_title,55B4BC30,keys
 Psyker: Psykinetic,loc_class_psyker-psykinetic_title,82624F99,keys
 Psykhanium,loc_mission_name_tg_basic_combat_01,67C1294F,keys
 Psykhanium,loc_training_ground_view,563EA9F8,keys
+Psykinetic Grip,loc_talent_psyker_increased_blitz_damage,4AC15B0D,keys
 Psykinetic's Aura,loc_talent_psyker_elite_kills_give_combat_ability_cd_coherency,11CF3850,keys
 Psykinetic's Wrath,loc_talent_psyker_2_combat,F79DD1BD,keys
 Pull the Lever,loc_objective_psykhanium_pull_power_lever_01_header,F6F7B252,game_source
 Pulverise,loc_talent_ogryn_bleed_on_bull_rush,335781C4,keys
+Pulverising Strikes,loc_talent_broker_ability_punk_rage_sub_2,FB15CB7E,keys
+Pumped Up,loc_talent_ogryn_damage_reduction_on_high_stamina_name,BD034D9A,keys
+Punching Above One's Weight,loc_talent_broker_passive_damage_vs_elites_monsters,E2641FAC,keys
+Punish Impiety,loc_talent_zealot_damage_after_heavy_attack,707EE4FE,keys
+Punish the Heretic,loc_talent_zealot_blocking_increases_damage_of_next_melee,57FF8801,keys
 Punishing Fire,loc_trait_bespoke_shot_power_bonus_after_weapon_special_cleave,E215D96E,keys
 Punishing Neural Whip,loc_dauntless_ability_whip_brittleness_name,F95D2F22,keys
 Punishing Shot,loc_talent_dauntless_passive_weakspot_toughness,BD082E64,keys
@@ -1478,11 +1698,13 @@ Puppet Master,loc_talent_psyker_coherency_size_increase,3D9CAF6E,keys
 "Purchase items with Aquilas. The stock is always changing, so be sure to check in frequently.",loc_store_view_display_name_description,537750A4,keys
 Purgation Flamer,loc_weapon_family_flamer_p1_m1,3A1829FC,keys
 Purgation Snare,loc_expeditions_pickup_description_motion_detection_mine_fire,C74DA294,keys
+Purgator Servo-Skull,loc_talent_cryptic_servo_skull_flamethrower,DFC8746F,keys
 Purgatus Push,loc_talent_dauntless_passive_burn_on_push,23EC9DF5,keys
 Purge and Purify,loc_circumstance_player_journey_02_title,1B089A6F,keys
 Purge the Unclean,loc_talent_zealot_3_passive_2,57C6F92B,keys
 Purifying Flame,loc_dauntless_passive_burn_on_melee_hit_name,5FB84838,keys
 Purifying Fumes,loc_dauntless_ability_holy_grenade_cleanse_name,7671334D,keys
+Purifying Hatred,loc_talent_zealot_dmg_vs_burning_electrocuted,9B5165A8,keys
 Purloin Providence,loc_talent_psyker_mark_kills_can_vent,C9B1EE8E,keys
 Pus-hardened Skin,loc_havoc_tougher_skin_name,BD293EBC,keys
 Pushing Enemies restores one stack of {talent_name:%s}.,loc_talent_ogryn_carapace_armor_add_stack_on_push_desc,60AC22BF,keys
@@ -1493,6 +1715,7 @@ Quell Speed,loc_stats_display_vent_speed,2B10D40A,keys
 Quell {warpcharge_vent:%d} Peril & Stagger enemies in front of you.,loc_talent_psyker_2_combat_description,32ED4934,keys
 Quelling,loc_end_of_round_psyker_001,25EEF9D7,uk_cache
 Quick Shards,loc_talent_psyker_throwing_knives_reduced_cooldown,55E1656B,keys
+Quick and Deadly,loc_talent_broker_passive_close_range_damage_on_dodge,D3130281,keys
 "Quick to use Grenade that staggers enemies.
 
 Every {num_kills:%s} Kills at Close Range generate {num_charges:%s} Grenade(s).
@@ -1502,12 +1725,14 @@ Quickdraw Stub Revolver,loc_weapon_family_stubrevolver_p1_m1,BA07E817,keys
 Quickdraw Stub Revolver,loc_weapon_family_stubrevolver_p1_m2,8B0762E9,keys
 Quietude,loc_talent_psyker_toughness_from_vent,742E490A,keys
 Quit Game,loc_quit_game_display_name,3BE1501E,keys
+Rad-Sink,loc_talent_cryptic_stacking_ranged_damage,237B28E6,keys
 Ragers,loc_breed_berzerker_generic_name,7F5DA2CC,keys
 Raid,loc_mission_type_01_name,25A6B337,keys
 Railroaded,loc_circumstance_player_journey_01_title,798FD2AF,keys
 Rampage,loc_trait_bespoke_increased_melee_damage_on_multiple_hits,AB832D02,uk_cache
 Rampage!,loc_talent_broker_ability_punk_rage,B37505A2,keys
 Rampaging Enemies,loc_havoc_bolstering_enemies_name,B24F55E2,keys
+Ramping Backstabs,loc_talent_broker_passive_ramping_backstabs,D0970AFD,keys
 Range,loc_stats_display_range_stat,36469D55,keys
 Ranged,loc_setting_ranged,29575DA3,game_source
 Ranged Attacks,loc_glossary_term_ranged_attacks,377DD245,game_source
@@ -1526,6 +1751,10 @@ Rarity,loc_inventory_item_grid_sort_title_rarity,0D0C2CFC,game_source
 Rating lower than,loc_discard_items_view_rating_lower,599E4F5B,keys
 Ravage,loc_weapon_keyword_sawing,09DE5A4A,keys
 Razor-Jaw Augment,loc_talent_adamant_dog_pounces_bleed_nearby,FD617D6E,keys
+Reactive Counter,loc_talent_ogryn_block_increases_power_name,33B0B96B,keys
+Reactor Coil Recharge,loc_talent_cryptic_weakspot_kills_grant_power,44336D2E,keys
+Readiness Doctrines,loc_talent_cryptic_precision_stance_reload_speed_delayed,869D4170,keys
+Ready to Engage,loc_talent_veteran_combat_ability_wields_and_reloads_secondary_weapon,118B9491,keys
 Reality Anchor,loc_ability_psyker_overcharge_reduced_warp_charge,ED1671B1,keys
 Reaper,loc_breed_display_name_chaos_ogryn_gunner,6782F26C,keys
 Reassuringly Accurate,loc_trait_bespoke_toughness_on_crit_kills,F59C278D,keys
@@ -1539,15 +1768,20 @@ Recover Relics,loc_objective_side_mission_consumable_header,23854192,keys
 Recover Scriptures,loc_objective_side_mission_tome_header,16E34A0D,keys
 "Recover {toughness:%s} toughness when hitting an enemy with a heavy attack, based on charge time.",loc_trait_bespoke_toughness_on_hit_based_on_charge_time_desc,B386C76E,keys
 Redirect Fire!,loc_talent_veteran_improved_tag_dead_coherency_bonus,16F9E496,keys
+Redline Capacitors,loc_talent_cryptic_power_generation,765C4C20,keys
 Redoubled Zeal,loc_talent_zealot_dash_has_more_charges,973B6F3C,keys
 Refill Ammo,loc_pickup_deployable_ammo_crate_01,7FB5AADF,keys
 Refinery Delta-17,loc_mission_name_hm_strain,EC8B687C,keys
 Refreshed Dodge Efficiency on Weak Spot Hit.,loc_trait_bespoke_dodge_count_reset_on_weakspot_hit_desc,08365BF8,keys
+Regained Posture,loc_talent_broker_passive_stamina_on_successful_dodge,296A3AB9,keys
 Regen,loc_player_stats_element_stat_title_stamina_regen,B2825678,uk_cache
 Regen Rate,loc_player_stats_element_stat_title_toughness_regen_rate,84496064,uk_cache
+Regulation,loc_talent_adamant_stance_damage,2A2DB5C3,keys
 Relay Station,loc_interactable_lever_small_rotate_antenna_03,94F24A50,uk_cache
 Relay Station TRS-150,loc_mission_name_dm_propaganda,BD5BA486,keys
+Relentless,loc_talent_veteran_combat_ability_outlined_kills_extends_duration,C5F1FE50,keys
 Relentless Barrage,loc_dauntless_passive_cleave_ranged_reload_name,4F58E58C,keys
+Relentless Fervor,loc_talent_zealot_dodge_improvements,BC4195B7,keys
 Relic,loc_pickup_side_mission_consumable_01,9B41E691,keys
 Relic Blade,loc_weapon_family_powersword_2h_p1_m1,8860ADDB,keys
 Relic Blade,loc_weapon_family_powersword_2h_p1_m2,94AF3A54,keys
@@ -1566,6 +1800,7 @@ Remote Detonation,loc_talent_ability_detonate,C6CB4EEE,keys
 Rending Boost,loc_talent_armor_pen_low,0F32D9D2,keys
 Rending Shockwave,loc_trait_bespoke_rend_armor_on_aoe_charge,8AF2F9EE,keys
 Rending Strikes,loc_talent_veteran_rending_bonus,85EF3EFB,keys
+Renewed Through Retribution,loc_talent_psyker_throwing_knives_combat_ability_recharge,1B54A771,keys
 Repair,loc_mission_type_07_name,C962C76E,keys
 "Replenish all Toughness and enter Stealth for {duration:%s}s, gaining {movement_speed:%s} Movement Speed. Leaving Stealth Suppresses nearby Enemies. Attacking makes you leave Stealth.
 
@@ -1616,27 +1851,41 @@ Replenish {toughness_amount:%s} Toughness.,loc_talent_buff_toughness_on_stimm,75
 Base Cooldown {cooldown:%s}s.",loc_talent_veteran_combat_ability_stagger_nearby_enemies_description,E3FF1400,keys
 Request to join your Strike Team,loc_party_request_to_join_header,99F02393,keys
 Requisition Weapons & Curios,loc_credits_vendor_view_option_buy,0392090A,keys
+Reset all,loc_talent_menu_action_clear_all_points,71D9A83B,keys
+Reset all,loc_talent_menu_popup_clear_all_button_label,5981F31A,keys
+Reset all Talents,loc_talent_menu_popup_clear_all_points_title,73B8A359,keys
 Reset to default settings,loc_settings_menu_reset_to_default,7D46CFF7,keys
+Residual Current Buffer,loc_talent_cryptic_tdr_based_on_charge,F6F0D3F8,keys
 Resolute,loc_dauntless_passive_melee_faith_scaling_name,64F5B4E3,keys
 Restart required,loc_popup_settings_require_restart_header,ECAE7D6B,keys
+Restoration Protocol,loc_talent_cryptic_precision_stance_toughness_suppression,1BEFB0F8,keys
+Restorative Verses,loc_talent_zealot_martyrdom_toughness_modifier,71808FB8,keys
 Restore Settings,loc_popup_header_settings_reset_default,5D5A06FA,keys
 Restored by Violence,loc_dauntless_passive_toughness_on_hit_name,612435B0,keys
 Restoring Faith,loc_talent_zealot_heal_damage_taken,A90F2F4A,keys
+Resurgence,loc_talent_cryptic_coherency_regen_aura,82E9B3CE,keys
+Retaliation Knock-back,loc_talent_broker_passive_push_on_damage_taken,A406EDC9,keys
+Retaliatory Defence,loc_talent_zealot_stamina_on_block_break,2DB26B4B,keys
 Retaliatory Force,loc_talent_adamant_perfect_block_damage_boost,70A444B4,keys
+Retribution Conduit,loc_talent_cryptic_damage_vs_electrocuted_based_on_charge,D9D4B1F5,keys
 Retributor's Stance,loc_talent_zealot_quickness_toughness_per_stack,AF56F063,keys
 Reverberations of Faith,loc_dauntless_keystone_radiance_linger_name,AC346823,keys
 Revered,loc_item_weapon_rarity_2,8C73CE61,keys
 Revered Reliquae,loc_dauntless_keystone_spell_slinger_extra_ability_resource_name,9E5A5536,keys
 Revitalising Aura,loc_dauntless_keystone_radiance_toughness_stamina_name,417A1918,keys
 Revives,loc_stat_display_revives,17A067E9,keys
+Revivify,loc_talent_zealot_until_death_ability_cooldown,D9EDA6EA,keys
 Right,loc_alias_view_right,1E65F6C3,game_source
 Right Arrow,loc_keyboard_input_arrow_right,40B9D1F9,keys
 Righteous Fury,loc_dauntless_passive_damage_on_melee_multi_hit_name,41F4F085,keys
 Righteous Warrior,loc_talent_zealot_fanatic_rage_improved,4AE53808,keys
 Rinda Karnak,loc_breed_display_name_renegade_twin_captain_two,ED688785,keys
+Riot Protocols,loc_talent_adamant_increased_damage_vs_horde,C57DD440,keys
+Riposte,loc_talent_zealot_stacking_melee_damage_after_dodge,65E38FC5,keys
 Ripper Gun,loc_weapon_family_ogryn_rippergun_p1_m1,DB110980,keys
 Ripper Gun,loc_weapon_family_ogryn_rippergun_p1_m2,90A6E893,keys
 Ripper Gun,loc_weapon_family_ogryn_rippergun_p1_m3,1FCA2076,keys
+Risen,loc_talent_zealot_resist_death_recuperate,95780E03,keys
 Rising Heat,loc_trait_bespoke_power_bonus_scaled_on_heat,D4F69CB8,keys
 Rodin Karnak,loc_breed_display_name_renegade_twin_captain,08F5BCC8,keys
 "Rodin Karnak, Prophet of Decay",loc_breed_display_name_renegade_wizard_spillway,4BCA394E,keys
@@ -1662,6 +1911,8 @@ Sainted Fury,loc_dauntless_keystone_spell_slinger_improved_attack_mode_name,59FA
 Sainted Gunslinger,loc_talent_zealot_increased_reload_speed_on_melee_kills,C3DD4060,keys
 Sainted Reliquae,loc_dauntless_keystone_spell_slinger_name,41964624,keys
 Salvage,loc_expeditions_currency_name_hud,20C6B54C,keys
+Salvation Doctrine,loc_talent_cryptic_revive_speed_and_dr,06F7094A,keys
+Sample Collector,loc_talent_broker_passive_stimm_cd_on_kill,C7530A4C,keys
 Sanctification,loc_term_glossary_dauntless_holy_debuff,A6AB2D12,keys
 Sanctification Blast,loc_dauntless_ability_holy_grenade_condemning_name,B8484851,keys
 Sanctification Grenade,loc_dauntless_ability_holy_grenade_name,9460BF17,keys
@@ -1676,6 +1927,7 @@ Sanctuary,loc_talent_psyker_force_field_grants_toughness,E330A9D7,keys
 Sapper Shovel,loc_weapon_family_combataxe_p3_m1,57378755,keys
 Sapper Shovel,loc_weapon_family_combataxe_p3_m2,38028D86,keys
 Sapper Shovel,loc_weapon_family_combataxe_p3_m3,977C80DD,keys
+Satiated Steel,loc_talent_cryptic_chordclaw_capacitance_restoration,19578F15,keys
 Saves,loc_stat_display_saves,41D651CB,keys
 Saw the Light,loc_character_early_life_dauntless_03_name,2603324C,keys
 Scab,loc_contract_task_enemy_type_renegade,55BFE926,game_source
@@ -1699,6 +1951,7 @@ Scourge,loc_talent_zealot_bleed_melee_crit_chance,BC085CDC,keys
 Scrier's Gaze,loc_talent_psyker_combat_ability_overcharge_stance,B664D880,keys
 Scriptures,loc_pickup_side_mission_pocketable_02,14947AB5,keys
 Searching for players,loc_group_finder_status_panel_title,393935B6,keys
+Seasoned Marksman,loc_talent_adamant_no_movement_penalty,AE7898B7,keys
 Second Curio,loc_inventory_title_slot_attachment_2,D011FCD2,keys
 Second Wind,loc_talent_zealot_toughness_on_dodge,0B5BA976,keys
 Secondary Act of Faith,loc_term_glossary_dauntless_ability_secondary,E25A206C,keys
@@ -1714,9 +1967,12 @@ Selecting this Ability locks all other Abilities.,loc_talent_mechanic_exclusive_
 Selecting this Aura locks all other Auras.,loc_talent_mechanic_exclusive_aura,348F1D87,keys
 Selecting this Blitz locks all other Blitzes.,loc_talent_mechanic_exclusive_tactical,9E554E03,keys
 Selecting this Keystone locks all other Keystones.,loc_talent_mechanic_exclusive_keystone,15A5130E,keys
+Sequenced Charge,loc_talent_cryptic_strength_on_charge_gain,6E7CD3D3,keys
 Sergeant Major Morrow,loc_npc_full_name_sergeant_a,486050E5,keys
 Serrated Blade,loc_talent_veteran_hits_cause_bleed,370E935F,keys
 Serrated Maw,loc_talent_adamant_dog_applies_brittleness,F882D8E5,keys
+Servo-Core Recharge Engine,loc_talent_cryptic_weakspot_kills_restore_toughness,BD0B9FE9,keys
+Servo-Sinew Surge,loc_talent_cryptic_dissector_finesse,A5D94F72,keys
 Servo-Skull,loc_talent_cryptic_servo_skull,A5B45CEA,game_source
 Servo-Triggered Mine,loc_expeditions_pickup_description_motion_detection_mine_explosive,84D42799,keys
 Shambling Pyres,loc_havoc_common_minion_on_fire_name,3AB11D4F,keys
@@ -1739,6 +1995,7 @@ Shock Maul and Suppression Shield,loc_weapon_family_powermaul_shield_p1_m1,C1EE8
 Shock Maul and Suppression Shield,loc_weapon_family_powermaul_shield_p1_m2,4F2444E1,keys
 Shock Troop Gauntlet,loc_circumstance_waves_of_specials_title,16EB061B,keys
 Shock Trooper,loc_talent_veteran_no_ammo_consumption_on_lasweapon_crit,19D88433,keys
+Shockline Breach Protocol,loc_talent_cryptic_pushing_grants_cleave,53810570,keys
 Shotgun,loc_weapon_family_shotgun_p5_m1,F6B730B2,keys
 Shotgunners,loc_breed_shocktrooper_generic_name,BEDF5AF6,keys
 Show,loc_player_stats_element_interaction_show,02977219,uk_cache
@@ -1747,8 +2004,10 @@ Shredder Autopistol,loc_weapon_family_autopistol_p1_m1,9829B93E,keys
 Shredder Frag Grenade,loc_talent_veteran_grenade_apply_bleed,1DECDC88,keys
 Shrine of the Omnissiah,loc_crafting_view,6E058287,keys
 Shroudfield,loc_ability_zealot_stealth,E94FD822,keys
+Shrug It Off,loc_talent_ogryn_movement_boost_on_ranged_damage_name,534F0D5C,keys
 Signature Weapons,loc_class_selection_specialization_class_defining_weapons_title,5CA1E005,keys
 Silo Cluster 18-66/a,loc_mission_name_dm_stockpile,E951B023,keys
+Simple Minded,loc_talent_ogryn_corruption_resistance_name,C147793D,keys
 Single Tap Tag,loc_setting_com_wheel_single_tap,74D850D3,keys
 Sire Darius Melk,loc_npc_full_name_contract_vendor_a,DF277106,keys
 Sire Melk's Requisitorium,loc_contract_view_intro_title,0E4B56A6,keys
@@ -1763,7 +2022,10 @@ Skitarius,loc_class_cryptic_name,CE63BED1,keys
 Skitarius,loc_class_cryptic_title,DA82C9BC,keys
 Skull Weight,loc_interactable_skull_weight,77B7283C,uk_cache
 Slam,loc_talent_ogryn_melee_stagger,8C49E966,keys
+Slaughter Protocol,loc_talent_cryptic_toughness_replenishment_on_kill_bonus,70DDE31F,keys
+Slice and Dice,loc_talent_cryptic_chordclaw_consecutive_bonus,9CF4CD86,keys
 Sliding increases Sprint Speed by {speed:%s} for {duration:%s}s. Kills restore {stamina:%s} Stamina. {cd:%s}s Cooldown.,loc_talent_adamant_sprinting_sliding_description,1469331E,keys
+Slippery Customer,loc_talent_broker_passive_dodge_melee_on_slide,ABB5FDD2,keys
 Slow Movement Benefits,loc_dauntless_passive_power_level_and_tdr_on_movement_speed_name,ABF2D112,keys
 Slow and Steady,loc_trait_bespoke_toughness_on_hit_based_on_charge_time,5FAFA09D,keys
 Smash 'Em!,loc_talent_ogryn_toughness_on_single_heavy,3757286D,keys
@@ -1777,6 +2039,7 @@ Social,loc_social_view_display_name,D1924E87,keys
 Soften Them Up,loc_talent_ogryn_targets_recieve_damage_increase_debuff,133DE1C0,keys
 Solidity,loc_talent_psyker_increased_vent_speed,CAB0DA20,keys
 "Some weapons have a powerful {#color(216,237,190)}Special Attack{#reset()}. Others have a {#color(216,237,190)}Special Ability{#reset()} that changes their next attack.",loc_weapon_special_desc,9C76808B,keys
+Soul Regeneration,loc_talent_psyker_souls_restore_cooldown_on_ability,7223CF1F,keys
 Souldrinker,loc_talent_psyker_nearby_soulblaze_reduced_damage,FCE15218,keys
 Soulguilt Scan,loc_talent_adamant_stacking_weakspot_strength,AD4F22E4,keys
 Soulstealer,loc_talent_psyker_toughness_on_warp_kill,F5EAC803,keys
@@ -1793,8 +2056,11 @@ Special Attacks gain {stagger:%s} Stagger and ignore Hit Mass Bonus from Armour.
 Special Issue Ammo,loc_interactable_luggable_ammo,F86764DE,keys
 Special Melee Attack,loc_weapon_special_special_attack,E84887C6,keys
 Specialists Killed,loc_stat_display_specials_killed,DF0AE4B0,keys
+Speedloader,loc_talent_broker_passive_reload_speed_on_close_kill,E3392D09,keys
 Spending Stamina replenishes {toughness:%s} Toughness over {time:%s}s.,loc_talent_adamant_stamina_regens_toughness_description,557D9510,keys
 Spillway,loc_mission_name_spillway,6C09CE95,keys
+Splash Damage,loc_talent_broker_passive_toxin_spread_on_kills,7AA99C8A,keys
+Spray and Slay,loc_talent_ogryn_ranged_improves_melee,49B80F06,keys
 Spread Reduction,loc_dauntless_passive_spread_decrease_name,EE683653,keys
 Spreadshot,loc_weapon_keyword_spread_shot,01C22E5D,keys
 St Messelina's Vessel,loc_character_early_life_dauntless_02_name,BB93AD26,keys
@@ -1818,13 +2084,16 @@ Stances,loc_inventory_title_slot_animation_end_of_round,30AC192C,keys
 Ranged Weakspot hits lets you move without losing stacks for {grace_time_hit:%s}s. Ranged Weakspot kills also grant a stack of Focus, and let you move without losing stacks for {grace_time:%s}s.
 
 Each stack of Focus grants {power:%s} Ranged Finesse Power, and {reload_speed:%s} Reload Speed.",loc_talent_veteran_snipers_focus_description,D43E2EC2,keys
+Static Capacitor Drain,loc_talent_cryptic_overload_keystone_permastack,273F2585,keys
 Stay Close!,loc_talent_ogryn_toughness_regen_aura,E1D180E7,keys
 Steady Grip,loc_talent_ogryn_toughness_regen_while_bracing,E009E53E,keys
 Stealth Duration is increased to {duration_2:%s}s.,loc_talent_zealot_increased_stealth_duration_description,98E2B480,keys
+Sticky Hands,loc_talent_broker_passive_reduce_swap_time,AC99C027,keys
 Stimm Component,loc_stimm_lab_recipe,6B378D8E,game_source
 Stimm Lab,loc_broker_stimm_builder_view_display_name,0C5A5CCD,keys
 Stimm Supply,loc_talent_broker_ability_stimm_field,56107528,keys
 Stirring Rhetoric,loc_dauntless_aura_base_name,8167F00F,keys
+Stoked Rage,loc_talent_broker_keystone_adrenaline_junkie_sub_3,6D1091F8,keys
 Stolen Rations,loc_circumstance_stolen_rations_core_default_title,D5BFDA08,keys
 Stolen Rations (Angry Ogryns),loc_circumstance_stolen_rations_recover_default_title,CD7CC04E,keys
 "Stolen Rations (Hi-Intensity Shock Troop Gauntlet, Starvation Riots)",loc_circumstance_stolen_rations_destroy_waves_of_specials_title,47D969C5,keys
@@ -1837,6 +2106,7 @@ Stolen Rations (Starvation Riots),loc_circumstance_stolen_rations_destroy_defaul
 Stomping Boots,loc_talent_ogryn_toughness_on_bull_rush,97FF0C1F,keys
 Stopping Power,loc_stats_display_power_stat,15A800A7,keys
 Street Smarts,loc_talent_adamant_dodge_improvement,EA92CDDA,keys
+Street Tough,loc_talent_broker_passive_knockback_on_taking_melee_damage,E7B80789,keys
 Strength in Congregation,loc_dauntless_passive_toughness_share_name,16702D9E,keys
 Strength of the Weapon's Damage over Time (DoT) effects.,loc_stats_display_burn_stat_desc,79903BFE,keys
 Strike,loc_mission_type_05_name,D6A26700,keys
@@ -1844,26 +2114,37 @@ Strike Down,loc_talent_adamant_melee_attacks_on_staggered_rend,F2249181,keys
 Strike Team,loc_main_menu_warband_count,ACC0F346,keys
 Strike Team,loc_social_menu_roster_view_display_name,827C8E9B,keys
 Strike Team Invitation,loc_social_party_invite_received_header,78258C51,keys
+Strike True,loc_talent_ogryn_weakspot_damage,D427F84F,keys
 Strikedown,loc_weapon_keyword_smiter,F9564EDB,keys
 Stronger Pushes,loc_dauntless_passive_increase_push_impact_on_follow_up_push_name,E3A57F14,keys
 Strongest!,loc_talent_ogryn_carapace_armor_add_stack_on_push,28CDA661,keys
+Strongman,loc_talent_ogryn_damage_reduction_after_elite_kill_name,6839065A,keys
+Structural Damage,loc_talent_broker_passive_melee_apply_brittleness,A0AD6AAA,keys
 Stun Grenade,loc_ability_shock_grenade,9BFD0B69,keys
 Subductor Shotpistol and Riot Shield,loc_weapon_family_shotpistol_shield_p1_m1,C578536D,keys
+Sun Gunner,loc_talent_veteran_plasma_proficency,89D65146,keys
 Sunder,loc_trait_bespoke_infinite_armor_cleave_on_activated_attacks,C2BA97F2,keys
 Supercharge,loc_trait_bespoke_armor_rend_on_activated_attacks,EDE57171,keys
+Superior Defence Engrams,loc_talent_cryptic_ranged_stacking_toughness,24E5786C,keys
+Superior Tracking Litanies,loc_talent_cryptic_no_braced_movement_penalty,15BE39AE,keys
 "Superior-Grade
 Tech-Remnants",loc_expeditions_pickup_loot_quality_high,756CFBFA,keys
 Superiority Complex,loc_talent_veteran_increase_damage_vs_elites,2B206EFD,keys
 Suppress Enemies,loc_suppression_objective_1,B3137F66,game_source
 Suppression,loc_weapon_stats_display_suppression,6CB84702,game_source
+Suppression Boost,loc_talent_suppression_low,56B36A92,keys
 Suppression Force,loc_talent_adamant_staggered_enemies_deal_less_damage,55F60CA1,keys
 Suppression Protocols,loc_talent_adamant_hitting_multiple_gives_tdr,9F1031C7,keys
 Suppressive Abilities,loc_dauntless_passive_aoe_suppression_on_ability_usage_name,682DE932,keys
 Suppressive Faith,loc_dauntless_passive_aoe_suppression_on_ability_resource_consumption_name,9ADCE595,keys
+Sureshot Cogitator Sync,loc_talent_cryptic_weakspot_damage,B4767D95,keys
 Surety of Arms,loc_talent_psyker_reload_speed_warp,D9A5F4A2,keys
+Surge-Extension,loc_talent_cryptic_power_generation_one_more_charge,E4547A36,keys
+Surgical,loc_talent_zealot_stacking_weakspot_power,18BA022A,keys
 Surprise Attack,loc_talent_veteran_damage_bonus_leaving_invisibility,3080E8A6,keys
 Survivalist,loc_talent_veteran_elite_kills_grant_ammo_coop_improved,828D045A,keys
 Sustained Assault,loc_talent_zealot_increased_damage_stacks_on_hit,CE6FA468,keys
+Sustained Assault Doctrine,loc_talent_cryptic_stacking_melee_damage,062AF30D,keys
 "Swaps to and reloads your Ranged Weapon, entering {talent_name:%s} for {duration:%s}s. For the duration, you count as Dodging against Ranged Attacks, Sprinting costs no Stamina, and you gain {sprint_movement_speed:%s} Sprint Speed.
 
 While the ability is active, reloading your weapon does not reduce your Ammo Reserve.
@@ -1873,10 +2154,12 @@ Base Cooldown: {cooldown:%s}s.",loc_talent_broker_ability_focus_desc,A131B118,ke
 
 Base Cooldown: {cooldown:%s}s",loc_talent_ogryn_combat_ability_special_ammo_desc,DC20B1AD,keys
 Swift Certainty,loc_talent_zealot_improved_sprint,8CBAB771,keys
+Swift Endurance,loc_talent_broker_passive_stamina_grants_atk_speed,0D4F0D6B,keys
 Swift Exorcism,loc_talent_zealot_2_base_4,BAE285CB,keys
 Swift Response,loc_dauntless_ability_syringe_dash_name,6F57C927,keys
 Swiftstrike,loc_weapon_keyword_very_fast_attack,317A4121,keys
 Syphon,loc_trait_bespoke_regain_toughness_on_multiple_hits_by_weapon_special,BCF9C4BE,keys
+System Shock,loc_talent_cryptic_electrocution_applies_brittleness,78199F16,keys
 Tab,loc_keyboard_input_tab,E4965504,keys
 Tactical Awareness,loc_talent_veteran_elite_kills_reduce_cooldown,3A17B4F8,keys
 Tactical Axe,loc_weapon_family_combataxe_p2_m1,D178258E,keys
@@ -1894,16 +2177,19 @@ Tainted Sacrament (Pox Gas),loc_circumstance_skulls_guns_gas_title,C47D64AE,keys
 Tainted Sacrament (Shock Troop Gauntlet),loc_circumstance_skulls_guns_waves_of_specials_title,AE65A33E,keys
 Tainted Sacrament (Ventilation Purge),loc_circumstance_skulls_guns_ventilation_title,39F8B578,keys
 Tainted Skull,loc_tainted_skull_pickup,000F307B,game_source
+Talent Points,loc_talent_talent_points,250E9A54,keys
 Talents,loc_talent_view_display_name,F93E51EC,keys
 Talents,loc_talents_view_display_name,C652E220,keys
 Tancred Bastion,loc_character_commendations_07_name,C9F8C096,game_source
 Target Down!,loc_talent_veteran_improved_tag_dead_bonus,76B4CA1D,keys
 Target Neutralised,loc_talent_adamant_elite_special_kills_replenish_toughness,E8D1B55A,keys
+Target Prioritization Psalms,loc_talent_cryptic_specials_marking,08E4CC0D,keys
 Target Priority,loc_talent_adamant_increased_damage_to_high_health,C8D87CAA,keys
 Target Selection,loc_talent_adamant_pinning_dog_elite_damage,2A3CBA7C,keys
 "Target receives up to {stacks:%s} Stacks of {rending:%s} Brittleness, scaling with charge time of Secondary Attack. Debuff lasts for {time:%s} seconds and can have a maximum of {max_stacks:%s} stacks.",loc_trait_bespoke_rend_armor_on_aoe_charge_desc,DCCA8F09,keys
 Target receives {stacks:%s} Stacks of {rending:%s} Brittleness on direct projectile hit. Debuff lasts for {time:%s} seconds and can have a maximum of {max_stacks:%s} stacks.,loc_trait_bespoke_armor_rend_on_projectile_hit_desc,42048F77,keys
 Target the Weak,loc_talent_adamant_staggered_enemies_take_more_damage,E1845001,keys
+Target-Neutralization Feedback,loc_talent_cryptic_stun_suppression_immune,D14EC87D,keys
 Targeted Brutality,loc_talent_adamant_charge_cooldown_name,0C2DD4DB,keys
 Targeted Toxin,loc_talent_broker_passive_reduced_damage_by_toxined,78D6F9F3,game_source
 Targets Acquired,loc_talent_adamant_forceful_ranged,C6A4C517,keys
@@ -1918,6 +2204,7 @@ Tentacled Poxwalker,loc_breed_display_name_chaos_mutated_poxwalker,F70AC481,keys
 Terminal Decree,loc_talent_adamant_bullet_rain_toughness,6B0EB0F7,keys
 Terminus Warrant,loc_talent_adamant_bullet_rain,0A84B343,keys
 Terror in the Dark,loc_circumstance_darkness_twins_solo_title,E8FB20C4,keys
+That One Didn't Count,loc_talent_ogryn_replenish_rock_on_miss_name,0C11B8C8,keys
 The Best Defence,loc_talent_ogryn_toughness_on_multiple,877BAA01,keys
 The Bigger they Are ...,loc_talent_ranger_volley_fire_big_game_hunter,10C563CD,keys
 The Blight Spreads,loc_havoc_enemies_corrupted_name,F9D86580,keys
@@ -1951,6 +2238,7 @@ The Saint,loc_personality_name_dauntless_1,10D8EF32,keys
 The Soldier,loc_personality_name_dauntless_2,F40D30DD,keys
 The Sopp,loc_dam_transition_short,136CAC7E,keys
 The Survivor,loc_personality_name_dauntless_4,AA008362,keys
+The Sweet Spot,loc_talent_broker_passive_increased_weakspot_damage,3F4DF881,keys
 The Tancred Bastion,loc_mission_name_prologue,72809F9F,keys
 The Theatre of Castigation,loc_horde_island_rooftops_name,1908265E,keys
 The Theatre of Humility,loc_horde_island_void_name,343AC889,keys
@@ -1969,9 +2257,11 @@ Theatre of Castigation,loc_location_horde_island_rooftops_full,15995EF9,uk_cache
 Theatre of Humility,loc_location_horde_island_void_full,5C64CEBD,uk_cache
 Thermal Resistance,loc_stats_display_heat_management,0E36A79E,keys
 Thick Skin,loc_talent_ogryn_2_base_3,277672AA,keys
+Thick of the Fray,loc_talent_ogryn_special_ammo_movement,84058E0E,keys
 Third Curio,loc_inventory_title_slot_attachment_3,8C05223B,keys
 This Talent will lock some other Talents.,loc_talent_mechanic_mutually_exclusive,5554DEB2,keys
 Threat,loc_setting_com_wheel_tap_threat,0555C610,game_source
+Threat Detection Imperative,loc_talent_cryptic_ranged_kills_tdr,9998676D,keys
 Throneside,loc_zone_name_throneside_short,1F426773,keys
 Throw a Stun Grenade that electrocutes and stuns all enemies within its blast radius.,loc_ability_shock_grenade_description,1E60594F,keys
 Throw a box of grenades with great strength and enthusiasm for high Damage against a Single Enemy.,loc_ability_ogryn_grenade_box_description,77E8D4ED,keys
@@ -2009,11 +2299,15 @@ Enemies standing in the toxic matter receive up to {max_stacks:%s} stacks of {to
 
 {max_charges:%s} Max Grenades.",loc_talent_broker_blitz_tox_grenade_desc_02,CBE2DC42,keys
 Thugshot,loc_weapon_family_ogryn_thumper_p1_m3,391E80FA,keys
+Thumpin' Feels Good,loc_talent_ogryn_multiple_staggers_restore_stamina_name,4CB5DC30,keys
 Thunder Hammer,loc_weapon_family_thunderhammer_2h_p1_m1,E6918022,keys
 Thunder Hammer,loc_weapon_family_thunderhammer_2h_p1_m2,0C91039C,keys
 Thy Wrath be Swift,loc_talent_zealot_movement_speed_on_damaged,2B1F657C,keys
 Time In Coherency,loc_stat_display_time_in_coherency,51F3EDEB,keys
+Time to Kill,loc_talent_zealot_backstab_periodic_damage,24B50209,keys
+Tis but a Scratch,loc_talent_broker_passive_replenish_toughness_on_ranged_toughness_damage,6DE924EB,keys
 To the Bitter End,loc_talent_zealot_3_tier_3_ability_3,64F5F85B,keys
+To the Slaughter,loc_talent_zealot_heavy_multihits_increase_melee_damage,D60B096F,keys
 Too Stubborn to Die,loc_talent_ogryn_toughness_gain_increase_on_low_health,70213004,keys
 Torrent,loc_weapon_keyword_spray_n_pray,2300FF0F,keys
 Toss a big rock or hunk of junk at a Single Enemy. Reduced effectiveness against Carapace Armoured Enemies and Unyielding Enemies. You pick up a new rock every {recharge:%s}s and can hold up to {max_charges:%s} rocks at a time.,loc_ability_ogryn_friend_rock_desc,45CF696A,keys
@@ -2023,6 +2317,8 @@ Toughness Boost,loc_talent_toughness_boost_medium,65A72C01,keys
 Toughness Damage Reduction,loc_talent_toughness_damage_reduction_low,C2C7E71E,keys
 Toughness Damage Reduction,loc_talent_toughness_damage_reduction_medium,4CF5DEFC,keys
 Towering Presence,loc_talent_ogryn_bigger_coherency_radius,4835808D,keys
+Toxic Renewal,loc_talent_broker_toughness_on_toxined_kill,C7A7A696,keys
+Toxin Mania,loc_talent_broker_damage_after_toxined_enemies,3CC33C95,keys
 Trample,loc_talent_ogryn_ability_charge_trample,B44215A6,keys
 Tranquility Through Slaughter,loc_talent_psyker_ranged_crits_vent,2D850F49,keys
 Transcendent,loc_item_weapon_rarity_5,CCC32B01,keys
@@ -2043,9 +2339,15 @@ Twin-Linked Heavy Stubber,loc_weapon_family_ogryn_heavystubber_p1_m2,C8E51F86,ke
 Twin-Linked Heavy Stubber,loc_weapon_family_ogryn_heavystubber_p1_m3,1FA40A44,keys
 Twinned Blast,loc_talent_veteran_extra_grenade_throw_chance,3164D093,keys
 Unarmoured,loc_weapon_stats_display_unarmored,124FC504,keys
+Unbreakable,loc_talent_ogryn_block_all_attacks,017D4D2D,keys
 Unburdened,loc_dauntless_passive_dodge_toughness_name,B04505C5,keys
+Uncapped Arrestor,loc_talent_cryptic_melee_attacks_give_melee_attack_speed,7E00E5EB,keys
+Uncontrolled Aggression,loc_talent_broker_keystone_adrenaline_junkie_sub_4,B6F65F02,keys
 Uncorruptable,loc_dauntless_passive_corruption_heal_on_interval_name,2460733D,keys
+Undaunted,loc_talent_adamant_suppression_immunity,526DF338,keys
 Undying Faith,loc_talent_zealot_3_tier_1_ability_2,87F526E5,keys
+Unending Thirst,loc_talent_adamant_pinning_dog_permanent_stacks,4A75BAD3,keys
+Unfaltering,loc_talent_zealot_uninterruptible_no_slow_heavies,87775A98,keys
 Unique Weapons,loc_class_selection_specialization_class_unique_weapons_title,C8F13C3F,keys
 United by Hate,loc_talent_zealot_3_tier_2_ability_3,2DE05C70,keys
 Unkillable,loc_talent_dauntless_passive_unkillable,645FA9FD,keys
@@ -2059,8 +2361,13 @@ Unleashed Brutality,loc_talent_adamant_cyber_mastiff_elites,C511D9B9,keys
 Base Cooldown: {cooldown:%s}s
 
 This is an augmented version of {talent_name:%s}.",loc_talent_psyker_shout_vent_warp_charge_description,7D4501BE,keys
+Unload,loc_talent_broker_passive_damage_on_reload,25A0E32F,keys
+Unlock Requirement,loc_talent_mechanic_unlock_requirement,BA4AF403,keys
 Unlucky for Some,loc_talent_psyker_restore_toughness_to_allies_when_ally_down,A8D072EE,keys
+Unrelenting Fury,loc_talent_zealot_dash_increased_duration,C6A43B9E,keys
 Unremitting,loc_talent_zealot_reduced_sprint_cost,AE5EEA94,keys
+Unrestricted Reallocation,loc_talent_menu_tutorial_header_2,AA26662A,keys
+Unseen Blade,loc_talent_zealot_damage_vs_nonthreat,25C947AD,keys
 Unselect,loc_unselect,8FCFE853,keys
 Unshakeable Belief,loc_talent_dauntless_passive_stun_immunity,38261B90,keys
 Unshakeable Faith,loc_dauntless_ability_prayer_bubble_name,900267A5,keys
@@ -2070,6 +2377,7 @@ Unstoppable Crusader,loc_dauntless_passive_suppression_immune_name,BA6A20C9,keys
 Unstoppable Momentum,loc_talent_ogryn_ranged_kill_grant_movement_speed,683F61EC,keys
 Until Death,loc_talent_zealot_2_base_2,1062BAA2,keys
 Until Death,loc_talent_zealot_resist_death,72493F76,keys
+Untouchable,loc_talent_broker_passive_sprinting_reduces_threat,74B04453,keys
 Unwavering Devotion,loc_dauntless_passive_ranged_faith_scaling_name,07020100,keys
 Unyielding,loc_glossary_armour_type_resistant,7EB3DFD3,keys
 Up Arrow,loc_keyboard_input_arrow_up,8DC6B66A,keys
@@ -2082,6 +2390,7 @@ Up to {damage:%s} Strength scaling with Heat Level.,loc_trait_bespoke_power_bonu
 "Up to {power_level:%s} Strength, as Stamina depletes.",loc_trait_bespoke_power_bonus_scaled_on_stamina_desc,DED4B2A1,keys
 "Up to {power_level:%s} Strength, scaling with remaining Ammunition. Stacks {stacks:%s} times. ",loc_trait_bespoke_power_scales_with_clip_percentage_desc,760901C5,keys
 Up to {toughness:%s} Toughness Damage Reduction the more Allies in Coherency.,loc_talent_veteran_toughness_damage_reduction_per_ally_description,BCB7160F,keys
+Upholder of the Lex,loc_talent_adamant_shout_ability_name,EC95AC1B,keys
 Upper Body,loc_inventory_title_slot_gear_upperbody,C1A952E6,keys
 Uprising,loc_achievement_difficulty_02,5BC51629,keys
 Uprising,loc_mission_board_danger_low,E7B425A7,keys
@@ -2102,6 +2411,7 @@ Vantage Point,loc_achievement_missions_veteran_2_objective_1_name,CED6BF4E,uk_ca
 Vent Heat,loc_weapon_special_weapon_vent,7B327795,game_source
 Ventilation Purge,loc_circumstance_ventilation_purge_title,E1849DF0,keys
 Venting Shriek,loc_talent_psyker_shout_vent_warp_charge,90F1BCF1,keys
+Verispex Installation,loc_talent_adamant_verispex,D6680F2D,keys
 Versatile,loc_weapon_keyword_versatile,7B4C10FB,keys
 Veteran,loc_class_veteran_name,FB5FD582,keys
 Veteran,loc_class_veteran_title,AD92E9B5,keys
@@ -2119,24 +2429,36 @@ Virulent Strain,loc_talent_broker_passive_toxin_infected_enemies_take_increased_
 Viscosity,loc_stimm_lab_viscosity,05A8D9AD,keys
 Vital Ruin,loc_dauntless_passive_ranged_damage_for_current_health_name,B4372BBD,keys
 Voice of Command,loc_talent_veteran_combat_ability_stagger_nearby_enemies,36C11826,keys
+Voice of Tertium,loc_talent_broker_passive_restore_toughness_on_close_ranged_kill,07DB222A,keys
 Void Shell,loc_expeditions_pickup_description_force_field_pocketable,BF8BE1F7,keys
 Voidblast Force Staff,loc_weapon_family_forcestaff_p1_m1,EFBD923B,keys
 Voidstrike Force Staff,loc_weapon_family_forcestaff_p4_m1,118DC70C,keys
 Volley Adept,loc_talent_veteran_reload_speed_on_elite_kill,A07849B9,keys
 Volley Fire,loc_talent_veteran_2_combat_ability,2B30F2CA,keys
 Voltaic,loc_achievement_horde_win_electric_archetype_name,0D98E631,uk_cache
+Voltaic Arcs,loc_talent_cryptic_discharge_arc_bonus,C021D976,keys
+Voltaic Burst,loc_talent_cryptic_electrocution_push,CFD90F66,keys
 Voltaic Emitter,loc_talent_cryptic_discharge,0C5B9C4A,game_source
 Voltaic Expander,loc_talent_cryptic_discharge_base,8454232A,keys
 Voltaic Mandibles Augment,loc_talent_adamant_dog_attacks_electrocute,CB0985B3,keys
+Voltaic Motivator,loc_talent_cryptic_discharge_two_charge_bonus,3B37FF32,keys
+Voltaic Overcharge,loc_talent_cryptic_discharge_toughness,B0495F45,keys
+Voltaic Resistance,loc_talent_cryptic_force_field_arcs,E1595EF8,keys
+Voltaic Restoration,loc_talent_cryptic_coherency_toughness_on_ability,9E27F37F,keys
 Voltaic Shock Mine,loc_talent_ability_shock_mine,DB593AF0,keys
 Voltaic Snare,loc_expeditions_pickup_description_motion_detection_mine_shock,C172DD40,keys
 Volume,loc_stimm_lab_volume,0938B400,game_source
+Vulnerable Minds,loc_talent_psyker_damage_vs_ogryns_and_monsters,7B6A6E65,keys
+Vulture's Dodge,loc_talent_broker_keystone_vultures_mark_dodge_on_ranged_crit,18262D3B,keys
 Vulture's Mark,loc_talent_broker_keystone_vultures_mark_on_kill,A46E752F,keys
+Vulture's Push,loc_talent_broker_keystone_vultures_mark_aoe_stagger,763B07E9,keys
+Wait in Line,loc_talent_zealot_reduced_damage_from_ranged,F8EA87EB,keys
 Waiting for Fatshark Friend Code...,loc_social_menu_find_player_wait_for_input,7FC046C2,keys
 Walk It Off,loc_talent_adamant_stamina_regens_toughness,69689F35,keys
 Warning!,loc_interaction_start_event_text,63C2488C,keys
 Warp Battery,loc_talent_psyker_increased_souls,A643D61C,keys
 Warp Expenditure,loc_talent_psyker_warp_charge_generation_generates_toughness,42B1F6C1,keys
+Warp Ghost,loc_talent_psyker_stat_mix,126C6A5F,keys
 Warp Nexus,loc_trait_bespoke_increased_crit_chance_scaled_on_peril,847EAA2C,keys
 Warp Resistance,loc_stats_display_warp_resist_stat,CBB229A9,keys
 Warp Rider,loc_talent_psyker_damage_based_on_warp_charge,02E8B371,keys
@@ -2147,6 +2469,7 @@ Warp Splitting,loc_talent_psyker_cleave_from_peril,EF20ACCE,keys
 Warp Unbound,loc_talent_psyker_overcharge_infinite_casting,E3743A11,keys
 Warren 6-19,loc_mission_name_cm_raid,84189FDD,keys
 Weak Spot Hits,loc_stat_display_headshots,D795FCDB,keys
+Weakness Analysis Doctrine,loc_talent_cryptic_afflicted_increased_damage,7E4A79F1,keys
 Weakspot,loc_weapon_details_weakspot,3A8527D3,game_source
 "Weakspot Kills count as {second:%s}s spent in {talent_name:%s}. 
 
@@ -2190,9 +2513,11 @@ Each pulse Replenishes {toughness:%s} Toughness to Allies in Coherency. If the A
 
 Replenishes one pulse every {cooldown:%s}s while not wielded. Stacks {stacks:%s} times.",loc_talent_zealot_bolstering_prayer_description,D32D5EB8,keys
 Wildfire,loc_talent_psyker_warpfire_spread,19F630C7,keys
+Will of the Lex,loc_talent_adamant_forceful_toughness_regen,A269E9CF,keys
 Withering Fire,loc_talent_adamant_damage_after_reloading,8AE492A7,keys
 Won't Give In,loc_talent_ogryn_tanky_with_downed_allies,229FA257,keys
 Worker Hab Phi-Gamma-4,loc_dam_transition_full,E1906CD2,keys
+Writ of Ammunition Enumeration,loc_talent_cryptic_precision_stance_fire_rate_increased,521DE828,keys
 Writ of Execution,loc_talent_adamant_stance_elite_kills_stack_damage,E294998F,keys
 Writ of Judgement,loc_talent_adamant_bullet_rain_ability,E22C0CC7,keys
 Ye Olde Classic,loc_dauntless_passive_successful_dodge_restores_stamina_name,6ACD6C40,keys
@@ -2227,8 +2552,12 @@ Your chance of triggering Lucky Bullet is increased to {proc_chance:%s}.,loc_tal
 Zealot,loc_class_zealot_name,41DF876B,keys
 Zealot,loc_class_zealot_title,D5E7ADEA,keys
 Zealot: Preacher,loc_class_zealot-preacher_title,1B615483,keys
+Zealous,loc_talent_zealot_stamina_cost_multiplier_aura,2C4F35ED,keys
 Zealous Dedication,loc_talent_adamant_crit_chance_on_kill,AF841369,keys
 Zealous Focus,loc_dauntless_passive_increased_weakspot_damage_name,E3D32200,keys
+Zealous Force,loc_talent_zealot_cleave_impact_post_push,5CFA6746,keys
+Zealous Pilgrim,loc_talent_zealot_resist_death_ability,A196609B,keys
+Zig Zag,loc_talent_zealot_sprint_angle_improvements,302E2C7C,keys
 [UNASSIGNED],loc_keybind_unassigned,886190A1,keys
 "{#color(79,175,255)} I need Ammo! {#reset()}",loc_communication_wheel_need_ammo,666F5A05,keys
 "{#color(79,175,255)} I need Healing! {#reset()}",loc_communication_wheel_need_health,A10478CA,keys
