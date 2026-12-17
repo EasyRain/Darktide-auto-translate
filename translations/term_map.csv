@@ -1757,6 +1757,7 @@ Targets Acquired,loc_talent_adamant_forceful_ranged,C6A4C517,keys
 "Taunt Enemies within {radius:%s}m, making them attack only you for {duration:%s}s.
 
 Base Cooldown: {cooldown:%s}s",loc_ability_ogryn_taunt_shout_desc,F27AC5DB,keys
+Tech-Remnants,loc_game_mode_expedition_objective_header_loot,160FB936,game_source
 Telekine Dome,loc_talent_psyker_force_field_dome,8DD9E6D1,keys
 Telekine Shield,loc_talent_psyker_combat_ability_shield,3A349F50,keys
 Tenderiser,loc_trait_bespoke_increased_power_on_weapon_special_follow_up_hits,B746CC13,keys

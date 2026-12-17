@@ -1071,6 +1071,7 @@ return {
     ["Targeted Brutality"] = "Спрямована жорстокість", -- community 'Targeted Brutality'
     ["Targeted Toxin"] = "Прицільний токсин", -- hand
     ["Targets Acquired"] = "Цілі отримано", -- community 'Targets Acquired'
+    ["Tech-Remnants"] = "Техно-Рештки", -- community 'Tech-Remnants'
     ["Telekine Dome"] = "Телекінетичний купол", -- community 'Telekine Dome'
     ["Telekine Shield"] = "Телекінетичний щит", -- community 'Telekine Shield'
     ["Tenderiser"] = "Розм’якшувач", -- community 'Tenderiser'

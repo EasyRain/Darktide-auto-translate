@@ -194,6 +194,9 @@ return {
         { en = "Sisters Novitiate", ["zh-cn"] = "见习修女", ["zh-tw"] = "見習修女", ja = "シスター・ノヴィシエイト", ko = "시스터 노비시에이트", ru = "Сестра-послушница", de = "Sororitasnovizin", fr = "Sœur novice", es = "Hermana Novicia", it = "Sorella Novizia", pl = "Siostra Nowicjuszka", ["pt-br"] = "Irmã Noviça" },
         { en = "Novitiate", ["zh-cn"] = "见习修女", ["zh-tw"] = "見習修女", ja = "シスター・ノヴィシエイト", ko = "시스터 노비시에이트", ru = "Сестра-послушница", de = "Sororitasnovizin", fr = "Sœur novice", es = "Hermana Novicia", it = "Sorella Novizia", pl = "Siostra Nowicjuszka", ["pt-br"] = "Irmã Noviça" },
         { en = "Pledge", ["zh-cn"] = "誓约", ["zh-tw"] = "誓約", ja = "誓約", ko = "서약", ru = "Обет", de = "Gelübde", fr = "Serment", es = "Juramento", it = "Voto", pl = "Ślubowanie", ["pt-br"] = "Juramento" },
+        { en = "Expedition", ["zh-cn"] = "探险", ["zh-tw"] = "探索", ja = "遠征", ko = "탐험", ru = "Экспедиция", de = "Expedition", fr = "Expédition", es = "Expedición", it = "Spedizione", pl = "Wyprawa", ["pt-br"] = "Expedição" },
+        { en = "Tech-Remnant", ["zh-cn"] = "科技遗物", ["zh-tw"] = "科技殘骸", ja = "テック・レムナント", ko = "기술 잔해", ru = "Техноостанки", de = "Tech-Überreste", fr = "Techno-vestiges", es = "Vestigios tecnológicos", it = "Resti tecnologici", pl = "Tech-resztki", ["pt-br"] = "Tecnorresíduos" },
+        { en = "Tech-Remnants", ["zh-cn"] = "科技遗物", ["zh-tw"] = "科技殘骸", ja = "テック・レムナント", ko = "기술 잔해", ru = "Техноостанки", de = "Tech-Überreste", fr = "Techno-vestiges", es = "Vestigios tecnológicos", it = "Resti tecnologici", pl = "Tech-resztki", ["pt-br"] = "Tecnorresíduos", uk = "Техно-Рештки" },
 
         -- short breed names a mod UI writes, and their plural: the official row is the
         -- full name ("Scab Mauler"), so a string that says only "Mauler" never matched it

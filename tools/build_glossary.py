@@ -616,6 +616,15 @@ MISSING_LOC = [
     ("Sisters Novitiate", {"zh-cn": "见习修女", "zh-tw": "見習修女", "ja": "シスター・ノヴィシエイト", "ko": "시스터 노비시에이트", "ru": "Сестра-послушница", "de": "Sororitasnovizin", "fr": "Sœur novice", "es": "Hermana Novicia", "it": "Sorella Novizia", "pl": "Siostra Nowicjuszka", "pt-br": "Irmã Noviça"}),
     ("Novitiate", {"zh-cn": "见习修女", "zh-tw": "見習修女", "ja": "シスター・ノヴィシエイト", "ko": "시스터 노비시에이트", "ru": "Сестра-послушница", "de": "Sororitasnovizin", "fr": "Sœur novice", "es": "Hermana Novicia", "it": "Sorella Novizia", "pl": "Siostra Nowicjuszka", "pt-br": "Irmã Noviça"}),
     ("Pledge", {"zh-cn": "誓约", "zh-tw": "誓約", "ja": "誓約", "ko": "서약", "ru": "Обет", "de": "Gelübde", "fr": "Serment", "es": "Juramento", "it": "Voto", "pl": "Ślubowanie", "pt-br": "Juramento"}),
+    # ---- 2026-12-17: names mods write on their own, found by scanning the installed mods ----
+    # markers_aio carries "Expedition" as its own label, and its "Expedition Tech-Remnant Markers
+    # Colour" uses the singular, though the game ships only the plural row for the latter. The
+    # values are the index's own wording for Expedition / Expeditions / Tech-Remnants (all 12;
+    # Tech-Remnant singular takes the plural row's wording, as the plural/singular glossary rows
+    # above do). Neither name is in term_keys, so they stay here until a key round collects them.
+    ("Expedition", {"zh-cn": "探险", "zh-tw": "探索", "ja": "遠征", "ko": "탐험", "ru": "Экспедиция", "de": "Expedition", "fr": "Expédition", "es": "Expedición", "it": "Spedizione", "pl": "Wyprawa", "pt-br": "Expedição"}),
+    ("Tech-Remnant", {"zh-cn": "科技遗物", "zh-tw": "科技殘骸", "ja": "テック・レムナント", "ko": "기술 잔해", "ru": "Техноостанки", "de": "Tech-Überreste", "fr": "Techno-vestiges", "es": "Vestigios tecnológicos", "it": "Resti tecnologici", "pl": "Tech-resztki", "pt-br": "Tecnorresíduos"}),
+    ("Tech-Remnants", {"zh-cn": "科技遗物", "zh-tw": "科技殘骸", "ja": "テック・レムナント", "ko": "기술 잔해", "ru": "Техноостанки", "de": "Tech-Überreste", "fr": "Techno-vestiges", "es": "Vestigios tecnológicos", "it": "Resti tecnologici", "pl": "Tech-resztki", "pt-br": "Tecnorresíduos"}),
 ]
 
 # ---- short names a mod UI writes for a breed ----
