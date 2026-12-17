@@ -92,7 +92,8 @@ FIXES = [
     ("zh-cn", "ChestPreview", "show_ammo_crates_tooltip", "弹药箱。", "same term as the label", True),
     ("zh-cn", "ChestPreview", "show_ammo_tooltip", "小型与大型弹药补给。",
      "was '大小弹药号拾音器'", True),
-    ("zh-cn", "ChestPreview", "show_corruption", "腐化注射器", "already correct; reviewed", True),
+    ("zh-cn", "ChestPreview", "show_corruption", "医疗兴奋剂",
+     "Med Stimm, the pickup the mod calls Corruption syringes", True),
     ("zh-cn", "ChestPreview", "show_corruption_tooltip", "可清除腐化的医疗兴奋剂。",
      "medical stimms, not '医疗刺激装置'", True),
     ("zh-cn", "ChestPreview", "show_diamantine", "金刚砂", "the game's term; reviewed", True),
@@ -105,8 +106,9 @@ FIXES = [
     ("zh-cn", "ChestPreview", "show_plasteel", "塑钢", "the game's term; reviewed", True),
     ("zh-cn", "ChestPreview", "show_plasteel_tooltip", "小型与大型塑钢。", "was '大小塑钢'", True),
     ("zh-cn", "ChestPreview", "show_stimms", "兴奋剂", "the game's Stimm term, not the transliteration 斯蒂姆斯", True),
-    ("zh-cn", "ChestPreview", "show_stimms_tooltip", "专注、力量与速度兴奋剂。",
-     "stimm types; drops the trailing 'Simplified Chinese (Mainland)' artifact", True),
+    ("zh-cn", "ChestPreview", "show_stimms_tooltip", "专注兴奋剂、作战兴奋剂与敏捷兴奋剂。",
+     "the game's Concentration / Combat / Celerity Stimm names, not literal power/speed; drops "
+     "the trailing 'Simplified Chinese (Mainland)' artifact", True),
 ]
 
 # Whole files read through and found good: mark them manual = true so the mod strips their markers.
