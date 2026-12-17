@@ -41,7 +41,7 @@ Admonishing Sermon,loc_dauntless_ability_buff_drone_suppression_name,1429C6EB,ke
 Admonition Champion,loc_breed_display_name_cultist_captain,00065DB0,keys
 Adrenaline,loc_term_glossary_adrenaline,C4F3B84D,game_source
 Adrenaline Frenzy,loc_talent_broker_keystone_adrenaline_junkie,016DDA96,keys
-Advanced Combat Doctrines,loc_talent_cryptic_precision_stance,C4F43796,game_source
+Advanced Combat Doctrines,loc_talent_cryptic_precision_stance,C4F43796,keys
 Advanced Weapon Training,loc_dauntless_passive_weapon_handling_improvements_name,F18B7343,keys
 "Affects Recoil, Spread and Sway after firing the weapon.",loc_stats_display_stability_stat_desc,E45EA7D1,keys
 "Affects Stamina efficiency, as well as the length and speed of dashes.",loc_stats_display_defense_stat_desc,31E02F3D,keys
@@ -296,7 +296,7 @@ Chem Toxin,loc_term_glossary_broker_toxin,5EA7EDC3,game_source
 Chemical Dependency,loc_talent_broker_keystone_chemical_dependency,3C3F00CA,keys
 Chink in their Armour,loc_talent_veteran_snipers_focus_rending_bonus,7387777E,keys
 Chirurgeon's Tools,loc_dauntless_ability_syringe_name,35B937F8,keys
-Chordclaw Strike,loc_talent_cryptic_chordclaw,E1996142,game_source
+Chordclaw Strike,loc_talent_cryptic_chordclaw,E1996142,keys
 Chorus of Spiritual Fortitude,loc_talent_zealot_bolstering_prayer,B1A2EE76,keys
 Circumstance more Witches,loc_circumstance_more_witches_title,684EC1E3,keys
 Circumstance more specials,loc_circumstance_more_specials_title,444FB4A1,keys
@@ -559,7 +559,7 @@ Engage,loc_talent_adamant_charge_longer_distance,1C63E9C7,keys
 Enginseer KX-8,loc_npc_full_name_enginseer_a,7EFB3F40,keys
 English,loc_group_finder_language_english,71623B95,uk_cache
 Enhanced Actuators,loc_weapon_keyword_heavy_special_windup,5FB820C6,keys
-Enhanced Desperado,loc_talent_broker_ability_focus_improved,DF173866,game_source
+Enhanced Desperado,loc_talent_broker_ability_focus_improved,DF173866,keys
 Enhanced Neural Whip,loc_dauntless_ability_whip_upgraded_name,9345CFB6,keys
 Enhanced Target Priority,loc_talent_veteran_combat_ability_coherency_outlines,E386D7F9,keys
 Enter,loc_keyboard_input_enter,DEAC1DAE,keys
@@ -2126,7 +2126,7 @@ Volley Adept,loc_talent_veteran_reload_speed_on_elite_kill,A07849B9,keys
 Volley Fire,loc_talent_veteran_2_combat_ability,2B30F2CA,keys
 Voltaic,loc_achievement_horde_win_electric_archetype_name,0D98E631,uk_cache
 Voltaic Emitter,loc_talent_cryptic_discharge,0C5B9C4A,game_source
-Voltaic Expander,loc_talent_cryptic_discharge_base,8454232A,game_source
+Voltaic Expander,loc_talent_cryptic_discharge_base,8454232A,keys
 Voltaic Mandibles Augment,loc_talent_adamant_dog_attacks_electrocute,CB0985B3,keys
 Voltaic Shock Mine,loc_talent_ability_shock_mine,DB593AF0,keys
 Voltaic Snare,loc_expeditions_pickup_description_motion_detection_mine_shock,C172DD40,keys

@@ -337,3 +337,10 @@ loc_talent_dauntless_passive_toughness_boost
 loc_talent_dauntless_passive_toughness_on_block
 loc_talent_dauntless_passive_unkillable
 loc_talent_dauntless_passive_weakspot_toughness
+# 2026-12-17: the four Arbites ('cryptic') / Hive Scum ('broker') names ability_timer uses.
+# They are long-standing keys; the key list never contained them because no installed mod
+# referenced them as loc keys and the template guesses did not cover them.
+loc_talent_cryptic_precision_stance
+loc_talent_cryptic_chordclaw
+loc_talent_broker_ability_focus_improved
+loc_talent_cryptic_discharge_base

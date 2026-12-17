@@ -713,7 +713,7 @@ return {
         "loc_trait_bespoke_toughness_regen_on_punching_elites",
         "loc_trait_bespoke_uninterruptable_while_charging_and_movement",
         "loc_view_back",
-        -- discovered against the localisation index (321)
+        -- discovered against the localisation index (325)
         "loc_archetype_specialization_zealot_maniac_description_short",
         "loc_breed_display_name_poxwalker_spewer",
         "loc_character_create_title_early_life_dauntless",
@@ -881,6 +881,10 @@ return {
         "loc_personality_name_dauntless_2",
         "loc_personality_name_dauntless_3",
         "loc_personality_name_dauntless_4",
+        "loc_talent_broker_ability_focus_improved",
+        "loc_talent_cryptic_chordclaw",
+        "loc_talent_cryptic_discharge_base",
+        "loc_talent_cryptic_precision_stance",
         "loc_talent_dauntless_passive_burn_on_push",
         "loc_talent_dauntless_passive_more_push_after_block",
         "loc_talent_dauntless_passive_stacking_block_cost_reduction",
