@@ -67,13 +67,21 @@ static DWORD g_win_error = 0;
 // ---------------------------------------------------------------------------
 // Proxy resolution
 //
-// Direct by default: the Windows system proxy is never read. The mod has an
-// explicit "Proxy" option (host:port); only a filled option sends requests
-// through a proxy. Following the browser/VPN system proxy silently changed the
-// route and could make a provider answer HTTP 403.
+// Default is a direct connection; the Windows system proxy is never read unless
+// the player turns on the mod's "Use system proxy" option. Then the Windows
+// (WinINet) setting is re-read per request and the explicit address the player
+// typed in the mod's "Proxy" field is ignored (the options screen hides that
+// field while the switch is on). With the switch off, a filled "Proxy" field is
+// the only way a proxy is used; empty means direct.
+//
+// One SRWLOCK guards both routes because the Lua thread sets the options while
+// the HTTP and model-download workers read them.
 // ---------------------------------------------------------------------------
-static wchar_t g_proxy[256] = { 0 }; // explicit value from the mod/CLI only
-// The Lua thread changes g_proxy while an HTTP or download worker reads it.
+static wchar_t g_proxy[256] = { 0 };        // explicit mod/CLI value
+static wchar_t g_proxy_system[256] = { 0 }; // only filled when the opt-in switch is on
+static wchar_t g_proxy_bypass[512] = { 0 };
+static int g_proxy_system_enabled = 0;
+static int g_use_system_proxy = 0;          // the mod option, off by default
 static SRWLOCK g_proxy_lock = SRWLOCK_INIT;
 
 static void set_error(const char* msg);
@@ -90,17 +98,140 @@ static void utf8_from_wide(const wchar_t* src, char* out, int cap)
     WideCharToMultiByte(CP_UTF8, 0, src, -1, out, cap, NULL, NULL);
 }
 
-// 1 when an explicit proxy is set; fills `out` with it (wide). An empty option means
-// direct: no Windows/WinINET/system proxy is consulted.
-static int proxy_snapshot(wchar_t* out, int cap)
+// "http=1.2.3.4:80;https=1.2.3.4:443" -> "1.2.3.4:443". A bare "host:port" is
+// used as is. WinINET stores either form depending on the client.
+static int pick_proxy_from_list(const wchar_t* list, wchar_t* out, int cap)
+{
+    const wchar_t* p = list;
+    int out_len = 0;
+
+    out[0] = 0;
+
+    if (!list || !*list) {
+        return 0;
+    }
+    if (!wcschr(list, L'=')) {
+        wcsncpy_s(out, (size_t)cap, list, _TRUNCATE);
+        return out[0] != 0;
+    }
+
+    while (*p) {
+        const wchar_t* eq = wcschr(p, L'=');
+        const wchar_t* end;
+        size_t name_len;
+        int wanted = 0;
+
+        if (!eq) {
+            break;
+        }
+        end = wcschr(eq, L';');
+        if (!end) {
+            end = eq + wcslen(eq);
+        }
+
+        name_len = (size_t)(eq - p);
+        if (name_len == 5 && _wcsnicmp(p, L"https", 5) == 0) {
+            wanted = 1;
+        } else if (name_len == 4 && _wcsnicmp(p, L"http", 4) == 0 && out[0] == 0) {
+            wanted = 1; // fall back to the http entry when there is no https one
+        }
+
+        if (wanted) {
+            size_t n = (size_t)(end - (eq + 1));
+            if (n >= (size_t)cap) {
+                n = (size_t)cap - 1;
+            }
+            memcpy(out, eq + 1, n * sizeof(wchar_t));
+            out[n] = 0;
+            out_len = (int)n;
+            if (name_len == 5) {
+                return out_len > 0; // https entry is the best match, stop here
+            }
+        }
+
+        p = (*end == L';') ? end + 1 : end;
+    }
+
+    return out[0] != 0;
+}
+
+static void detect_system_proxy_locked(void)
+{
+    HKEY key = NULL;
+    DWORD enable = 0;
+    DWORD size;
+    DWORD type;
+    wchar_t server[512];
+
+    // Re-read on every call, not once per process. The VPN's "system proxy" switch is often
+    // flipped after the game has started (or turned off while a game accelerator takes over),
+    // and a cached answer kept the mod on the old route until the next launch: the exact trap
+    // the hint below describes, just permanent. A registry read is microseconds, and requests
+    // are paced at a second or more.
+    g_proxy_system[0] = 0;
+    g_proxy_system_enabled = 0;
+    g_proxy_bypass[0] = 0;
+
+    if (RegOpenKeyExW(HKEY_CURRENT_USER,
+                      L"Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings",
+                      0, KEY_READ, &key) != ERROR_SUCCESS) {
+        return;
+    }
+
+    size = sizeof(enable);
+    if (RegQueryValueExW(key, L"ProxyEnable", NULL, &type, (LPBYTE)&enable, &size) != ERROR_SUCCESS) {
+        enable = 0;
+    }
+
+    server[0] = 0;
+    size = sizeof(server);
+    if (RegQueryValueExW(key, L"ProxyServer", NULL, &type, (LPBYTE)server, &size) != ERROR_SUCCESS) {
+        server[0] = 0;
+    }
+
+    {
+        wchar_t bypass[512];
+        bypass[0] = 0;
+        size = sizeof(bypass);
+        if (RegQueryValueExW(key, L"ProxyOverride", NULL, &type, (LPBYTE)bypass, &size) == ERROR_SUCCESS) {
+            wcsncpy_s(g_proxy_bypass, 512, bypass, _TRUNCATE);
+        }
+    }
+
+    RegCloseKey(key);
+
+    if (server[0]) {
+        pick_proxy_from_list(server, g_proxy_system, 256);
+    }
+
+    if (enable && g_proxy_system[0]) {
+        g_proxy_system_enabled = 1;
+    }
+}
+
+// 1 when a proxy will be used; fills `out` with it (wide) and, when given, the bypass list.
+// `g_use_system_proxy` selects the source and the explicit field is completely ignored there.
+static int proxy_snapshot(wchar_t* out, int cap, wchar_t* bypass, int bypass_cap)
 {
     int use = 0;
     if (!out || cap <= 0) {
         return 0;
     }
     out[0] = 0;
+    if (bypass && bypass_cap > 0) {
+        bypass[0] = 0;
+    }
     AcquireSRWLockExclusive(&g_proxy_lock);
-    if (g_proxy[0]) {
+    if (g_use_system_proxy) {
+        detect_system_proxy_locked();
+        if (g_proxy_system_enabled && g_proxy_system[0]) {
+            wcsncpy_s(out, (size_t)cap, g_proxy_system, _TRUNCATE);
+            if (bypass && bypass_cap > 0) {
+                wcsncpy_s(bypass, (size_t)bypass_cap, g_proxy_bypass, _TRUNCATE);
+            }
+            use = 1;
+        }
+    } else if (g_proxy[0]) {
         wcsncpy_s(out, (size_t)cap, g_proxy, _TRUNCATE);
         use = 1;
     }
@@ -109,10 +240,10 @@ static int proxy_snapshot(wchar_t* out, int cap)
 }
 
 // The proxy in use, as a wide string, for code that opens its own WinHTTP session (the
-// model downloader). Returns 1 when an explicit proxy is set, 0 for a direct connection.
+// model downloader). Returns 1 when a proxy is set, 0 for a direct connection.
 int at_proxy_wide(wchar_t* out, int cap)
 {
-    return proxy_snapshot(out, cap);
+    return proxy_snapshot(out, cap, NULL, 0);
 }
 
 int at_set_proxy(const char* hostport_utf8)
@@ -134,15 +265,29 @@ int at_set_proxy(const char* hostport_utf8)
     return 1;
 }
 
+// 0 = off: direct unless the explicit Proxy field is filled (the default).
+// 1 = use the Windows system proxy; the explicit Proxy field is ignored.
+int at_set_use_system_proxy(int enabled)
+{
+    AcquireSRWLockExclusive(&g_proxy_lock);
+    g_use_system_proxy = enabled ? 1 : 0;
+    ReleaseSRWLockExclusive(&g_proxy_lock);
+    return 1;
+}
+
 const char* at_proxy_in_use(void)
 {
     static char buffer[320];
     wchar_t wide[256];
 
-    if (proxy_snapshot(wide, 256)) {
+    if (proxy_snapshot(wide, 256, NULL, 0)) {
         char narrow[256];
+        const char* origin = g_use_system_proxy ? "from the Windows system proxy" : "set in the mod options";
         utf8_from_wide(wide, narrow, (int)sizeof(narrow));
-        _snprintf_s(buffer, sizeof(buffer), _TRUNCATE, "%s (set in the mod options)", narrow);
+        _snprintf_s(buffer, sizeof(buffer), _TRUNCATE, "%s (%s)", narrow, origin);
+    } else if (g_use_system_proxy) {
+        _snprintf_s(buffer, sizeof(buffer), _TRUNCATE,
+                    "none (direct connection; 'Use system proxy' is on but Windows has no proxy enabled)");
     } else {
         _snprintf_s(buffer, sizeof(buffer), _TRUNCATE,
                     "none (direct connection; Windows system proxy is ignored)");
@@ -153,13 +298,27 @@ const char* at_proxy_in_use(void)
 const char* at_proxy_hint(void)
 {
     static __declspec(thread) char hint[512];
-    wchar_t proxy[256];
     hint[0] = 0;
-    if (!proxy_snapshot(proxy, 256)) {
+    AcquireSRWLockExclusive(&g_proxy_lock);
+    if (g_use_system_proxy) {
+        detect_system_proxy_locked();
+        if (!g_proxy_system_enabled || !g_proxy_system[0]) {
+            if (g_proxy_system[0]) {
+                _snprintf_s(hint, sizeof(hint), _TRUNCATE,
+                            "Windows has a system proxy configured (%ls) but it is switched off. Turn it on, "
+                            "or turn off 'Use system proxy' and fill in the Proxy option.", g_proxy_system);
+            } else {
+                _snprintf_s(hint, sizeof(hint), _TRUNCATE,
+                            "'Use system proxy' is on, but Windows has no proxy configured. Turn it off to "
+                            "enter a proxy address in the Proxy option.");
+            }
+        }
+    } else if (!g_proxy[0]) {
         _snprintf_s(hint, sizeof(hint), _TRUNCATE,
-                    "connections are direct: the Windows system proxy is ignored. "
-                    "To use a proxy, enter host:port (e.g. 127.0.0.1:7890) in the mod's 'Proxy' option.");
+                    "connections are direct: the Windows system proxy is ignored. To use a proxy, enter "
+                    "host:port (e.g. 127.0.0.1:7890) in the mod's 'Proxy' option or turn on 'Use system proxy'.");
     }
+    ReleaseSRWLockExclusive(&g_proxy_lock);
     return hint;
 }
 
@@ -373,20 +532,29 @@ static void do_http(const Job* job, int* out_status, int* out_http_code, char** 
         return;
     }
 
-    {
-        wchar_t proxy[256];
-        const int has_proxy = proxy_snapshot(proxy, 256);
-        // NO_PROXY when the option is empty: never ask WinHTTP for a system/default proxy.
-        session = WinHttpOpen(L"AutoTranslate/0.1",
-                              has_proxy ? WINHTTP_ACCESS_TYPE_NAMED_PROXY : WINHTTP_ACCESS_TYPE_NO_PROXY,
-                              has_proxy ? proxy : WINHTTP_NO_PROXY_NAME,
-                              WINHTTP_NO_PROXY_BYPASS, 0);
-    }
+    // Open with NO_PROXY so neither the default nor a Windows proxy can leak in. The
+    // resolved proxy (explicit field, or the opt-in system proxy) is set below.
+    session = WinHttpOpen(L"AutoTranslate/0.1", WINHTTP_ACCESS_TYPE_NO_PROXY,
+                          WINHTTP_NO_PROXY_NAME, WINHTTP_NO_PROXY_BYPASS, 0);
     if (!session) {
         *out_status = fail_with(-10);
         return;
     }
     WinHttpSetTimeouts(session, AT_TIMEOUT_MS, AT_TIMEOUT_MS, AT_TIMEOUT_MS, AT_TIMEOUT_MS);
+
+    {
+        wchar_t proxy[256];
+        wchar_t bypass[512];
+        if (proxy_snapshot(proxy, 256, bypass, 512)) {
+            WINHTTP_PROXY_INFO info;
+            info.dwAccessType = WINHTTP_ACCESS_TYPE_NAMED_PROXY;
+            info.lpszProxy = proxy;
+            info.lpszProxyBypass = bypass[0] ? bypass : NULL;
+            if (!WinHttpSetOption(session, WINHTTP_OPTION_PROXY, &info, sizeof(info))) {
+                g_win_error = GetLastError();
+            }
+        }
+    }
 
     connect = WinHttpConnect(session, whost, port, 0);
     if (!connect) {

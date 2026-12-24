@@ -897,6 +897,16 @@ static int cmd_selftest(void)
                 at_proxy_hint() == NULL || at_proxy_hint()[0] == 0);
     expect_true("clearing the proxy returns to direct",
                 at_set_proxy("") && strstr(at_proxy_in_use(), "direct") != NULL);
+    expect_true("use-system-proxy switch can be turned on and off",
+                at_set_use_system_proxy(1) && at_set_use_system_proxy(0));
+    expect_true("use-system-proxy ignores the explicit field",
+                at_set_proxy("127.0.0.1:7890") && at_set_use_system_proxy(1) &&
+                    strstr(at_proxy_in_use(), "set in the mod options") == NULL);
+    expect_true("turning it off restores the explicit field",
+                at_set_use_system_proxy(0) && strstr(at_proxy_in_use(), "set in the mod options") != NULL);
+    expect_true("turn off + clear proxy is direct again",
+                at_set_use_system_proxy(0) && at_set_proxy("") &&
+                    strstr(at_proxy_in_use(), "Windows system proxy is ignored") != NULL);
 
     printf("\n%d checks, %d failure(s)\n", g_checks, g_failures);
     return g_failures == 0 ? 0 : 3;

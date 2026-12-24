@@ -87,7 +87,7 @@ sub-widgets of that dropdown: DMF hides all ten under `DeepL` and shows them the
 | Translate colour names | General | Off by default: colour swatches are asset names players match in English. |
 | Translation engine | Engine | `Automatic` (key → downloaded model → free endpoints) / `Online (official API)` / `Online (free endpoints)` / `Local model (1.3B)`. |
 | API service | Engine | `DeepL`, `Google Cloud Translation v2`, `Azure Translator v3`, `Baidu Translate` or `Custom` (any translation service you describe yourself). The test button below checks whichever one is selected. |
-| API key / Proxy | Engine | The key for the selected service; optional proxy host:port (empty = direct; Windows system proxy is ignored). |
+| API key / Use system proxy / Proxy | Engine | The key for the selected service; **Use system proxy** (off by default) takes the Windows system proxy and hides the optional Proxy field; with the switch off, a filled host:port Proxy field is used, empty = direct. |
 | Custom endpoint | Engine | The ten fields that describe an unlisted service (hidden unless `Custom` is selected). |
 | Download the offline model | Offline model | Turn on to download, off to cancel; the part that arrived is kept for the next attempt. |
 | Mirror / Delete the model / Cores | Offline model | Which host to start from, how to remove the files, how many cores one translation may use. |
@@ -138,9 +138,10 @@ mismatch renames it to `<name>.bad` rather than leaving something that looks lik
 
 **Prefer the Hugging Face mirror** starts from `hf-mirror.com` instead of `huggingface.co`; a
 failed connection is retried once against the other host. **Connections are direct by default**
-(the Windows system proxy is never used). Once the mod's "Proxy" option is filled, the route
-follows the host deliberately: **the mirror is fetched directly and `huggingface.co` goes
-through the explicit proxy**, because hf-mirror.com exists for networks that cannot reach
+(the Windows system proxy is only used when the **Use system proxy** switch is on). Once a
+proxy is set through the **Proxy** option or that switch, the route follows the host
+deliberately: **the mirror is fetched directly and `huggingface.co` goes through the proxy**,
+because hf-mirror.com exists for networks that cannot reach
 `huggingface.co` (or reach it slowly), so sending it out through a proxy whose exit is
 elsewhere is the one reliable way to break it — while `huggingface.co` is exactly the host that
 needs one there. The log names the route ("from hf-mirror.com, direct"), so a download that
@@ -972,11 +973,13 @@ read the Windows "system proxy" that most VPN clients set for browsers: followin
 silently change the route and make a service answer HTTP 403. The offline-model downloader
 follows the same rule.
 
-* **Leave the "Proxy" option empty** — every request goes direct, even when Windows has a
-  system proxy switched on.
-* **Fill in the mod's "Proxy" option** (e.g. `127.0.0.1:7890`) to make requests use that
-  proxy; this is the only way a proxy is used. It is the reliable choice for a VPN in TUN
-  mode, or when you want to route only the mod's traffic through a local proxy.
+* **Use system proxy** (checkbox, off by default): turn it on to use the Windows system proxy;
+  it is re-read on every request. While it is on, the **Proxy** field below it is ignored and
+  hidden (its contents are kept for when you switch back off).
+* With **Use system proxy** off: **leave "Proxy" empty** to go direct, or **fill in
+  host:port** (e.g. `127.0.0.1:7890`) to use that explicit proxy — it is the only proxy route
+  while the switch is off. This is the reliable choice for a VPN in TUN mode, or when you
+  want to route only the mod's traffic through a local proxy.
 * **After the network comes back, press "Refresh network connection" in Maintenance**: it forgets
   the services that failed during this session, resets the engine breaker and retries the pending
   entries — no game restart needed. A run cannot recover by itself from a provider it has written

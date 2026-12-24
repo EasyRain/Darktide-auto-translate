@@ -202,6 +202,11 @@ function M.start(mod)
         notify("model_download_failed", "native core", tostring(why))
         return false
     end
+    -- The downloader can run before any translation run, so bring the two proxy options
+    -- (explicit field / opt-in Windows system proxy) into the core here as well.
+    if online.sync_proxy then
+        online.sync_proxy(mod)
+    end
     if M.state.active then
         return true
     end

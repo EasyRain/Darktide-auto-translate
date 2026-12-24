@@ -61,19 +61,22 @@ AT_API const char* at_win_error_text(unsigned long code);
 // ---------------------------------------------------------------------------
 // Proxy
 //
-// Connections are direct by default. A proxy is used only when an explicit
-// address is set here from the mod's Proxy option (or the CLI / --proxy), and
-// the Windows system proxy is never read:
+// Connections are direct by default. With the opt-in switch off, a proxy is
+// used only when an explicit address is set here from the mod's Proxy option
+// (or the CLI / --proxy); the Windows system proxy is never read:
 //   at_set_proxy("127.0.0.1:7890")  -> use this explicit proxy
 //   at_set_proxy("")                -> clear it: direct (system proxy ignored)
+// With the switch on (at_set_use_system_proxy(1)), the Windows (WinINet) proxy
+// is re-read on each request and the explicit address is ignored.
 // ---------------------------------------------------------------------------
 AT_API int  at_set_proxy(const char* hostport_utf8);
+AT_API int  at_set_use_system_proxy(int enabled);
 
 // What would actually be used, as a readable string (e.g. "none (direct connection; ...)").
 AT_API const char* at_proxy_in_use(void);
 
-// Non-empty in direct mode: says the Windows system proxy is ignored and how to set
-// an explicit proxy. Empty when an explicit proxy is set.
+// Explains the current route when it needs a word: direct mode, or "Use system proxy"
+// on but Windows has no usable proxy. Empty when a proxy is in use or fully configured.
 AT_API const char* at_proxy_hint(void);
 
 // Local model inference (the same entry point the CLI uses). The heavy lifting is
@@ -107,8 +110,8 @@ AT_API int  at_load_model_async(void);
 // 1 = found, 0 = not there or not a string (at_error() says which).
 AT_API int  at_json_string_at(const char* json_utf8, const char* path_utf8, char* out, int cap);
 
-// The explicit proxy from the mod option (never a Windows setting), as a wide string,
-// for code that opens its own WinHTTP session. Returns 1 only when one is set.
+// The proxy currently resolved (explicit field, or the opt-in system proxy), as a wide
+// string, for code that opens its own WinHTTP session. Returns 1 when one is in use.
 AT_API int  at_proxy_wide(wchar_t* out, int cap);
 
 // Threads one translation may use: <0 = every core (the slowest, measured), 0 = automatic

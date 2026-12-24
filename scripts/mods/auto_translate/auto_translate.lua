@@ -72,6 +72,63 @@ if not list_refresh_ok then
     util.log(mod, "the settings list will keep its language until the game restarts")
 end
 
+-- DMF shows a checkbox's sub_widgets only while the checkbox is checked. The "Use system
+-- proxy" option needs the opposite: its Proxy field is visible only while the switch is OFF
+-- (and hidden/inert while the Windows system proxy is used). Wrap the visibility pass -
+-- the same dmf:hook style as the options refresh above - and flip just that one field's
+-- hidden flag for our widget set after DMF has run. Templates are rebuilt with the view;
+-- this only touches fields that exist and only for mod_name "auto_translate".
+local function install_system_proxy_visibility_hook()
+    local dmf = get_mod("DMF")
+    if not (dmf and type(dmf.hook) == "function") then
+        return false
+    end
+    local ok, err = pcall(function()
+        dmf:hook(dmf, "update_mod_options_visibility", function(next_func, self, options_templates, mod_name)
+            local changed = next_func(self, options_templates, mod_name)
+            if mod_name and mod_name ~= "auto_translate" then
+                return changed
+            end
+            local ours = false
+            local ok2, err2 = pcall(function()
+                local sets = type(options_templates) == "table" and options_templates.dynamic_widget_sets or nil
+                local set = type(sets) == "table" and sets.auto_translate or nil
+                local widgets = set and set.widgets
+                local templates = set and set.templates
+                if type(widgets) ~= "table" or type(templates) ~= "table" then
+                    return
+                end
+                local proxy_index
+                for _, widget in ipairs(widgets) do
+                    if widget.setting_id == "proxy" then
+                        proxy_index = widget.index
+                        break
+                    end
+                end
+                local template = proxy_index and templates[proxy_index]
+                if type(template) ~= "table" then
+                    return
+                end
+                local want_hidden = mod:get("use_system_proxy") == true
+                if template.hidden ~= want_hidden then
+                    template.hidden = want_hidden
+                    ours = true
+                end
+            end)
+            if not ok2 then
+                util.log(mod, "proxy visibility hook skipped a pass: %s", tostring(err2))
+            end
+            return changed or ours
+        end)
+    end)
+    if not ok then
+        util.info(mod, "could not hook the proxy field visibility: %s", tostring(err))
+        return false
+    end
+    return true
+end
+install_system_proxy_visibility_hook()
+
 -- Language we translate INTO (configured, or the game's current language).
 local function current_lang()
     return util.target_language(mod)
@@ -950,7 +1007,8 @@ mod.on_setting_changed = function(setting_id)
         -- route or the credentials - in every case the verdicts about the old configuration must go,
         -- or the rebuilt run would refuse to ask a service this session had already written off.
         if setting_id == "engine" or setting_id == "api_provider" or setting_id == "proxy"
-            or setting_id == "online_api_key" or setting_id:sub(1, 7) == "custom_" then
+            or setting_id == "use_system_proxy" or setting_id == "online_api_key"
+            or setting_id:sub(1, 7) == "custom_" then
             online.reconfigure(mod)
         end
 

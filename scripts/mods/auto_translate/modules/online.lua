@@ -50,6 +50,7 @@ int at_http_poll(int*, int*, int*, char*, int, int*, unsigned long*);
 int at_http_pending(void);
 const char* at_win_error_text(unsigned long);
 int at_set_proxy(const char*);
+int at_set_use_system_proxy(int);
 const char* at_proxy_in_use(void);
 const char* at_proxy_hint(void);
 int at_online_provider_known(const char*);
@@ -2327,6 +2328,31 @@ function M.test_pending()
 end
 
 -- Builds the queue from a scan report and starts (or resumes) work.
+-- Reads the two proxy options into the native core. Called when a run starts and by the
+-- model downloader (which can be used before any translation run has loaded the core).
+-- "Use system proxy" takes over the route and the explicit "Proxy" field is ignored;
+-- otherwise only a filled Proxy field uses a proxy, and empty means direct.
+function M.sync_proxy(mod)
+    if not core then
+        return nil
+    end
+    local proxy = mod:get("proxy")
+    if type(proxy) ~= "string" then
+        proxy = ""
+    end
+    core.at_set_use_system_proxy(mod:get("use_system_proxy") == true and 1 or 0)
+    core.at_set_proxy(proxy)
+    util.info(mod, "proxy: %s", tostring(cstr(core.at_proxy_in_use())))
+    -- Log only. DMF shows warnings as on-screen notifications, and the direct-mode
+    -- proxy hint is not something to interrupt the player with on every launch - it
+    -- is only worth raising when a request actually fails to connect (see fail_item).
+    M.proxy_hint = cstr(core.at_proxy_hint()) or ""
+    if M.proxy_hint ~= "" then
+        util.info(mod, "proxy note: %s", M.proxy_hint)
+    end
+    return M.proxy_hint
+end
+
 function M.start(mod, report, lang)
     M.wire_engine_health(engines)
     local engine = engines.resolve(mod, lang)
@@ -2457,21 +2483,7 @@ function M.start(mod, report, lang)
         end
         M.state.model_switch_checked = true
     else
-        -- Proxy: only an address typed in the mod options is used. Empty means a
-        -- forced direct connection; the Windows system proxy is never read.
-        local proxy = mod:get("proxy")
-        if type(proxy) ~= "string" then
-            proxy = ""
-        end
-        core.at_set_proxy(proxy)
-        util.info(mod, "proxy: %s", tostring(cstr(core.at_proxy_in_use())))
-        -- Log only. DMF shows warnings as on-screen notifications, and the direct-mode
-        -- proxy hint is not something to interrupt the player with on every launch - it
-        -- is only worth raising when a request actually fails to connect (see fail_item).
-        M.proxy_hint = cstr(core.at_proxy_hint()) or ""
-        if M.proxy_hint ~= "" then
-            util.info(mod, "proxy note: %s", M.proxy_hint)
-        end
+        M.sync_proxy(mod)
 
         -- drop providers this session already found to be unreachable
         providers = usable_providers(providers)

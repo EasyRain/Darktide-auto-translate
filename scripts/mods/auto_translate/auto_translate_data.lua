@@ -264,10 +264,22 @@ return {
                         max_length = 256,
                     },
                     {
-                        setting_id = "proxy",
-                        type = "text",
-                        default_value = "",
-                        max_length = 128,
+                        -- Off by default: with the switch off, the Proxy field below is the only
+                        -- proxy route (empty = direct). Turning it on uses the Windows system
+                        -- proxy and makes the field below inert and hidden. DMF itself shows a
+                        -- checkbox's sub_widgets when checked, so auto_translate.lua flips this
+                        -- one checkbox's field in the visibility pass (see the hook there).
+                        setting_id = "use_system_proxy",
+                        type = "checkbox",
+                        default_value = false,
+                        sub_widgets = {
+                            {
+                                setting_id = "proxy",
+                                type = "text",
+                                default_value = "",
+                                max_length = 128,
+                            },
+                        },
                     },
                     {
                         -- How long the queue waits after a service rate limit (HTTP 429) before it
