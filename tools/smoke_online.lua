@@ -2582,6 +2582,8 @@ do
     local queue_order = { "google_clients5", "mymemory" }
     check("tier step: the check starts for two providers",
         tier.begin(check_mod, "zh-cn", queue_order), true)
+    check("tier step: status tells the HUD the provider check is active",
+        online.status().checking_providers, true)
     local ok, err = pcall(tier.step, check_mod)
     check("tier step: launching the parallel batch does not throw", ok, true)
     if not ok then print("       error: " .. tostring(err)) end
@@ -2612,6 +2614,8 @@ do
         queue_order[2], "google_clients5")
     check("tier step: the status provider is the same winner",
         online.state.provider, "mymemory")
+    check("tier step: and the HUD can leave the checking state",
+        online.status().checking_providers, false)
     check("tier step: and is no longer busy", online.busy(), false)
 
     -- Drop any remaining probe state and put the fixtures back for the tests that follow.

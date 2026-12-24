@@ -107,7 +107,7 @@ print("smoke_hud: all checks passed")
 local stub_status = {
     lang = "zh-cn", loading = false, running = true, finished = false, queued = 40,
     done = 12, left = 28, failed = 0, refused = 0, cooldown = 0, waiting = 0,
-    provider = "bing", last_error = nil,
+    provider = "bing", checking_providers = false, last_error = nil,
 }
 local stub_mod = {
     get = function(_, key) return key == "progress_hud" and true or nil end,
@@ -133,3 +133,16 @@ stub_status.running = true
 hud.visible_until = 0
 hud.compose_for_tests(200)
 check_true("a cache hit still keeps the window open", (hud.visible_until or 0) > 200)
+
+-- The startup preflight is not item progress: show what the run is doing until it has
+-- picked a provider, then switch back to the regular translated/left lines.
+stub_status.checking_providers = true
+local checking = hud.compose_for_tests(201)
+check_true("checking providers uses its own line", checking ~= second)
+check("checking line names the provider check", checking and checking[1].text,
+    "mod_name  hud_checking_providers")
+check("checking has no item-progress line yet", checking and #checking, 1)
+stub_status.checking_providers = false
+local restored = hud.compose_for_tests(202)
+check("after the check the item progress comes back", restored and restored[1].text,
+    "mod_name  hud_progress")

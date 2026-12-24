@@ -4995,6 +4995,7 @@ function M.status()
         -- used to show "N left" for the whole of it: a player watching a free endpoint time out saw a
         -- stall. This is the age of the request in flight, so the HUD can count it down too.
         waiting = inflight and inflight.since and math.max(0, math.floor(elapsed - inflight.since)) or 0,
+        checking_providers = tier_probe ~= nil,
         last_error = M.state.last_error,
         disabled_providers = table.concat(disabled, ", "),
     }

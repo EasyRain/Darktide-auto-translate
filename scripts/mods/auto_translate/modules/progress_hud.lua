@@ -257,18 +257,29 @@ local function compose(t)
         tostring(status.lang), tostring(status.loading), tostring(status.running),
         tostring(status.finished), tostring(status.done), tostring(queued), tostring(status.left),
         tostring(status.failed), tostring(status.refused), tostring(status.cooldown),
-        tostring(status.waiting), tostring(status.provider), tostring(status.last_error),
+        tostring(status.waiting), tostring(status.provider), tostring(status.checking_providers),
+        tostring(status.last_error),
     }, "|")
     if signature == cache_key then
         return cache_lines
     end
 
     local lines = {}
+    local header = status.checking_providers
+        and mod:localize("hud_checking_providers")
+        or mod:localize("hud_progress", status.done or 0, queued)
     lines[#lines + 1] = {
-        text = string.format("%s  %s", mod:localize("mod_name"),
-            mod:localize("hud_progress", status.done or 0, queued)),
+        text = string.format("%s  %s", mod:localize("mod_name"), header),
         color = TEXT,
     }
+    if status.checking_providers then
+        -- The startup check is a preflight: until it picks a provider there are no item
+        -- results to report yet. Say what the run is actually doing instead of showing a
+        -- motionless 0 / N counter. Once the batch finishes this branch stops being taken
+        -- and the regular progress lines take over.
+        cache_key, cache_lines = signature, lines
+        return lines
+    end
 
     if status.loading then
         -- The offline model is read from disk in the background; say so, because
