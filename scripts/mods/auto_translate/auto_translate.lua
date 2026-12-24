@@ -682,6 +682,13 @@ function mod.refresh_network()
     end
 end
 
+-- Mod options: "Test proxy".
+-- Sends one tiny request through the route currently selected by the proxy options and
+-- reports whether that route works (direct, explicit proxy, or Windows system proxy).
+function mod.test_proxy()
+    online.test_proxy(mod)
+end
+
 -- Mod options: "Test the online engine".
 --
 -- One sample string through the configured service, with the request, the status and the

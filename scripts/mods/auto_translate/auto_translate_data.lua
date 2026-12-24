@@ -282,6 +282,15 @@ return {
                         },
                     },
                     {
+                        -- Tests the route currently selected by the checkbox above (direct, the
+                        -- explicit proxy, or the Windows system proxy). Kept outside the checkbox's
+                        -- sub-widgets so it remains available while "Use system proxy" is on.
+                        setting_id = "test_proxy",
+                        type = "button",
+                        button_text = "test_proxy",
+                        function_name = "test_proxy",
+                    },
+                    {
                         -- How long the queue waits after a service rate limit (HTTP 429) before it
                         -- tries again. The request interval doubles on its own at the same time
                         -- (online.lua), so this is only the breather a player may want to make

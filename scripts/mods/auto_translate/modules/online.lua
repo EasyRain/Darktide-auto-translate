@@ -2317,6 +2317,8 @@ end
 -- just before the next request goes out. Deferring beats refusing: "press again in a moment" was the answer every
 -- time a player actually wanted to test something.
 local pending_test = nil
+-- M.pending_proxy_test: a "Test proxy" press waiting for the gap between requests (on M,
+-- like the other helpers that keep this file under LuaJIT's 200-local limit).
 
 function M.request_test(mod, lang)
     pending_test = { mod = mod, lang = lang or M.state.lang }
@@ -2618,6 +2620,7 @@ function M.stop(mod)
     -- A deliberate stop cancels a test that was waiting for a gap; otherwise the test would fire later, after the
     -- player had already switched the run off.
     pending_test = nil
+    M.pending_proxy_test = nil
 end
 
 local function finish(mod, reason)
@@ -4201,6 +4204,84 @@ end
 -- ---------------------------------------------------------------------------
 -- Per-frame driver
 -- ---------------------------------------------------------------------------
+-- "Test proxy": a tiny GET through whatever route the proxy options currently select.
+-- Success is an HTTP 2xx (the endpoint answers 204); a transport error or a non-2xx answer is
+-- reported with the provider-less reason, not through the translation queue's failure bookkeeping.
+function M.finish_proxy_probe(mod, req, result, http_code, win)
+    local ok_http = result == 0 and http_code >= 200 and http_code < 300
+    local reason
+    if result ~= 0 then
+        local text = win ~= 0 and cstr(core.at_win_error_text(win)) or nil
+        reason = string.format("network error %d (%s)", result, text or "no detail")
+    elseif not ok_http then
+        reason = string.format("HTTP %d", http_code)
+    end
+    local route = tostring(req.route or "")
+    local shown = route:match("^(.-) %(") or route
+    if ok_http then
+        if req.direct then
+            util.info(mod, "proxy test: direct connection works (HTTP %d)", http_code)
+            util.popup(mod, "proxy_test_ok_direct", http_code)
+        else
+            util.info(mod, "proxy test: proxy connection works via %s (HTTP %d)", shown, http_code)
+            util.popup(mod, "proxy_test_ok_proxy", shown, http_code)
+        end
+    else
+        local hint = cstr(core.at_proxy_hint()) or ""
+        if hint ~= "" then
+            reason = reason .. " - " .. hint
+        end
+        if req.direct then
+            util.warn(mod, "proxy test: direct connection failed: %s", reason)
+            util.popup(mod, "proxy_test_failed_direct", reason)
+        else
+            util.warn(mod, "proxy test: proxy connection failed via %s: %s", shown, reason)
+            util.popup(mod, "proxy_test_failed_proxy", shown, reason)
+        end
+    end
+end
+
+function M.start_proxy_probe(mod)
+    M.sync_proxy(mod)
+    local route = tostring(cstr(core.at_proxy_in_use()) or "")
+    local job = core.at_http_get("https://cp.cloudflare.com", "/generate_204")
+    if job <= 0 then
+        util.popup(mod, "custom_test_failed", tostring(cstr(core.at_error()) or "could not start the request"))
+        return false
+    end
+    inflight = {
+        kind = "proxy_probe",
+        job = job,
+        provider = "cloudflare_204",
+        route = route,
+        direct = (route:sub(1, 5) == "none "),
+    }
+    util.info(mod, "proxy test: queued GET https://cp.cloudflare.com/generate_204 via %s", route)
+    return true
+end
+
+-- Called from the options button. If a request is already in flight, remember the press and
+-- run it in the next gap instead of refusing (the same contract as the online-engine test).
+function M.test_proxy(mod)
+    if not core then
+        local _, why = M.load_core(mod)
+        if not core then
+            util.popup(mod, "custom_test_failed", tostring(why))
+            return false
+        end
+    end
+    if not ensure_buffers() then
+        util.popup(mod, "custom_test_failed", "could not allocate request buffers")
+        return false
+    end
+    if inflight then
+        M.pending_proxy_test = { mod = mod }
+        util.info(mod, "a request is in flight; the proxy test runs when it finishes")
+        return true
+    end
+    return M.start_proxy_probe(mod)
+end
+
 function M.update(mod, dt)
     elapsed = elapsed + (dt or 0)
 
@@ -4385,6 +4466,11 @@ function M.update(mod, dt)
                 return
             end
 
+            if req.kind == "proxy_probe" then
+                M.finish_proxy_probe(mod, req, result, http_code, win_buf[0])
+                return
+            end
+
             if req.kind == "probe" then
                 -- The test button: show what came back and stop. Nothing is stored, and the
                 -- reply is shown as it is, so a wrong response path is obvious.
@@ -4516,6 +4602,10 @@ function M.update(mod, dt)
             -- The reply is read with the same wire form the request went out in.
             current_wire = wire_for(req.provider)
             inflight = nil
+            if req.kind == "proxy_probe" then
+                M.finish_proxy_probe(mod, req, -1, 0, 0)
+                return
+            end
             fail_item(mod, req, "native core poll failed", 0, true)
         else
             -- still waiting; one request in flight at a time
@@ -4527,6 +4617,12 @@ function M.update(mod, dt)
     -- shown its reply above. This gate used to sit at the top of the function, where it also
     -- skipped the collection of a probe's reply.
     if not M.state.running then
+        if M.pending_proxy_test and not inflight then
+            local req = M.pending_proxy_test
+            M.pending_proxy_test = nil
+            M.start_proxy_probe(req.mod)
+            return
+        end
         if pending_test and not inflight then
             local req = pending_test
             pending_test = nil
@@ -4552,6 +4648,12 @@ function M.update(mod, dt)
     end
 
     -- 4. a test the button deferred: this is the gap it was waiting for
+    if M.pending_proxy_test then
+        local req = M.pending_proxy_test
+        M.pending_proxy_test = nil
+        M.start_proxy_probe(req.mod)
+        return
+    end
     if pending_test then
         local req = pending_test
         pending_test = nil

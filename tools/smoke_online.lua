@@ -2275,6 +2275,74 @@ do
         "HTTP 400: Bad request. Reason: Value for 'source_lang' not supported.")
     fake_http_core.at_json_string_at = extract_translation
 
+    -- "Test proxy": sends the Cloudflare 204 URL through the route the proxy options
+    -- select and reports whether it works. Direct, explicit proxy and failure are
+    -- distinguished by the popup key and arguments.
+    do
+        local saved_get = fake_http_core.at_http_get
+        local saved_poll = fake_http_core.at_http_poll
+        local saved_in_use = fake_http_core.at_proxy_in_use
+        local saved_hint = fake_http_core.at_proxy_hint
+        local saved_proxy_flag = fake_http_core.at_set_use_system_proxy
+        local saved_proxy_addr = fake_http_core.at_set_proxy
+        local proxy_seen = {}
+        local route = "none (direct connection; Windows system proxy is ignored)"
+        local sent = nil
+        local got_code = 204
+        local got_result = 0
+        fake_http_core.at_proxy_in_use = function() return route end
+        fake_http_core.at_proxy_hint = function() return "" end
+        fake_http_core.at_set_use_system_proxy = function(flag) return 1 end
+        fake_http_core.at_set_proxy = function(addr) return 1 end
+        fake_http_core.at_http_get = function(host, path)
+            sent = { host = ffi.string(host), path = ffi.string(path) }
+            ready = true
+            return 81
+        end
+        fake_http_core.at_http_poll = function(id, result, code, body, cap, len)
+            if not ready then return 0 end
+            ready = false
+            id[0], result[0], code[0], len[0] = 81, got_result, got_code, 0
+            return 1
+        end
+        online.init({ popup = function(_, key, ...) proxy_seen[#proxy_seen + 1] = { key = key, args = { ... } } end,
+                      info = function() end, warn = function() end, log = function() end },
+                    nil, probe_glossary, probe_engines, nil, cu)
+        online.state.running = false
+        shipped.proxy = ""
+        shipped.use_system_proxy = false
+        check("proxy test: button is accepted", online.test_proxy(probe_mod), true)
+        check("proxy test: goes to Cloudflare's 204 endpoint",
+            sent ~= nil and sent.host == "https://cp.cloudflare.com" and sent.path == "/generate_204", true)
+        online.update(probe_mod, 0.016)
+        check("proxy test: direct success is reported",
+            proxy_seen[#proxy_seen] and proxy_seen[#proxy_seen].key, "proxy_test_ok_direct")
+        check("proxy test: direct success carries the HTTP code",
+            proxy_seen[#proxy_seen] and proxy_seen[#proxy_seen].args[1], 204)
+        route = "127.0.0.1:7890 (set in the mod options)"
+        shipped.proxy = "127.0.0.1:7890"
+        online.test_proxy(probe_mod)
+        online.update(probe_mod, 0.016)
+        check("proxy test: explicit proxy success names the address",
+            proxy_seen[#proxy_seen] and proxy_seen[#proxy_seen].key == "proxy_test_ok_proxy"
+                and proxy_seen[#proxy_seen].args[1] == "127.0.0.1:7890"
+                and proxy_seen[#proxy_seen].args[2] == 204, true)
+        got_code = 403
+        online.test_proxy(probe_mod)
+        online.update(probe_mod, 0.016)
+        check("proxy test: HTTP 403 is a failed proxy test",
+            proxy_seen[#proxy_seen] and proxy_seen[#proxy_seen].key, "proxy_test_failed_proxy")
+        check("proxy test: the failure carries HTTP 403",
+            proxy_seen[#proxy_seen] and proxy_seen[#proxy_seen].args[2], "HTTP 403")
+        fake_http_core.at_http_get = saved_get
+        fake_http_core.at_http_poll = saved_poll
+        fake_http_core.at_proxy_in_use = saved_in_use
+        fake_http_core.at_proxy_hint = saved_hint
+        fake_http_core.at_set_use_system_proxy = saved_proxy_flag
+        fake_http_core.at_set_proxy = saved_proxy_addr
+    end
+
+
     -- The reply buffer, matching at_core.c's AT_MAX_BODY (asserted on that side too, from the
     -- selftest). Too small is not a theoretical concern: Bing's translator page measured
     -- 645,986 bytes with its session block at offset 579,411, and a 256 KB buffer cut the block
