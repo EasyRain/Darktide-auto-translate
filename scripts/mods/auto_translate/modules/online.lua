@@ -2061,23 +2061,23 @@ end
 -- The order the free endpoints are tried in is learnt (FIRST_PROVIDER_SETTING), but that learning only
 -- ever came from real translations, so the first strings of a session paid for whichever endpoint was
 -- blocked or throttled on the player's network. Measured in a game log with a fixed order: 2 min 19 s
--- of timeouts before the first key came back. One tiny request per endpoint answers the same question
--- before the queue starts, so the run begins on an endpoint that was just proven.
+-- of timeouts before the first key came back. One tiny request per endpoint answers the same question,
+-- so later strings start on an endpoint that was just proven.
 --
--- Only the keyless tier (a key or the offline model has nothing to choose between), once per session,
--- and the queue waits for it - up to a budget, so a dead network cannot hold the run forever. The
--- player can turn it off. A failure here ranks an endpoint down for the session but does *not* count
--- towards the three-strike breaker: a network that is not up yet when the game starts must not cost
--- the player an endpoint all session.
+-- The check is a parallel batch: after the first real translation has gone out, all usable free
+-- endpoints get one short request at the same time. The worker pool in at_core.c runs them
+-- concurrently and Lua tracks each job id separately, so the whole check costs one slow host's
+-- timeout rather than the sum. The normal translation queue stays serial: while probes are pending
+-- no translation request is dispatched. A failure here ranks an endpoint down for the session but
+-- does *not* count towards the three-strike breaker: a network that is not up yet when the game
+-- starts must not cost the player an endpoint all session.
 -- ---------------------------------------------------------------------------
 local TIER_PROBE_TEXT = "Reload Speed"
-local TIER_PROBE_TIMEOUT = 8        -- one endpoint that has not answered by now is not a first choice
-local TIER_PROBE_BUDGET = 20        -- the whole check, so a dead network cannot hold the run
+local TIER_PROBE_BUDGET = 20        -- whole check; parallel probes make the per-host timeout the real cap
 local TIER_PROBE_SETTING = "check_free_services"
-local tier_probe = nil              -- { list, index, sent_at, answered, failed } while checking
+local tier_probe = nil              -- { list, started, pending, pending_count, deadline, answered, failed } while checking
 local tier_probe_done = false       -- one check per session
-local min_interval                  -- forward declaration: the check paces itself with it, and the
-                                    -- real definition sits further down with the other pace helpers
+local min_interval                  -- forward declaration: the real definition sits below the pace helpers
 
 local function tier_probe_enabled(mod)
     if type(mod) ~= "table" or type(mod.get) ~= "function" then
@@ -2104,9 +2104,9 @@ local function begin_tier_probe(mod, lang)
     end
     tier_probe = {
         list = list,
-        index = 0,
-        provider = nil,
-        sent_at = 0,
+        started = false,
+        pending = {},
+        pending_count = 0,
         deadline = elapsed + TIER_PROBE_BUDGET,
         answered = {},
         failed = {},
@@ -2121,19 +2121,20 @@ local function tier_probe_record(mod, name, ok, why)
         return
     end
     if ok then
+        local first_answer = #tier_probe.answered == 0
         tier_probe.answered[#tier_probe.answered + 1] = name
         note_provider_success(name)
-        provider_answered(mod, name)
+        -- Parallel replies arrive in completion order, not list order: remember the
+        -- first responder once, instead of letting whichever finished last become the
+        -- next session's preferred endpoint.
+        if first_answer then
+            provider_answered(mod, name)
+        end
     else
         tier_probe.failed[#tier_probe.failed + 1] = name
         provider_failures[name] = (provider_failures[name] or 0) + 1
         util.info(mod, "%s did not answer the check (%s)", tostring(name), tostring(why or "no reply"))
     end
-    tier_probe.provider = nil
-    tier_probe.sent_at = 0
-    -- The check is not a run, so it does not go through the run's pacing; it paces itself instead.
-    -- Five requests back to back is exactly what the check exists to avoid provoking.
-    tier_probe.next_at = elapsed + min_interval(M.state.engine or "online_free")
 end
 
 local function tier_probe_finish(mod)
@@ -2151,7 +2152,7 @@ local function tier_probe_finish(mod)
     end
 end
 
--- Sends one check request. Mirrors the dispatch's request building, minus masking: the sample is
+-- Builds one check request. Mirrors the dispatch's request building, minus masking: the sample is
 -- plain text, and what is being measured is whether the endpoint answers at all.
 -- A provider may need a second value beside its key: Azure the resource's region (a header of its own),
 -- Baidu an appid (half of its signature). The core holds each until its next call, so *every* place that
@@ -2172,16 +2173,15 @@ local function hand_over_provider_options(mod, provider)
     end
 end
 
--- Sends one short probe to a free endpoint. Kept on M (rather than as another file-level local):
--- online.lua is at LuaJIT's 200-local ceiling, and the original local sender was lost in that
--- cleanup (#fed4dd9). The queue and the probe share the one inflight slot.
+-- Queue one short probe for a free endpoint. Kept on M (rather than as another file-level local):
+-- online.lua is at LuaJIT's 200-local ceiling. It returns the native job id and records the growing
+-- pending table; the batch is polled by M.tier_probe_poll, not through the single `inflight` slot.
 M.tier_probe_send = function(mod, provider)
-    local ffi = Mods.lua.ffi
     local api_key = nil
     if provider_needs_key(provider) then
         api_key = mod:get("online_api_key")
         if type(api_key) ~= "string" or api_key == "" then
-            return false
+            return nil
         end
     end
     hand_over_provider_options(mod, provider)
@@ -2189,14 +2189,14 @@ M.tier_probe_send = function(mod, provider)
         core.at_online_path(provider, api_key, "en", M.state.lang or "en", TIER_PROBE_TEXT,
             path_buf, PATH_CAP) == 0 or
         core.at_online_headers(provider, api_key, headers_buf, 1024) == 0 then
-        return false
+        return nil
     end
 
     local job
     if core.at_online_uses_post(provider) == 1 then
         if core.at_online_body(provider, "en", M.state.lang or "en", TIER_PROBE_TEXT,
             body_buf, BODY_CAP) == 0 then
-            return false
+            return nil
         end
         job = core.at_http_post(host_buf, path_buf, core.at_online_content_type(provider),
             headers_buf, body_buf)
@@ -2204,17 +2204,37 @@ M.tier_probe_send = function(mod, provider)
         job = core.at_http_get_ex(host_buf, path_buf, headers_buf)
     end
     if job <= 0 then
-        return false
+        return nil
     end
 
-    inflight = { kind = "tier_probe", provider = provider, job = job }
-    tier_probe.provider = provider
-    tier_probe.sent_at = elapsed
+    tier_probe.pending[job] = { name = provider, bootstrap = false }
+    tier_probe.pending_count = tier_probe.pending_count + 1
     util.log(mod, "checking %s", tostring(provider))
-    return true
+    return job
 end
 
--- Drives the check from M.update. True means "still checking, hold the queue".
+-- The page fetch for an endpoint whose session is not open yet (Bing). It is just another job in
+-- the parallel batch; when its result arrives tier_probe_poll parses the page and queues the
+-- actual one-string translation job for that provider.
+M.tier_probe_enqueue_page = function(mod, provider)
+    if core.at_online_host(provider, nil, host_buf, 512) == 0 or
+        core.at_online_bootstrap_path(provider, path_buf, PATH_CAP) == 0 or
+        core.at_online_headers(provider, nil, headers_buf, 1024) == 0 then
+        return nil
+    end
+    local job = core.at_http_get_ex(host_buf, path_buf, headers_buf)
+    if job <= 0 then
+        return nil
+    end
+    tier_probe.pending[job] = { name = provider, bootstrap = true }
+    tier_probe.pending_count = tier_probe.pending_count + 1
+    util.log(mod, "checking %s session page", tostring(provider))
+    return job
+end
+
+-- Starts the whole batch at once. Called once, after the first real translation has gone out.
+-- Returns true when at least one job is pending; the caller then leaves the translation queue
+-- paused while M.tier_probe_poll collects the results.
 local function tier_probe_step(mod)
     if not tier_probe then
         return false
@@ -2224,53 +2244,87 @@ local function tier_probe_step(mod)
         tier_probe_finish(mod)
         return false
     end
-    if tier_probe.next_at and elapsed < tier_probe.next_at then
-        return true             -- its own gap between two endpoints; the deadline above still bounds it
+    if tier_probe.started then
+        return tier_probe.pending_count > 0
     end
-    if inflight and not inflight.since then
-        -- Stamped once, here, rather than at each of the six places a request is started.
-        inflight.since = elapsed
-    end
-    if inflight then
-        if inflight.kind == "bootstrap" then
-            -- bing's page. Its own reply branch records the outcome and clears inflight; the clock
-            -- here is what stops a page that never arrives from holding the run (a late reply is then
-            -- dropped as stale, because inflight is gone).
-            if tier_probe.sent_at > 0 and elapsed - tier_probe.sent_at > TIER_PROBE_TIMEOUT then
-                local provider = inflight.provider
-                inflight = nil
-                tier_probe_record(mod, provider, false, "no answer in time")
+    tier_probe.started = true
+    for _, name in ipairs(tier_probe.list) do
+        if not disabled_providers[name] then
+            if session_ready(name) then
+                if not M.tier_probe_send(mod, name) then
+                    tier_probe_record(mod, name, false, "the request could not be built")
+                end
+            elseif not M.tier_probe_enqueue_page(mod, name) then
+                tier_probe_record(mod, name, false, "no session")
             end
-            return true
         end
-        if tier_probe.sent_at > 0 and elapsed - tier_probe.sent_at > TIER_PROBE_TIMEOUT then
-            local provider = inflight.provider
-            inflight = nil          -- whatever arrives later is discarded as stale
-            tier_probe_record(mod, provider, false, "no answer in time")
+    end
+    if tier_probe and tier_probe.pending_count == 0 then
+        tier_probe_finish(mod)
+    end
+    return tier_probe ~= nil and tier_probe.pending_count > 0
+end
+
+-- Takes one completed result out of the native queue and attributes it to its provider by job id.
+-- A non-2xx reply or one without a parseable translation counts as a failed probe (ranked down,
+-- not disabled). When the last pending job is done the check is finished here.
+M.tier_probe_poll = function(mod)
+    if not tier_probe or tier_probe.pending_count <= 0 then
+        return false
+    end
+    local ffi = Mods.lua.ffi
+    local rc = core.at_http_poll(id_buf, result_buf, code_buf, body_buf, BODY_CAP, len_buf, win_buf)
+    if rc ~= 1 then
+        return false
+    end
+    local id = id_buf[0]
+    local pending = tier_probe.pending[id]
+    if not pending then
+        util.info(mod, "discarding stale response %d (startup check)", id)
+        return false
+    end
+    tier_probe.pending[id] = nil
+    tier_probe.pending_count = tier_probe.pending_count - 1
+    local result = result_buf[0]
+    local http_code = code_buf[0]
+    local name = pending.name
+
+    if pending.bootstrap then
+        if result == 0 and http_code >= 200 and http_code < 300 and
+            core.at_online_bootstrap_parse(body_buf) == 1 then
+            if not M.tier_probe_send(mod, name) then
+                tier_probe_record(mod, name, false, "the request could not be built")
+            end
+        else
+            local why
+            if result ~= 0 then
+                why = "transport " .. tostring(result)
+            elseif http_code < 200 or http_code >= 300 then
+                why = "HTTP " .. tostring(http_code)
+            else
+                why = cstr(core.at_online_error()) or "the session page carried no session"
+            end
+            tier_probe_record(mod, name, false, why)
         end
-        return true
+    elseif result == 0 and http_code >= 200 and http_code < 300 then
+        local parsed = core.at_online_parse(name, ffi.string(body_buf, len_buf[0]),
+            out_buf, SMALL_CAP)
+        if parsed > 0 then
+            tier_probe_record(mod, name, true)
+        else
+            tier_probe_record(mod, name, false,
+                cstr(core.at_online_error()) or "the reply carried no translation")
+        end
+    else
+        tier_probe_record(mod, name, false,
+            result ~= 0 and ("transport " .. tostring(result))
+                         or ("HTTP " .. tostring(http_code)))
     end
 
-    while tier_probe.index < #tier_probe.list do
-        tier_probe.index = tier_probe.index + 1
-        local name = tier_probe.list[tier_probe.index]
-        if not disabled_providers[name] then
-            if not session_ready(name) then
-                if start_bootstrap(mod, name) then
-                    tier_probe.provider = name
-                    tier_probe.sent_at = elapsed
-                    return true
-                end
-                tier_probe_record(mod, name, false, "no session")
-            elseif not M.tier_probe_send(mod, name) then
-                tier_probe_record(mod, name, false, "the request could not be built")
-            else
-                return true
-            end
-        end
+    if tier_probe and tier_probe.pending_count == 0 then
+        tier_probe_finish(mod)
     end
-    tier_probe_finish(mod)
-    return false
+    return true
 end
 
 -- Some services limit by requests per second, and the engine's interval is not their limit. Baidu's free
@@ -2334,6 +2388,7 @@ M.pick_provider_for_tests = pick_provider
 M.tier_probe_for_tests = {
     begin = begin_tier_probe,
     step = tier_probe_step,
+    poll = M.tier_probe_poll,
     record = tier_probe_record,
     finish = tier_probe_finish,
     enabled = tier_probe_enabled,
@@ -2351,7 +2406,7 @@ end
 -- True while a request (translation, test or startup check) is in flight. The test button needs this: it stops
 -- the queue, and the run can only be picked back up once its own reply has been handed in.
 function M.busy()
-    return inflight ~= nil
+    return inflight ~= nil or (tier_probe ~= nil and tier_probe.pending_count > 0)
 end
 
 -- A test the player asked for while a request was in flight. The queue keeps one request outstanding almost all
@@ -2600,8 +2655,8 @@ function M.start(mod, report, lang)
     M.state.unchanged = 0
     M.state.last_error = nil
 
-    -- The keyless tier is what this run will use: find out which endpoint answers, alongside the run
-    -- rather than in front of it (see tier_probe). The check never holds the queue.
+    -- The keyless tier is what this run will use: find out which endpoints answer as a parallel
+    -- batch after the first real request (see tier_probe). The first key is never held back.
     if M.state.running and engine == "online_free" and not is_local then
         begin_tier_probe(mod, lang)
     end
@@ -4320,7 +4375,7 @@ function M.test_proxy(mod)
         util.popup(mod, "custom_test_failed", "could not allocate request buffers")
         return false
     end
-    if inflight then
+    if inflight or (tier_probe and tier_probe.pending_count > 0) then
         M.pending_proxy_test = { mod = mod }
         util.info(mod, "a request is in flight; the proxy test runs when it finishes")
         return true
@@ -4491,27 +4546,6 @@ function M.update(mod, dt)
             local result = result_buf[0]   -- 0 = completed, <0 = transport failure
             local http_code = code_buf[0]  -- only meaningful when result == 0
 
-            if req.kind == "tier_probe" then
-                -- The startup check: record the outcome, then the next endpoint goes out. A reply that
-                -- is not a 2xx, or carries no translation, is a failure for the check (ranked down,
-                -- not disabled) - the endpoints that answer here are the ones the run starts on.
-                if result == 0 and http_code >= 200 and http_code < 300 then
-                    local parsed = core.at_online_parse(req.provider, ffi.string(body_buf, len_buf[0]),
-                        out_buf, SMALL_CAP)
-                    if parsed > 0 then
-                        tier_probe_record(mod, req.provider, true)
-                    else
-                        tier_probe_record(mod, req.provider, false,
-                            cstr(core.at_online_error()) or "the reply carried no translation")
-                    end
-                else
-                    tier_probe_record(mod, req.provider, false,
-                        result ~= 0 and ("transport " .. tostring(result))
-                                     or ("HTTP " .. tostring(http_code)))
-                end
-                return
-            end
-
             if req.kind == "proxy_probe" then
                 M.finish_proxy_probe(mod, req, result, http_code, win_buf[0])
                 return
@@ -4659,6 +4693,17 @@ function M.update(mod, dt)
         end
     end
 
+    -- 1b. The parallel startup check has its own job ids. While any are pending no
+    -- translation request is in flight (dispatch is gated below), so the result slot is
+    -- free; one finished probe is attributed per frame. When the last one is in, the run
+    -- continues with the order it just learned.
+    if not inflight and tier_probe and tier_probe.pending_count > 0 then
+        M.tier_probe_poll(mod)
+        if tier_probe and tier_probe.pending_count > 0 then
+            return
+        end
+    end
+
     -- Everything below drives a *run* (pacing, queue, dispatch); a probe stops here, having
     -- shown its reply above. This gate used to sit at the top of the function, where it also
     -- skipped the collection of a probe's reply.
@@ -4675,9 +4720,10 @@ function M.update(mod, dt)
             M.send_probe(req.mod, req.lang)
             return
         end
-        -- A one-key run can finish with the startup check still pending. Keep going in the
-        -- leftover budget; this is bookkeeping only and must not hold back the "finished" popup.
-        if tier_probe and inflight == nil and (tier_probe.next_at or 0) <= elapsed then
+        -- A one-key run can finish before the first real request's gap launched the batch.
+        -- Start it only after the run is already finished; this is bookkeeping and must not
+        -- hold back the "finished" popup.
+        if tier_probe and inflight == nil and not tier_probe.started then
             tier_probe_step(mod)
         end
         return
@@ -4713,11 +4759,11 @@ function M.update(mod, dt)
         return
     end
 
-    -- 5. the startup check uses the gap after at least one real request. The first translation
-    -- always goes out immediately (q_count == queued); from then on a pending probe gets its
-    -- short turn while the queue is waiting between requests. The old call after dispatch could
-    -- never run: dispatch had just set inflight.
-    if tier_probe and inflight == nil and (tier_probe.next_at or 0) <= elapsed
+    -- 5. launch the parallel startup batch in the gap after at least one real request. The
+    -- first translation always goes out immediately (q_count == queued); once the batch is
+    -- started its pending count holds the queue (block 1b) until every probe is received or
+    -- the shared deadline expires.
+    if tier_probe and not tier_probe.started and inflight == nil
         and q_count() < (M.state.queued or 0) then
         if tier_probe_step(mod) then
             return
@@ -4903,7 +4949,7 @@ function M.probe(mod, lang)
             return false
         end
     end
-    if inflight then
+    if inflight or (tier_probe and tier_probe.pending_count > 0) then
         util.popup(mod, "custom_test_busy")
         return false
     end

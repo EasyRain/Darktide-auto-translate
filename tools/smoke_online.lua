@@ -2507,23 +2507,29 @@ do
     tier.reset()
 end
 
--- The startup check also has to *send* a probe. When the sender was accidentally deleted,
+-- The startup check must actually queue its probes. When the sender was accidentally deleted,
 -- nothing exercised tier_probe_step, so the suite stayed green while the check could only
 -- fail with a nil call on the one path that reached it.
+--
+-- The batch is parallel in the native core; here a fake core records both GETs before any
+-- result is delivered, proving the Lua side queues every provider at once and attributes
+-- each returned job id to its own provider.
 do
     local tier = online.tier_probe_for_tests
     local previous_engine = online.state.engine
     local previous_providers_for = probe_engines.providers_for
-    local sent = nil
+    local sent = {}
+    local results = {}
+    local next_job = 100
     local probe_core = {
         at_online_needs_key = function() return 0 end,
         at_online_bootstrap_needed = function() return 0 end,
         at_online_host = function(provider, api_key, out, cap)
-            ffi.copy(out, "api.mymemory.translated.net")
+            ffi.copy(out, provider == "mymemory" and "api.mymemory.translated.net" or "clients5.google.com")
             return 1
         end,
         at_online_path = function(provider, api_key, src, dst, text, out, cap)
-            ffi.copy(out, "/get?q=test&langpair=en%7Czh-CN")
+            ffi.copy(out, "/get?q=test")
             return 1
         end,
         at_online_headers = function(provider, api_key, out, cap)
@@ -2532,10 +2538,26 @@ do
         end,
         at_online_uses_post = function() return 0 end,
         at_http_get_ex = function(host, path, headers)
-            sent = { host = ffi.string(host), path = ffi.string(path) }
-            return 91
+            next_job = next_job + 1
+            sent[#sent + 1] = { id = next_job, host = ffi.string(host) }
+            return next_job
         end,
-        at_http_poll = function() return 0 end,
+        at_http_poll = function(id_out, result_out, code_out, body_out, cap, len_out, win_out)
+            local r = table.remove(results, 1)
+            if not r then return 0 end
+            id_out[0] = r.id
+            result_out[0] = 0
+            code_out[0] = 200
+            local body = r.body or "{}"
+            ffi.copy(body_out, body)
+            len_out[0] = #body
+            return 1
+        end,
+        at_online_parse = function(provider, body, out, cap)
+            local text = "translated"
+            ffi.copy(out, text)
+            return #text
+        end,
         at_poll = function() return 0 end,
         at_model_error = function() return "" end,
         at_error = function() return "" end,
@@ -2550,24 +2572,41 @@ do
         localize = function(_, key) return key end,
     }
 
-    probe_engines.providers_for = function() return { "mymemory" } end
+    probe_engines.providers_for = function() return { "mymemory", "google_clients5" } end
     online.init(probe_util, nil, probe_glossary, probe_engines, nil, cu)
     online.set_core_for_tests(probe_core)
     online.state.engine = "online_free"
     online.state.lang = "zh-cn"
+    pcall(online.stop, check_mod)
     tier.reset()
-    check("tier step: the check starts for one provider", tier.begin(check_mod, "zh-cn"), true)
+    check("tier step: the check starts for two providers", tier.begin(check_mod, "zh-cn"), true)
     local ok, err = pcall(tier.step, check_mod)
-    check("tier step: sending a probe does not throw", ok, true)
+    check("tier step: launching the parallel batch does not throw", ok, true)
     if not ok then print("       error: " .. tostring(err)) end
-    check("tier step: it really sends a request", sent ~= nil, true)
-    check("tier step: to the provider's host",
-        sent and sent.host, "api.mymemory.translated.net")
-    check("tier step: and occupies the shared inflight slot", online.busy(), true)
-    check("tier step: remembering which provider is being checked",
-        tier.state() and tier.state().provider, "mymemory")
+    check("tier step: both providers are sent before any result arrives", #sent, 2)
+    check("tier step: the batch has two pending jobs",
+        tier.state() and tier.state().pending_count, 2)
+    check("tier step: the first job id is mapped to its provider",
+        tier.state() and tier.state().pending[101] and tier.state().pending[101].name, "mymemory")
+    check("tier step: the second job id is mapped to its provider",
+        tier.state() and tier.state().pending[102] and tier.state().pending[102].name, "google_clients5")
+    check("tier step: busy is true while the batch is pending", online.busy(), true)
 
-    -- Drop the live probe and put the fixtures back for the tests that follow.
+    results[#results + 1] = { id = 101, body = "{}" }
+    check("tier step: the poll takes one finished probe", tier.poll(check_mod), true)
+    check("tier step: that provider is recorded", #tier.state().answered, 1)
+    check("tier step: and the other job stays pending", tier.state().pending_count, 1)
+    check("tier step: the first responder is the remembered preference",
+        settings.free_provider_first, "mymemory")
+
+    results[#results + 1] = { id = 102, body = "{}" }
+    tier.poll(check_mod)
+    check("tier step: the batch finishes after the last result", tier.state(), nil)
+    check("tier step: a later parallel answer does not replace the first preference",
+        settings.free_provider_first, "mymemory")
+    check("tier step: and is no longer busy", online.busy(), false)
+
+    -- Drop any remaining probe state and put the fixtures back for the tests that follow.
     pcall(online.stop, check_mod)
     online.set_core_for_tests(fake_http_core)
     online.init(probe_util, nil, probe_glossary, probe_engines, nil, cu)

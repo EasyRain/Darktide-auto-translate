@@ -54,7 +54,9 @@ typedef struct Result {
 
 static CRITICAL_SECTION g_lock;
 static int g_inited = 0;
-static HANDLE g_thread = NULL;
+#define AT_HTTP_WORKERS 5
+static HANDLE g_threads[AT_HTTP_WORKERS] = { NULL };
+static int g_thread_count = 0;
 static volatile LONG g_stop = 0;
 static int g_next_id = 1;
 static Job* g_jobs_head = NULL;
@@ -62,7 +64,6 @@ static Job* g_jobs_tail = NULL;
 static Result* g_results_head = NULL;
 static Result* g_results_tail = NULL;
 static char g_error[256] = { 0 };
-static DWORD g_win_error = 0;
 
 // ---------------------------------------------------------------------------
 // Proxy resolution
@@ -329,15 +330,12 @@ static void set_error(const char* msg)
 
 // Record the Win32/WinHTTP error of the call that just failed. A bare "-13" tells
 // nobody anything; the CLI decodes this into the real message.
-static int fail_with(int code)
+static int fail_with(DWORD* out_win_error, int code)
 {
-    g_win_error = GetLastError();
+    if (out_win_error) {
+        *out_win_error = GetLastError();
+    }
     return code;
-}
-
-static DWORD last_win_error(void)
-{
-    return g_win_error;
 }
 
 static char* dup_str(const char* s)
@@ -446,7 +444,8 @@ static const char* fallback_host_for(const char* host)
 // failure; `out_http_code` carries the HTTP status in the completed case. They are
 // separate on purpose: one value meaning both "no error" and "the 200 we got" is
 // exactly how a caller ends up treating every successful response as a failure.
-static void do_http(const Job* job, int* out_status, int* out_http_code, char** out_body, int* out_len)
+static void do_http(const Job* job, int* out_status, int* out_http_code, char** out_body, int* out_len,
+                    DWORD* out_win_error)
 {
     HINTERNET session = NULL;
     HINTERNET connect = NULL;
@@ -470,7 +469,9 @@ static void do_http(const Job* job, int* out_status, int* out_http_code, char** 
     *out_http_code = 0;
     *out_body = NULL;
     *out_len = 0;
-    g_win_error = 0;
+    if (out_win_error) {
+        *out_win_error = 0;
+    }
 
     // The caller may prefix the host with a scheme. Everything we talk to in
     // production is HTTPS; the plaintext branch exists so the CLI can smoke test
@@ -537,7 +538,7 @@ static void do_http(const Job* job, int* out_status, int* out_http_code, char** 
     session = WinHttpOpen(L"AutoTranslate/0.1", WINHTTP_ACCESS_TYPE_NO_PROXY,
                           WINHTTP_NO_PROXY_NAME, WINHTTP_NO_PROXY_BYPASS, 0);
     if (!session) {
-        *out_status = fail_with(-10);
+        *out_status = fail_with(out_win_error, -10);
         return;
     }
     WinHttpSetTimeouts(session, AT_TIMEOUT_MS, AT_TIMEOUT_MS, AT_TIMEOUT_MS, AT_TIMEOUT_MS);
@@ -551,21 +552,23 @@ static void do_http(const Job* job, int* out_status, int* out_http_code, char** 
             info.lpszProxy = proxy;
             info.lpszProxyBypass = bypass[0] ? bypass : NULL;
             if (!WinHttpSetOption(session, WINHTTP_OPTION_PROXY, &info, sizeof(info))) {
-                g_win_error = GetLastError();
+                if (out_win_error) {
+                    *out_win_error = GetLastError();
+                }
             }
         }
     }
 
     connect = WinHttpConnect(session, whost, port, 0);
     if (!connect) {
-        failure = fail_with(-11);
+        failure = fail_with(out_win_error, -11);
         goto done;
     }
 
     request = WinHttpOpenRequest(connect, job->post ? L"POST" : L"GET", wpath, NULL, WINHTTP_NO_REFERER,
                                  WINHTTP_DEFAULT_ACCEPT_TYPES, flags);
     if (!request) {
-        failure = fail_with(-12);
+        failure = fail_with(out_win_error, -12);
         goto done;
     }
 
@@ -597,11 +600,11 @@ static void do_http(const Job* job, int* out_status, int* out_http_code, char** 
     if (!WinHttpSendRequest(request, headers, (DWORD)-1L,
                             job->post ? (LPVOID)job->body : WINHTTP_NO_REQUEST_DATA,
                             body_len, body_len, 0)) {
-        failure = fail_with(-13);
+        failure = fail_with(out_win_error, -13);
         goto done;
     }
     if (!WinHttpReceiveResponse(request, NULL)) {
-        failure = fail_with(-14);
+        failure = fail_with(out_win_error, -14);
         goto done;
     }
 
@@ -612,7 +615,7 @@ static void do_http(const Job* job, int* out_status, int* out_http_code, char** 
                                 WINHTTP_HEADER_NAME_BY_INDEX, &code, &size, WINHTTP_NO_HEADER_INDEX)) {
             http_code = (int)code;
         } else {
-            failure = fail_with(-15);
+            failure = fail_with(out_win_error, -15);
             goto done;
         }
     }
@@ -670,7 +673,7 @@ static DWORD WINAPI worker_main(LPVOID param)
             char* body = NULL;
             int len = 0;
             DWORD win_error = 0;
-            do_http(job, &status, &http_code, &body, &len);
+            do_http(job, &status, &http_code, &body, &len, &win_error);
 
             // One transport-level retry on an alternate host, for the single host
             // we know is served twice. A completed response is never retried, so a
@@ -680,13 +683,10 @@ static DWORD WINAPI worker_main(LPVOID param)
                 if (alternate_host) {
                     Job alternate = *job;
                     alternate.host = (char*)alternate_host;
-                    do_http(&alternate, &status, &http_code, &body, &len);
+                    do_http(&alternate, &status, &http_code, &body, &len, &win_error);
                 }
             }
 
-            if (status < 0) {
-                win_error = last_win_error();
-            }
             push_result(job->id, status, http_code, body, len, win_error);
         }
 
@@ -703,15 +703,20 @@ static DWORD WINAPI worker_main(LPVOID param)
 
 static void shutdown_core(void)
 {
+    int i;
+
     if (!g_inited) {
         return;
     }
     InterlockedExchange(&g_stop, 1);
-    if (g_thread) {
-        WaitForSingleObject(g_thread, 3000);
-        CloseHandle(g_thread);
-        g_thread = NULL;
+    for (i = 0; i < g_thread_count; i++) {
+        if (g_threads[i]) {
+            WaitForSingleObject(g_threads[i], 3000);
+            CloseHandle(g_threads[i]);
+            g_threads[i] = NULL;
+        }
     }
+    g_thread_count = 0;
 
     while (g_jobs_head) {
         Job* j = g_jobs_head;
@@ -742,21 +747,31 @@ BOOL WINAPI DllMain(HINSTANCE instance, DWORD reason, LPVOID reserved)
     (void)reserved;
 
     if (reason == DLL_PROCESS_ATTACH) {
+        int i;
         InitializeCriticalSection(&g_lock);
         g_inited = 1;
-        g_thread = CreateThread(NULL, 0, worker_main, NULL, 0, NULL);
-        if (!g_thread) {
-            set_error("could not start worker thread");
+        for (i = 0; i < AT_HTTP_WORKERS; i++) {
+            HANDLE thread = CreateThread(NULL, 0, worker_main, NULL, 0, NULL);
+            if (!thread) {
+                set_error("could not start worker thread");
+                break;
+            }
+            g_threads[i] = thread;
+            g_thread_count++;
         }
     } else if (reason == DLL_PROCESS_DETACH) {
-        shutdown_core();
+        // Do not join the HTTP workers from DllMain: this runs under the loader lock, where
+        // thread exit waits for the lock and each 3 s join times out (5 workers = 15 s exit
+        // delay observed in LuaJIT). Process teardown cleans the threads and memory anyway;
+        // just tell them to stop.
+        InterlockedExchange(&g_stop, 1);
     }
     return TRUE;
 }
 
 int at_available(void)
 {
-    return (g_inited && g_thread) ? 1 : 0;
+    return (g_inited && g_thread_count > 0) ? 1 : 0;
 }
 
 // A string out of a JSON document, at a "choices.0.message.content" style path. This is
