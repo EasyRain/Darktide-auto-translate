@@ -1943,8 +1943,9 @@ function M.note_model_switch(mod, wanted)
     util.popup(mod, "model_restart_needed", loaded)
 end
 
--- The "Windows has a proxy but it is switched off" note from the core. Logged when
--- the queue starts and attached to a connection failure when one happens.
+-- The core's direct-mode proxy hint (the Windows system proxy is ignored; an explicit
+-- proxy option is needed). Logged when the queue starts and attached to a connection
+-- failure when one happens.
 M.proxy_hint = ""
 
 local function provider_needs_key(name)
@@ -2456,18 +2457,17 @@ function M.start(mod, report, lang)
         end
         M.state.model_switch_checked = true
     else
-        -- Proxy: an address typed in the mod options wins, otherwise the Windows
-        -- setting is used when it is switched on. WinHTTP reads neither by itself.
+        -- Proxy: only an address typed in the mod options is used. Empty means a
+        -- forced direct connection; the Windows system proxy is never read.
         local proxy = mod:get("proxy")
         if type(proxy) ~= "string" then
             proxy = ""
         end
         core.at_set_proxy(proxy)
         util.info(mod, "proxy: %s", tostring(cstr(core.at_proxy_in_use())))
-        -- Log only. DMF shows warnings as on-screen notifications, and "Windows has a
-        -- proxy configured but switched off" is not something to interrupt the player
-        -- with on every launch - it is only worth raising when a request actually
-        -- fails to connect (see fail_item).
+        -- Log only. DMF shows warnings as on-screen notifications, and the direct-mode
+        -- proxy hint is not something to interrupt the player with on every launch - it
+        -- is only worth raising when a request actually fails to connect (see fail_item).
         M.proxy_hint = cstr(core.at_proxy_hint()) or ""
         if M.proxy_hint ~= "" then
             util.info(mod, "proxy note: %s", M.proxy_hint)
@@ -2710,8 +2710,7 @@ end
 
 -- The "Refresh network connection" button: forget what this session concluded about the network
 -- (dropped providers, the engine's failure breaker, cooldown and learned pace) so the next run
--- asks again with the proxy settings read from scratch. The native core re-reads the Windows
--- proxy on every request, so no restart is needed after the VPN's switch is flipped.
+-- asks again with the current explicit proxy option (never the Windows system proxy).
 function M.refresh_network(mod)
     local cleared = M.clear_provider_health()
     M.reconfigure(mod)
@@ -4483,8 +4482,8 @@ function M.update(mod, dt)
                 local reason = string.format("network error %d (%s)", result, text or "no detail")
                 -- This is the moment the proxy note is actually worth showing.
                 if win == 12029 or win == 12007 or win == 12185 then
-                    -- Re-read rather than reuse the copy taken at run start: the VPN's proxy
-                    -- switch may have been flipped while the run was already going.
+                    -- Re-read rather than reuse the copy taken at run start: the proxy
+                    -- option may have changed while the run was already going.
                     M.proxy_hint = cstr(core.at_proxy_hint()) or ""
                     if M.proxy_hint ~= "" then
                         reason = reason .. " - " .. M.proxy_hint

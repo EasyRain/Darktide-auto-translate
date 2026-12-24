@@ -15,9 +15,9 @@
 //     If the pinned hash were ever wrong, deleting a good 1.4 GB download would be the
 //     worst possible answer.
 //
-// WinHTTP is used the same way at_core.c uses it for API calls, including the proxy: the
-// proxy that the mod options (or the Windows settings) provide is fetched through
-// at_proxy_wide() so a download works exactly when the API calls do.
+// WinHTTP is used the same way at_core.c uses it for API calls, including the proxy:
+// connections are direct unless the mod options set an explicit proxy, fetched through
+// at_proxy_wide(). The Windows system proxy is never used.
 #include <windows.h>
 #include <winhttp.h>
 #include <bcrypt.h>
@@ -46,13 +46,13 @@ static volatile LONG g_cancel = 0;
 static volatile LONG g_running = 0;      // a worker thread exists
 
 // -1 = decide per host (default), 0 = never use the proxy, 1 = use it when one is set.
+// No explicit proxy option means direct: the Windows system proxy is never used.
 //
-// The mirror and the proxy are alternatives, not allies: hf-mirror.com is a mirror for
-// networks that cannot reach huggingface.co, and it serves the regions it is intended for,
-// so sending it through a proxy (whose exit is somewhere else) is the one way to make it
-// fail. huggingface.co is the other way round - on those networks it is unreachable
-// without the proxy. So the route follows the host, and the fallback between the two hosts
-// is then a fallback between two different routes.
+// When a proxy is set, the mirror and the proxy are alternatives, not allies: hf-mirror.com
+// is a mirror for networks that cannot reach huggingface.co, and it serves the regions it
+// is intended for, so sending it through a proxy (whose exit is somewhere else) is the one
+// way to make it fail. huggingface.co is the other way round - on those networks it is
+// unreachable without the proxy. So the route follows the host when a proxy is configured.
 static volatile LONG g_proxy_mode = -1;
 static char g_error[512] = { 0 };
 static char g_path[1024] = { 0 };
@@ -194,17 +194,19 @@ static int host_is_mirror(const char* url)
     return url && strstr(url, HOST_HF_MIRROR) != NULL;
 }
 
-// 1 when this URL should go through the configured proxy.
+// 1 when this URL should go through the explicit proxy. Never true without one:
+// an empty "Proxy" option means a forced direct connection.
 static int want_proxy(const char* url)
 {
     const int mode = (int)InterlockedCompareExchange(&g_proxy_mode, 0, 0);
+    wchar_t proxy[256];
     if (mode == 0) {
         return 0;
     }
-    if (mode == 1) {
-        return 1;
+    if (mode < 0 && host_is_mirror(url)) {
+        return 0;
     }
-    return !host_is_mirror(url);
+    return at_proxy_wide(proxy, 256) == 1;
 }
 
 static int hex_equal(const char* a, const char* b)
@@ -336,13 +338,10 @@ static int transfer(const char* url, const char* out_path, const char* sha256_he
     {
         const int use_proxy = want_proxy(url);
         has_proxy = use_proxy && at_proxy_wide(proxy, 256);
-        // use_proxy == 0 must mean *direct*, not "let WinHTTP decide": AUTOMATIC_PROXY would
-        // pick the system proxy right back up, which is how a mirror download ends up going
-        // out through the VPN.
+        // Never hand WinHTTP an automatic proxy mode: an empty Proxy option means direct.
         session = WinHttpOpen(L"auto_translate/1.0",
-                              !use_proxy ? WINHTTP_ACCESS_TYPE_NO_PROXY
-                                         : (has_proxy ? WINHTTP_ACCESS_TYPE_NAMED_PROXY
-                                                      : WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY),
+                              (use_proxy && has_proxy) ? WINHTTP_ACCESS_TYPE_NAMED_PROXY
+                                                       : WINHTTP_ACCESS_TYPE_NO_PROXY,
                               (use_proxy && has_proxy) ? proxy : WINHTTP_NO_PROXY_NAME,
                               WINHTTP_NO_PROXY_BYPASS, 0);
     }
@@ -646,8 +645,8 @@ const char* at_download_path(void)
     return g_path;
 }
 
-// -1 = per host (default: the mirror direct, huggingface.co through the proxy),
-//  0 = never, 1 = whenever one is configured.
+// -1 = per host (default: the mirror direct, huggingface.co through the explicit proxy),
+//  0 = never, 1 = whenever an explicit proxy is configured. Without one, all are direct.
 int at_download_use_proxy(int mode)
 {
     InterlockedExchange(&g_proxy_mode, mode < 0 ? -1 : (mode ? 1 : 0));

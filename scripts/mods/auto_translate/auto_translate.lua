@@ -607,9 +607,9 @@ end
 -- proxy was ready (or the proxy was switched off for a moment), three requests failed, and the
 -- services were written off as "unreachable this session". Reload does not forget that verdict,
 -- so the only cure used to be restarting the game. This forgets the verdict, resets the engine
--- breaker / cooldown / pace and runs the pipeline again with the proxy settings read anew; the
--- native core re-reads the Windows proxy on every request, so a switch flipped after launch is
--- seen without a restart. Pending entries keep their translation files; nothing is deleted.
+-- breaker / cooldown / pace and runs the pipeline again. The native core reads the explicit mod
+-- proxy option on every request and never uses the Windows system proxy. Pending entries keep
+-- their translation files; nothing is deleted.
 function mod.refresh_network()
     online.flush(mod)
     online.stop(mod)

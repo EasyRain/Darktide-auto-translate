@@ -884,6 +884,20 @@ static int cmd_selftest(void)
                                                          at_online_needs_key("google_api") &&
                                                          at_online_needs_key("deepl"));
 
+    printf("\n== proxy: explicit only ==\n");
+    expect_true("empty proxy option means direct",
+                at_set_proxy("") && strstr(at_proxy_in_use(), "direct") != NULL);
+    expect_true("direct mode says the Windows system proxy is ignored",
+                strstr(at_proxy_in_use(), "Windows system proxy is ignored") != NULL);
+    expect_true("direct mode gives the explicit-proxy hint",
+                at_proxy_hint() != NULL && strstr(at_proxy_hint(), "Windows system proxy is ignored") != NULL);
+    expect_true("explicit proxy is used verbatim",
+                at_set_proxy("127.0.0.1:7890") && strstr(at_proxy_in_use(), "127.0.0.1:7890") != NULL);
+    expect_true("explicit proxy has no direct-mode hint",
+                at_proxy_hint() == NULL || at_proxy_hint()[0] == 0);
+    expect_true("clearing the proxy returns to direct",
+                at_set_proxy("") && strstr(at_proxy_in_use(), "direct") != NULL);
+
     printf("\n%d checks, %d failure(s)\n", g_checks, g_failures);
     return g_failures == 0 ? 0 : 3;
 }
@@ -2004,11 +2018,9 @@ static int cmd_proxy(int argc, char** argv)
     hint = at_proxy_hint();
     if (hint && hint[0]) {
         printf("note         : %s\n", hint);
-    } else {
-        printf("note         : Windows has no proxy configured, or it is enabled and being used.\n");
     }
 
-    printf("\nusage: at_cli.exe proxy [host:port]   (no argument = show, empty string = automatic)\n");
+    printf("\nusage: at_cli.exe proxy [host:port]   (no argument = show, empty string = clear: direct)\n");
     return 0;
 }
 
@@ -2064,7 +2076,7 @@ static void usage(void)
     printf("  at_cli.exe load <model-dir> [target-lang] [text...]    (async load + submit/poll)\n");
     printf("  at_cli.exe switch <dir-a> <dir-b> [target-lang]        (what a second load does)\n");
     printf("  at_cli.exe fetch <url> <out-path> [--sha256 <hex>] [--cancel-after <ms>]\n");
-    printf("             [--proxy-mode auto|direct|proxy]   (default: by host - the mirror direct)\n");
+    printf("             [--proxy-mode auto|direct|proxy]   (default: by host when a proxy is set)\n");
     printf("  at_cli.exe hash <file>\n\n");
     printf("providers: google_clients5, google_gtx, mymemory, google_api\n");
     printf("any command accepts --proxy <host:port> (e.g. --proxy 127.0.0.1:7890)\n");

@@ -87,14 +87,14 @@ sub-widgets of that dropdown: DMF hides all ten under `DeepL` and shows them the
 | Translate colour names | General | Off by default: colour swatches are asset names players match in English. |
 | Translation engine | Engine | `Automatic` (key → downloaded model → free endpoints) / `Online (official API)` / `Online (free endpoints)` / `Local model (1.3B)`. |
 | API service | Engine | `DeepL`, `Google Cloud Translation v2`, `Azure Translator v3`, `Baidu Translate` or `Custom` (any translation service you describe yourself). The test button below checks whichever one is selected. |
-| API key / Proxy | Engine | The key for the selected service; the proxy every request goes through. |
+| API key / Proxy | Engine | The key for the selected service; optional proxy host:port (empty = direct; Windows system proxy is ignored). |
 | Custom endpoint | Engine | The ten fields that describe an unlisted service (hidden unless `Custom` is selected). |
 | Download the offline model | Offline model | Turn on to download, off to cancel; the part that arrived is kept for the next attempt. |
 | Mirror / Delete the model / Cores | Offline model | Which host to start from, how to remove the files, how many cores one translation may use. |
 | Retranslate offline results | Offline model | With an online engine, treats what the model wrote as pending again. |
 | Translation status | Maintenance | Shows the run's state (also the progress line's source). |
 | Reload translation files | Maintenance | Re-scan and re-inject without restarting. |
-| Refresh network connection | Maintenance | Forgets the translation services this session marked unreachable, re-reads the proxy settings and retries pending translations immediately. Use it after switching VPN/proxy on — no game restart needed. Translations are not deleted. |
+| Refresh network connection | Maintenance | Forgets the translation services this session marked unreachable and retries pending translations immediately. Use it after switching VPN/proxy on — no game restart needed. Translations are not deleted. |
 | Open translation folder | Maintenance | Opens `translations/<language>/` in Explorer: one plain-Lua file per mod, to fix a line by hand or hand the files to something else. Fix what you like, put the result back and press *Reload translation files*. |
 | Clear local translations | Maintenance | Throws away the translations an engine wrote; they are rebuilt when next needed. Hand written entries and the files holding them are kept — the mod never deletes those, so delete a line in the file yourself (the tooltip says so too). |
 | Test the glossary | Maintenance | Reports how many terms are loaded and which are missing. |
@@ -137,13 +137,15 @@ smallest first. It is cancellable (turning the switch off keeps what arrived) an
 mismatch renames it to `<name>.bad` rather than leaving something that looks like a model.
 
 **Prefer the Hugging Face mirror** starts from `hf-mirror.com` instead of `huggingface.co`; a
-failed connection is retried once against the other host. The route follows the host
-deliberately: **the mirror is fetched directly and `huggingface.co` goes through the proxy**,
-because hf-mirror.com exists for networks that cannot reach `huggingface.co` (or reach it
-slowly), so sending it out through a proxy whose exit is elsewhere is the one reliable way to
-break it — while `huggingface.co` is exactly the host that needs one there. The log names the
-route ("from hf-mirror.com, direct"), so a download that will not start says which of the two
-things to change; `at_cli.exe fetch … --proxy-mode auto|direct|proxy` overrides it.
+failed connection is retried once against the other host. **Connections are direct by default**
+(the Windows system proxy is never used). Once the mod's "Proxy" option is filled, the route
+follows the host deliberately: **the mirror is fetched directly and `huggingface.co` goes
+through the explicit proxy**, because hf-mirror.com exists for networks that cannot reach
+`huggingface.co` (or reach it slowly), so sending it out through a proxy whose exit is
+elsewhere is the one reliable way to break it — while `huggingface.co` is exactly the host that
+needs one there. The log names the route ("from hf-mirror.com, direct"), so a download that
+will not start says which of the two things to change; `at_cli.exe fetch … --proxy-mode
+auto|direct|proxy` overrides it.
 
 Measured with `at_cli.exe fetch` against the mirror: a full 4,852,054-byte file downloaded and
 verified (`checksum: ok`), a truncated 1,000,000-byte file resumed (`resuming: 1000000 byte(s)
@@ -965,16 +967,16 @@ different list: see [Engines and language support](#engines-and-language-support
 
 ## Network
 
-All online engines use **WinHTTP**, which on Windows keeps its **own proxy configuration** — it
-does not read the "system proxy" that most VPN clients set for browsers. This is the single most
-common cause of "nothing translates" on a machine where the browser works fine, so the mod
-handles it:
+All online engines use **WinHTTP**, and they connect **directly by default**. The mod does not
+read the Windows "system proxy" that most VPN clients set for browsers: following it could
+silently change the route and make a service answer HTTP 403. The offline-model downloader
+follows the same rule.
 
-* **A proxy typed in the mod's "Proxy" option wins** (e.g. `127.0.0.1:7890`) — the reliable fix
-  for a VPN in TUN mode or with its system proxy switched off.
-* **Otherwise the Windows proxy setting is used automatically** when it is enabled. It is re-read
-  on every request, so switching the VPN's system proxy on after the game has started is picked up
-  too; if Windows has a proxy address configured but switched off, the log says so and names it.
+* **Leave the "Proxy" option empty** — every request goes direct, even when Windows has a
+  system proxy switched on.
+* **Fill in the mod's "Proxy" option** (e.g. `127.0.0.1:7890`) to make requests use that
+  proxy; this is the only way a proxy is used. It is the reliable choice for a VPN in TUN
+  mode, or when you want to route only the mod's traffic through a local proxy.
 * **After the network comes back, press "Refresh network connection" in Maintenance**: it forgets
   the services that failed during this session, resets the engine breaker and retries the pending
   entries — no game restart needed. A run cannot recover by itself from a provider it has written
