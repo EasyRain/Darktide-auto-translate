@@ -2579,7 +2579,9 @@ do
     online.state.lang = "zh-cn"
     pcall(online.stop, check_mod)
     tier.reset()
-    check("tier step: the check starts for two providers", tier.begin(check_mod, "zh-cn"), true)
+    local queue_order = { "google_clients5", "mymemory" }
+    check("tier step: the check starts for two providers",
+        tier.begin(check_mod, "zh-cn", queue_order), true)
     local ok, err = pcall(tier.step, check_mod)
     check("tier step: launching the parallel batch does not throw", ok, true)
     if not ok then print("       error: " .. tostring(err)) end
@@ -2604,6 +2606,12 @@ do
     check("tier step: the batch finishes after the last result", tier.state(), nil)
     check("tier step: a later parallel answer does not replace the first preference",
         settings.free_provider_first, "mymemory")
+    check("tier step: the queue is reordered to start with the fastest responder",
+        queue_order[1], "mymemory")
+    check("tier step: and keeps the other provider behind it",
+        queue_order[2], "google_clients5")
+    check("tier step: the status provider is the same winner",
+        online.state.provider, "mymemory")
     check("tier step: and is no longer busy", online.busy(), false)
 
     -- Drop any remaining probe state and put the fixtures back for the tests that follow.

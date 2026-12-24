@@ -306,10 +306,11 @@ return {
                         -- The keyless tier is tried in a learnt order, and that order only ever came
                         -- from real translations - so the first strings of a session paid for whichever
                         -- endpoint this network cannot reach (a game log measured 2 min 19 s of
-                        -- timeouts). With this on, after the first translation has gone out, every
-                        -- free endpoint is asked for one short string at the same time (parallel
-                        -- worker threads). The batch shares the queue, so the next string waits
-                        -- for it; the first one that answers is used for the strings after that.
+                        -- timeouts). With this on, before the first translation every free
+                        -- endpoint is asked for one short string at the same time (parallel
+                        -- worker threads); the queue waits and starts with the fastest
+                        -- responder. A scan with nothing to translate starts no check; the next
+                        -- scan that finds work does.
                         setting_id = "check_free_services",
                         type = "checkbox",
                         default_value = true,

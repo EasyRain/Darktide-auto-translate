@@ -2090,7 +2090,7 @@ local function tier_probe_enabled(mod)
     return value == true
 end
 
-local function begin_tier_probe(mod, lang)
+local function begin_tier_probe(mod, lang, queued_providers)
     if tier_probe_done or tier_probe then
         return false
     end
@@ -2104,6 +2104,8 @@ local function begin_tier_probe(mod, lang)
     end
     tier_probe = {
         list = list,
+        lang = lang,
+        providers = queued_providers,
         started = false,
         pending = {},
         pending_count = 0,
@@ -2149,6 +2151,18 @@ local function tier_probe_finish(mod)
     else
         util.warn(mod, "none of the %d free service(s) answered the check; the run will try them in turn",
             #checked.list)
+    end
+    -- The queue was built before the check. Put the fastest responder (the remembered
+    -- FIRST_PROVIDER_SETTING) at the front of the shared provider list too, so the first
+    -- real request uses it instead of falling back to the pre-check order.
+    if checked.providers then
+        local ranked = providers_for(mod, "online_free", checked.lang or M.state.lang or "en")
+        for i = 1, #checked.providers do
+            checked.providers[i] = ranked[i]
+        end
+        if #checked.providers > 0 then
+            M.state.provider = checked.providers[1]
+        end
     end
 end
 
@@ -2655,10 +2669,10 @@ function M.start(mod, report, lang)
     M.state.unchanged = 0
     M.state.last_error = nil
 
-    -- The keyless tier is what this run will use: find out which endpoints answer as a parallel
-    -- batch after the first real request (see tier_probe). The first key is never held back.
+    -- The keyless tier is what this run will use: if there is work, check which endpoints
+    -- answer in one parallel batch before the first request, then start with the fastest.
     if M.state.running and engine == "online_free" and not is_local then
-        begin_tier_probe(mod, lang)
+        begin_tier_probe(mod, lang, providers)
     end
     -- The periodic flush counts from this run's own total (see FLUSH_EVERY_ITEMS).
     flushed_done = 0
@@ -4720,12 +4734,6 @@ function M.update(mod, dt)
             M.send_probe(req.mod, req.lang)
             return
         end
-        -- A one-key run can finish before the first real request's gap launched the batch.
-        -- Start it only after the run is already finished; this is bookkeeping and must not
-        -- hold back the "finished" popup.
-        if tier_probe and inflight == nil and not tier_probe.started then
-            tier_probe_step(mod)
-        end
         return
     end
 
@@ -4759,12 +4767,11 @@ function M.update(mod, dt)
         return
     end
 
-    -- 5. launch the parallel startup batch in the gap after at least one real request. The
-    -- first translation always goes out immediately (q_count == queued); once the batch is
-    -- started its pending count holds the queue (block 1b) until every probe is received or
-    -- the shared deadline expires.
-    if tier_probe and not tier_probe.started and inflight == nil
-        and q_count() < (M.state.queued or 0) then
+    -- 5. Start the parallel startup check before the first real request when there is
+    -- pending work (begin_tier_probe is only called from M.start when queued > 0). While
+    -- pending, block 1b holds the queue; once finished, tier_probe_finish puts the fastest
+    -- responder at the front of the shared provider list before dispatch runs.
+    if tier_probe and not tier_probe.started and inflight == nil then
         if tier_probe_step(mod) then
             return
         end
