@@ -2172,6 +2172,48 @@ local function hand_over_provider_options(mod, provider)
     end
 end
 
+-- Sends one short probe to a free endpoint. Kept on M (rather than as another file-level local):
+-- online.lua is at LuaJIT's 200-local ceiling, and the original local sender was lost in that
+-- cleanup (#fed4dd9). The queue and the probe share the one inflight slot.
+M.tier_probe_send = function(mod, provider)
+    local ffi = Mods.lua.ffi
+    local api_key = nil
+    if provider_needs_key(provider) then
+        api_key = mod:get("online_api_key")
+        if type(api_key) ~= "string" or api_key == "" then
+            return false
+        end
+    end
+    hand_over_provider_options(mod, provider)
+    if core.at_online_host(provider, api_key, host_buf, 512) == 0 or
+        core.at_online_path(provider, api_key, "en", M.state.lang or "en", TIER_PROBE_TEXT,
+            path_buf, PATH_CAP) == 0 or
+        core.at_online_headers(provider, api_key, headers_buf, 1024) == 0 then
+        return false
+    end
+
+    local job
+    if core.at_online_uses_post(provider) == 1 then
+        if core.at_online_body(provider, "en", M.state.lang or "en", TIER_PROBE_TEXT,
+            body_buf, BODY_CAP) == 0 then
+            return false
+        end
+        job = core.at_http_post(host_buf, path_buf, core.at_online_content_type(provider),
+            headers_buf, body_buf)
+    else
+        job = core.at_http_get_ex(host_buf, path_buf, headers_buf)
+    end
+    if job <= 0 then
+        return false
+    end
+
+    inflight = { kind = "tier_probe", provider = provider, job = job }
+    tier_probe.provider = provider
+    tier_probe.sent_at = elapsed
+    util.log(mod, "checking %s", tostring(provider))
+    return true
+end
+
 -- Drives the check from M.update. True means "still checking, hold the queue".
 local function tier_probe_step(mod)
     if not tier_probe then
@@ -2220,7 +2262,7 @@ local function tier_probe_step(mod)
                     return true
                 end
                 tier_probe_record(mod, name, false, "no session")
-            elseif not tier_probe_send(mod, name) then
+            elseif not M.tier_probe_send(mod, name) then
                 tier_probe_record(mod, name, false, "the request could not be built")
             else
                 return true
@@ -4633,6 +4675,11 @@ function M.update(mod, dt)
             M.send_probe(req.mod, req.lang)
             return
         end
+        -- A one-key run can finish with the startup check still pending. Keep going in the
+        -- leftover budget; this is bookkeeping only and must not hold back the "finished" popup.
+        if tier_probe and inflight == nil and (tier_probe.next_at or 0) <= elapsed then
+            tier_probe_step(mod)
+        end
         return
     end
 
@@ -4666,22 +4713,21 @@ function M.update(mod, dt)
         return
     end
 
-    -- 5. start the next request
-    dispatch(mod)
-
-    -- 6. the startup check of the keyless tier, in the idle time *after* the run's own work.
-    --
-    -- The first strings go out with the order we already have, and whichever endpoint answers while
-    -- the check proceeds becomes the one the later strings use (provider_answered writes it, and the
-    -- ranking is resolved per item). The check therefore never holds the queue: an earlier version
-    -- waited for it, up to twenty seconds before anything was sent - which is the wait a player
-    -- reported, and which the run does not need to pay, because a translation that is already going
-    -- out is the best possible probe of the endpoint that is serving it.
-    if tier_probe and inflight == nil and (elapsed < next_slot or q_count() == 0) then
-        tier_probe_step(mod)
+    -- 5. the startup check uses the gap after at least one real request. The first translation
+    -- always goes out immediately (q_count == queued); from then on a pending probe gets its
+    -- short turn while the queue is waiting between requests. The old call after dispatch could
+    -- never run: dispatch had just set inflight.
+    if tier_probe and inflight == nil and (tier_probe.next_at or 0) <= elapsed
+        and q_count() < (M.state.queued or 0) then
+        if tier_probe_step(mod) then
+            return
+        end
     end
 
-    -- 6. put what is done on disk while the run goes (see FLUSH_EVERY_ITEMS): a run that stops must not
+    -- 6. start the next request
+    dispatch(mod)
+
+    -- 7. put what is done on disk while the run goes (see FLUSH_EVERY_ITEMS): a run that stops must not
     -- lose the translations it already has.
     if dirty_count > 0 and
         (M.state.done - flushed_done >= FLUSH_EVERY_ITEMS or elapsed >= next_flush) then

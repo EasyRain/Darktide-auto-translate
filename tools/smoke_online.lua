@@ -2507,6 +2507,75 @@ do
     tier.reset()
 end
 
+-- The startup check also has to *send* a probe. When the sender was accidentally deleted,
+-- nothing exercised tier_probe_step, so the suite stayed green while the check could only
+-- fail with a nil call on the one path that reached it.
+do
+    local tier = online.tier_probe_for_tests
+    local previous_engine = online.state.engine
+    local previous_providers_for = probe_engines.providers_for
+    local sent = nil
+    local probe_core = {
+        at_online_needs_key = function() return 0 end,
+        at_online_bootstrap_needed = function() return 0 end,
+        at_online_host = function(provider, api_key, out, cap)
+            ffi.copy(out, "api.mymemory.translated.net")
+            return 1
+        end,
+        at_online_path = function(provider, api_key, src, dst, text, out, cap)
+            ffi.copy(out, "/get?q=test&langpair=en%7Czh-CN")
+            return 1
+        end,
+        at_online_headers = function(provider, api_key, out, cap)
+            ffi.copy(out, "User-Agent: Smoke\r\n")
+            return 1
+        end,
+        at_online_uses_post = function() return 0 end,
+        at_http_get_ex = function(host, path, headers)
+            sent = { host = ffi.string(host), path = ffi.string(path) }
+            return 91
+        end,
+        at_http_poll = function() return 0 end,
+        at_poll = function() return 0 end,
+        at_model_error = function() return "" end,
+        at_error = function() return "" end,
+        at_online_error = function() return "" end,
+        at_proxy_in_use = function() return "" end,
+        at_proxy_hint = function() return "" end,
+    }
+    local settings = { check_free_services = true }
+    local check_mod = {
+        get = function(_, key) return settings[key] end,
+        set = function(_, key, value) settings[key] = value end,
+        localize = function(_, key) return key end,
+    }
+
+    probe_engines.providers_for = function() return { "mymemory" } end
+    online.init(probe_util, nil, probe_glossary, probe_engines, nil, cu)
+    online.set_core_for_tests(probe_core)
+    online.state.engine = "online_free"
+    online.state.lang = "zh-cn"
+    tier.reset()
+    check("tier step: the check starts for one provider", tier.begin(check_mod, "zh-cn"), true)
+    local ok, err = pcall(tier.step, check_mod)
+    check("tier step: sending a probe does not throw", ok, true)
+    if not ok then print("       error: " .. tostring(err)) end
+    check("tier step: it really sends a request", sent ~= nil, true)
+    check("tier step: to the provider's host",
+        sent and sent.host, "api.mymemory.translated.net")
+    check("tier step: and occupies the shared inflight slot", online.busy(), true)
+    check("tier step: remembering which provider is being checked",
+        tier.state() and tier.state().provider, "mymemory")
+
+    -- Drop the live probe and put the fixtures back for the tests that follow.
+    pcall(online.stop, check_mod)
+    online.set_core_for_tests(fake_http_core)
+    online.init(probe_util, nil, probe_glossary, probe_engines, nil, cu)
+    probe_engines.providers_for = previous_providers_for
+    online.state.engine = previous_engine
+    tier.reset()
+end
+
 -- ---------------------------------------------------------------------------
 -- one English string, several keys (the reuse map behind scanner.lua's pass)
 --

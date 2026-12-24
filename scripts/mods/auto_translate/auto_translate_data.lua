@@ -306,9 +306,10 @@ return {
                         -- The keyless tier is tried in a learnt order, and that order only ever came
                         -- from real translations - so the first strings of a session paid for whichever
                         -- endpoint this network cannot reach (a game log measured 2 min 19 s of
-                        -- timeouts). With this on, one short string is asked of every free endpoint
-                        -- while the run is going (in its idle time, never in front of it), and the
-                        -- first one that answers is used for the strings after that.
+                        -- timeouts). With this on, after the first translation has gone out, one
+                        -- short probe gets a turn in each gap between later requests; it shares
+                        -- the queue, so the next string may wait for it. The first one that
+                        -- answers is used for the strings after that.
                         setting_id = "check_free_services",
                         type = "checkbox",
                         default_value = true,
