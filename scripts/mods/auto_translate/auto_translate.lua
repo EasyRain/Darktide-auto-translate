@@ -81,7 +81,7 @@ end
 local function install_system_proxy_visibility_hook()
     local dmf = get_mod("DMF")
     if not (dmf and type(dmf.hook) == "function") then
-        util.info(mod, "proxy field visibility hook unavailable: DMF not loaded")
+        util.log(mod, "proxy field visibility hook unavailable: DMF not loaded")
         return false
     end
     local ok, err = pcall(function()
@@ -114,7 +114,7 @@ local function install_system_proxy_visibility_hook()
                 if template.hidden ~= want_hidden then
                     template.hidden = want_hidden
                     ours = true
-                    util.info(mod, "proxy field %s (use_system_proxy=%s)",
+                    util.log(mod, "proxy field %s (use_system_proxy=%s)",
                         want_hidden and "hidden" or "shown", tostring(want_hidden))
                 end
             end)
@@ -128,7 +128,7 @@ local function install_system_proxy_visibility_hook()
         util.info(mod, "could not hook the proxy field visibility: %s", tostring(err))
         return false
     end
-    util.info(mod, "proxy field visibility hook installed")
+    util.log(mod, "proxy field visibility hook installed")
     return true
 end
 install_system_proxy_visibility_hook()

@@ -2342,13 +2342,21 @@ function M.sync_proxy(mod)
     end
     core.at_set_use_system_proxy(mod:get("use_system_proxy") == true and 1 or 0)
     core.at_set_proxy(proxy)
-    util.info(mod, "proxy: %s", tostring(cstr(core.at_proxy_in_use())))
-    -- Log only. DMF shows warnings as on-screen notifications, and the direct-mode
-    -- proxy hint is not something to interrupt the player with on every launch - it
-    -- is only worth raising when a request actually fails to connect (see fail_item).
+    -- The route is an info line only when it changes (startup and a real switch of route);
+    -- repeated syncs of the same route are debug-only noise, because this runs twice for
+    -- one setting change (once here, once when the rebuilt run starts).
+    local route = tostring(cstr(core.at_proxy_in_use()))
+    if route ~= M.last_proxy_route then
+        M.last_proxy_route = route
+        util.info(mod, "proxy: %s", route)
+    else
+        util.log(mod, "proxy: %s", route)
+    end
+    -- The direct-mode hint is repeated on every sync and is only useful when diagnosing
+    -- a connection failure; the request error path still attaches it (fail_item).
     M.proxy_hint = cstr(core.at_proxy_hint()) or ""
     if M.proxy_hint ~= "" then
-        util.info(mod, "proxy note: %s", M.proxy_hint)
+        util.log(mod, "proxy note: %s", M.proxy_hint)
     end
     return M.proxy_hint
 end
