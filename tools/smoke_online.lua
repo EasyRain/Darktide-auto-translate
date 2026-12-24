@@ -3108,6 +3108,62 @@ do
     check("skip: and so is a sentence", reason("Press %s to continue", "ja"), nil)
 end
 
+-- ---------------------------------------------------------------------------
+-- A free provider's HTTP 403 is that endpoint refusing this client, not a bad API key.
+--
+-- Bing's keyless translator started answering 403 to the exact request this mod sends
+-- (measured 2026-12-24, direct and through WinHTTP). The old branch treated any 403 as
+-- "check your API key" and held the whole free tier for 300 s, so a player with no key
+-- was told to check a key and the healthy keyless providers behind Bing were never tried.
+-- The keyed services keep the old 403 handling.
+-- ---------------------------------------------------------------------------
+do
+    local popups, logs = {}, {}
+    local test_util = {
+        popup = function(_, key) popups[#popups + 1] = key end,
+        info = function() end,
+        warn = function(_, fmt, ...) logs[#logs + 1] = string.format(fmt, ...) end,
+        log = function(_, fmt, ...) logs[#logs + 1] = string.format(fmt, ...) end,
+    }
+    local test_mod = {
+        get = function() return nil end,
+        set = function() end,
+        localize = function(_, key) return key end,
+    }
+    local test_engines = { reset = function() end }
+
+    online.init(test_util, nil, fake_glossary, test_engines, nil, nil)
+    online.reconfigure(test_mod)
+    online.state.engine = "online_free"
+
+    local item = {
+        mod_id = "some_mod", key = "free_403", en = "free_403", hash = "h",
+        providers = { "bing", "yandex" }, provider_index = 1,
+    }
+    local before = online.status().left
+    online.fail_item_for_tests(test_mod,
+        { kind = "online", provider = "bing", item = item }, "HTTP 403", 403, true)
+
+    check("free 403: advances to the next provider", item.provider_index, 2)
+    check("free 403: puts the item back for that provider", online.status().left - before, 1)
+    check("free 403: does not hold the whole tier for 300 s", online.status().cooldown, 0)
+    check("free 403: does not show the API-key notice", #popups, 0)
+
+    -- Control: the same status on a keyed service still means the key (or its permissions)
+    -- and keeps its five-minute pause plus the notice that explains it.
+    online.state.engine = "online_api"
+    local api_item = {
+        mod_id = "some_mod", key = "api_403", en = "api_403", hash = "h",
+        providers = { "deepl" }, provider_index = 1,
+    }
+    online.fail_item_for_tests(test_mod,
+        { kind = "online", provider = "deepl", item = api_item }, "HTTP 403", 403, true)
+
+    check("API 403: still holds the run", online.status().cooldown > 0, true)
+    check("API 403: still shows the API-key notice", popups[#popups], "key_refused_notice")
+    check("API 403: does not advance a provider", api_item.provider_index, 1)
+end
+
 print(string.format("%d failure(s) in total", failures))
 os.exit(failures == 0 and 0 or 1)
 
