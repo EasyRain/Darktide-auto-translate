@@ -2113,7 +2113,7 @@ local function begin_tier_probe(mod, lang, queued_providers)
         answered = {},
         failed = {},
     }
-    util.log(mod, "checking %d free service(s) alongside the run; the first one that answers is used from then on",
+    util.log(mod, "checking %d free service(s) alongside the run; the fastest preferred answer is used from then on",
         #list)
     return true
 end
@@ -2123,13 +2123,13 @@ local function tier_probe_record(mod, name, ok, why)
         return
     end
     if ok then
-        local first_answer = #tier_probe.answered == 0
         tier_probe.answered[#tier_probe.answered + 1] = name
         note_provider_success(name)
-        -- Parallel replies arrive in completion order, not list order: remember the
-        -- first responder once, instead of letting whichever finished last become the
-        -- next session's preferred endpoint.
-        if first_answer then
+        -- Remember the first preferred responder early (the old smoke pins this), but never
+        -- promote MyMemory on speed alone: it waits for tier_probe_finish and only becomes
+        -- the candidate if no preferred provider answered at all.
+        if name ~= "mymemory" and not tier_probe.preferred_answered then
+            tier_probe.preferred_answered = name
             provider_answered(mod, name)
         end
     else
@@ -2152,9 +2152,23 @@ local function tier_probe_finish(mod)
         util.warn(mod, "none of the %d free service(s) answered the check; the run will try them in turn",
             #checked.list)
     end
-    -- The queue was built before the check. Put the fastest responder (the remembered
-    -- FIRST_PROVIDER_SETTING) at the front of the shared provider list too, so the first
-    -- real request uses it instead of falling back to the pre-check order.
+    -- Choose the fastest *preferred* responder, with MyMemory as a last resort even if it
+    -- answered first: its dictionary-quality answers can be noticeably worse. Only when no
+    -- other service answered is it promoted. The choice is written once here, after the
+    -- whole batch, and then applied to the provider list the queue was built with.
+    local winner = nil
+    for _, name in ipairs(checked.answered) do
+        if name ~= "mymemory" then
+            winner = name
+            break
+        end
+    end
+    if not winner and #checked.answered > 0 then
+        winner = checked.answered[1]
+    end
+    if winner then
+        provider_answered(mod, winner)
+    end
     if checked.providers then
         local ranked = providers_for(mod, "online_free", checked.lang or M.state.lang or "en")
         for i = 1, #checked.providers do
@@ -2670,7 +2684,8 @@ function M.start(mod, report, lang)
     M.state.last_error = nil
 
     -- The keyless tier is what this run will use: if there is work, check which endpoints
-    -- answer in one parallel batch before the first request, then start with the fastest.
+    -- answer in one parallel batch before the first request, then start with the fastest
+    -- preferred responder (MyMemory stays a fallback).
     if M.state.running and engine == "online_free" and not is_local then
         begin_tier_probe(mod, lang, providers)
     end
@@ -4770,7 +4785,7 @@ function M.update(mod, dt)
     -- 5. Start the parallel startup check before the first real request when there is
     -- pending work (begin_tier_probe is only called from M.start when queued > 0). While
     -- pending, block 1b holds the queue; once finished, tier_probe_finish puts the fastest
-    -- responder at the front of the shared provider list before dispatch runs.
+    -- preferred responder at the front of the shared provider list before dispatch runs.
     if tier_probe and not tier_probe.started and inflight == nil then
         if tier_probe_step(mod) then
             return

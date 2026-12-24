@@ -2579,7 +2579,7 @@ do
     online.state.lang = "zh-cn"
     pcall(online.stop, check_mod)
     tier.reset()
-    local queue_order = { "google_clients5", "mymemory" }
+    local queue_order = { "mymemory", "google_clients5" }
     check("tier step: the check starts for two providers",
         tier.begin(check_mod, "zh-cn", queue_order), true)
     check("tier step: status tells the HUD the provider check is active",
@@ -2600,23 +2600,37 @@ do
     check("tier step: the poll takes one finished probe", tier.poll(check_mod), true)
     check("tier step: that provider is recorded", #tier.state().answered, 1)
     check("tier step: and the other job stays pending", tier.state().pending_count, 1)
-    check("tier step: the first responder is the remembered preference",
-        settings.free_provider_first, "mymemory")
+    check("tier step: an early MyMemory answer is not promoted yet",
+        settings.free_provider_first, nil)
 
     results[#results + 1] = { id = 102, body = "{}" }
     tier.poll(check_mod)
     check("tier step: the batch finishes after the last result", tier.state(), nil)
-    check("tier step: a later parallel answer does not replace the first preference",
-        settings.free_provider_first, "mymemory")
-    check("tier step: the queue is reordered to start with the fastest responder",
-        queue_order[1], "mymemory")
-    check("tier step: and keeps the other provider behind it",
-        queue_order[2], "google_clients5")
+    check("tier step: the fastest preferred provider becomes the remembered preference",
+        settings.free_provider_first, "google_clients5")
+    check("tier step: the queue is reordered to put that provider first",
+        queue_order[1], "google_clients5")
+    check("tier step: and demotes MyMemory even though it answered first",
+        queue_order[2], "mymemory")
     check("tier step: the status provider is the same winner",
-        online.state.provider, "mymemory")
+        online.state.provider, "google_clients5")
     check("tier step: and the HUD can leave the checking state",
         online.status().checking_providers, false)
     check("tier step: and is no longer busy", online.busy(), false)
+
+    -- MyMemory is still the fallback when every preferred service failed: it is better than
+    -- no provider at all, just not the first choice when a preferred one answered.
+    settings.free_provider_first = nil
+    probe_engines.providers_for = function() return { "mymemory" } end
+    tier.reset()
+    local fallback_order = { "google_clients5" }
+    tier.begin(check_mod, "zh-cn", fallback_order)
+    tier.step(check_mod)
+    results[#results + 1] = { id = 103, body = "{}" }
+    tier.poll(check_mod)
+    check("tier step: MyMemory is promoted when it is the only one that answered",
+        settings.free_provider_first, "mymemory")
+    check("tier step: and the queue falls back to it", fallback_order[1], "mymemory")
 
     -- Drop any remaining probe state and put the fixtures back for the tests that follow.
     pcall(online.stop, check_mod)

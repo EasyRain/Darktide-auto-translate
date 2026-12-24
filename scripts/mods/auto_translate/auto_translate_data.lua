@@ -309,8 +309,9 @@ return {
                         -- timeouts). With this on, before the first translation every free
                         -- endpoint is asked for one short string at the same time (parallel
                         -- worker threads); the queue waits and starts with the fastest
-                        -- responder. A scan with nothing to translate starts no check; the next
-                        -- scan that finds work does.
+                        -- preferred responder, keeping MyMemory as a fallback even if it
+                        -- answered first. A scan with nothing to translate starts no check;
+                        -- the next scan that finds work does.
                         setting_id = "check_free_services",
                         type = "checkbox",
                         default_value = true,
