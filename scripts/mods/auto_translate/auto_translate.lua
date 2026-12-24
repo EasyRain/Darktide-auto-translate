@@ -81,6 +81,7 @@ end
 local function install_system_proxy_visibility_hook()
     local dmf = get_mod("DMF")
     if not (dmf and type(dmf.hook) == "function") then
+        util.info(mod, "proxy field visibility hook unavailable: DMF not loaded")
         return false
     end
     local ok, err = pcall(function()
@@ -113,6 +114,8 @@ local function install_system_proxy_visibility_hook()
                 if template.hidden ~= want_hidden then
                     template.hidden = want_hidden
                     ours = true
+                    util.info(mod, "proxy field %s (use_system_proxy=%s)",
+                        want_hidden and "hidden" or "shown", tostring(want_hidden))
                 end
             end)
             if not ok2 then
@@ -125,6 +128,7 @@ local function install_system_proxy_visibility_hook()
         util.info(mod, "could not hook the proxy field visibility: %s", tostring(err))
         return false
     end
+    util.info(mod, "proxy field visibility hook installed")
     return true
 end
 install_system_proxy_visibility_hook()
@@ -980,6 +984,7 @@ mod.on_setting_changed = function(setting_id)
         end
     elseif setting_id == "target_language" or setting_id == "engine"
         or setting_id == "online_api_key" or setting_id == "proxy"
+        or setting_id == "use_system_proxy"
         or setting_id == "retranslate_local"
         or setting_id:sub(1, 7) == "custom_" or setting_id == "api_provider" then
         -- These all change what the queue should even contain, so stopping is not
@@ -1010,6 +1015,14 @@ mod.on_setting_changed = function(setting_id)
             or setting_id == "use_system_proxy" or setting_id == "online_api_key"
             or setting_id:sub(1, 7) == "custom_" then
             online.reconfigure(mod)
+        end
+
+        -- Apply the proxy switch immediately as well, so the log shows the route that
+        -- will be used even when translation is paused (run_pipeline will sync again when
+        -- it starts, and the downloader also syncs before every download).
+        if setting_id == "proxy" or setting_id == "use_system_proxy" then
+            online.load_core(mod)
+            online.sync_proxy(mod)
         end
 
         online.flush(mod)
