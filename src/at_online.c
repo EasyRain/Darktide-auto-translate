@@ -1546,23 +1546,19 @@ int at_online_supports_multi_text(const char* provider)
                         _stricmp(provider, "azure") == 0);
 }
 
-// Which browser each service is told we are. Not decoration: Bing's keyless translator answers HTTP
-// 401 to a request whose User-Agent looks like a script and 200 to a browser's (measured 2026-10-10 on
-// all three of its hosts, from China and from outside it). Beyond that, each of these is the vendor
-// feeding its own browser's traffic best - Edge for Microsoft, Chrome for Google - which costs nothing
-// to send and may matter to a service that sorts requests by client.
-static const char* UA_EDGE =
-    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
-    "Chrome/131.0.0.0 Safari/537.36 Edg/131.0.0.0";
+// Which browser each service is told we are. Not decoration: a script-like UA gets refused, and
+// (measured 2026-12-24) Bing now answers HTTP 403 to /ttranslatev3 whenever the User-Agent says
+// Edge ("Edg/") without the sec-ch-ua client hints a real Edge also sends. The same request with
+// a plain Chrome UA returns 200, even though the Bing page itself is still an Edge experience.
+// Tolk #75 (2026-12-16) and Readest #9144 (2026-12-20) landed the same fix; without it our old
+// Edge UA made Bing look like an unreachable provider. Every provider now gets the Chrome UA.
 static const char* UA_CHROME =
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
     "Chrome/131.0.0.0 Safari/537.36";
 
 const char* at_online_user_agent(const char* provider)
 {
-    if (provider && _stricmp(provider, "bing") == 0) {
-        return UA_EDGE;
-    }
+    (void)provider;
     return UA_CHROME;
 }
 

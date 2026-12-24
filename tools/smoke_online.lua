@@ -3111,11 +3111,12 @@ end
 -- ---------------------------------------------------------------------------
 -- A free provider's HTTP 403 is that endpoint refusing this client, not a bad API key.
 --
--- Bing's keyless translator started answering 403 to the exact request this mod sends
--- (measured 2026-12-24, direct and through WinHTTP). The old branch treated any 403 as
--- "check your API key" and held the whole free tier for 300 s, so a player with no key
--- was told to check a key and the healthy keyless providers behind Bing were never tried.
--- The keyed services keep the old 403 handling.
+-- Bing's keyless translator answered 403 to the Edge User-Agent this mod used to send
+-- (measured 2026-12-24; Tolk #75 and Readest #9144 found the same rule, and fixing the UA
+-- restores Bing). The old branch treated any 403 as "check your API key" and held the whole
+-- free tier for 300 s, so a player with no key was told to check a key and the healthy
+-- keyless providers behind Bing were never tried. The keyed services keep the old 403
+-- handling.
 -- ---------------------------------------------------------------------------
 do
     local popups, logs = {}, {}

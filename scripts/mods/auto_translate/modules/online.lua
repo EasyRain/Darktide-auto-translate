@@ -3737,11 +3737,11 @@ function fail_item(mod, req, reason, http_status, transport, code, quiet_provide
         return
     end
 
-    -- A keyless provider's 403 is that host refusing this client/IP (Bing's public translator
-    -- does exactly this right now), not an API-key problem. Let the transport path demote this
-    -- provider and try the next free one; stopping the whole keyless tier for five minutes with
-    -- a "check your API key" notice helped nobody. Keyed and described services keep the wording
-    -- below, where a 403 really is about the key or its permissions.
+    -- A keyless provider's 403 is that host refusing this client/IP (Bing did exactly that while
+    -- we identified as Edge without Edge's client-hint headers), not an API-key problem. Let the
+    -- transport path demote this provider and try the next free one; stopping the whole keyless
+    -- tier for five minutes with a "check your API key" notice helped nobody. Keyed and described
+    -- services keep the wording below, where a 403 really is about the key or its permissions.
     if http_status == 403 and M.state.engine ~= "online_free" then
         cooldown_until = elapsed + QUOTA_COOLDOWN
         util.warn(mod, "the service refused the key (HTTP 403); pausing translation for %d s",

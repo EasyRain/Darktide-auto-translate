@@ -474,9 +474,11 @@ static int cmd_selftest(void)
     expect_true("deepl is told we are Chrome",
                 at_online_headers("deepl", "KEY:fx", path, (int)sizeof(path)) &&
                     strstr(path, "Chrome/") != NULL && strstr(path, "Edg/") == NULL);
-    expect_true("bing is told we are Edge",
+    // Bing's page is Edge, but its ttranslatev3 endpoint returns 403 for an "Edg/" UA when no
+    // sec-ch-ua headers accompany it (2026-12-24, also Tolk #75 and Readest #9144). Chrome UA works.
+    expect_true("bing is told we are Chrome, not Edge",
                 at_online_headers("bing", NULL, path, (int)sizeof(path)) &&
-                    strstr(path, "Edg/") != NULL);
+                    strstr(path, "Chrome/") != NULL && strstr(path, "Edg/") == NULL);
     expect_true("the google hosts are told we are Chrome, not Edge",
                 at_online_headers("google_gtx", NULL, path, (int)sizeof(path)) &&
                     strstr(path, "Chrome/") != NULL && strstr(path, "Edg/") == NULL &&
