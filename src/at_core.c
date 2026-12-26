@@ -974,7 +974,7 @@ const char* at_version(void)
     // Kept in step with the .mod descriptor's version. The log line that reports the loaded core
     // is the first thing to compare when a player reports a problem, and two different numbers
     // there cost more than the discipline of bumping both.
-    return "0.4.5-http";
+    return "0.4.6-http";
 }
 
 int at_core_max_body(void)
