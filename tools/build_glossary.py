@@ -216,6 +216,10 @@ UK_OVERRIDE = {
     # 2026-12-17: the community's key for this DLC talent carries another talent's description
     # (with two %s placeholders). Harmless until the term entered the table.
     'purifying flame': "Очисне полум'я",
+    # 2026-12-26: the community's 3.6.4 value for the weapon family key is "Баалава", an obvious
+    # typo for "Булава праведних" (the official ru/pl/de wording is the same "mace"). Keep the
+    # reviewed 3.4.2 spelling; the other 3.6.4 wording updates and new Ukrainian values are adopted.
+    'mace of the righteous': 'Булава праведних',
 }
 
 
